@@ -59,7 +59,6 @@ footer{text-align:center;color:#7995a7;font-size:11px;padding:25px}
 .help-toggle{width:100%;text-align:left;background:#183d56;color:white;border:1px solid #54748a;border-radius:9px;padding:12px;font-weight:750;cursor:pointer;margin:12px 0 0}
 .help-box{background:#fff4d9;color:#263746;border-left:4px solid #d29a27;border-radius:9px;padding:14px;margin:8px 0 14px;line-height:1.5}
 .help-box b{display:block;margin-bottom:5px;color:#785313}
-.audio-panel{position:relative}
 .audio-panel button{margin:4px 4px 4px 0}
 #audioStatus{font-weight:650}
 .listen-row{margin:8px 0;padding:9px;border:1px solid #d0dbe1;border-radius:9px;background:#fff}
@@ -135,19 +134,17 @@ footer{text-align:center;color:#7995a7;font-size:11px;padding:25px}
 
  <div class="panel audio-panel" id="audioPanel">
   <h3>🎧 AUDIO PLAYER</h3>
-
   <p><b>Voice selection · British English</b></p>
   <select id="voiceSelect" class="voice-select" aria-label="Select English voice">
-   <option value="">Finding available voices...</option>
+   <option value="">Loading English voices...</option>
   </select>
-  <button class="listen-button" onclick="previewVoice()">🎧 TEST VOICE</button>
-  <p class="voice-note">Choose the voice you prefer. Available voices depend on the text-to-speech voices installed on your phone.</p>
-
+  <button class="listen-button" type="button" onclick="previewVoice()">🎧 TEST VOICE</button>
+  <p class="voice-note">Choose an available English voice. The voices shown depend on the text-to-speech engine installed on your phone.</p>
   <hr>
-  <button class="primary" onclick="speakActiveSection()">▶ PLAY SECTION</button>
-  <button class="action" onclick="pauseAudio()">⏸ PAUSE</button>
-  <button class="action" onclick="resumeAudio()">▶ RESUME</button>
-  <button class="action" onclick="stopAudio()">■ STOP</button>
+  <button class="primary" type="button" onclick="speakActiveSection()">▶ PLAY SECTION</button>
+  <button class="action" type="button" onclick="pauseAudio()">⏸ PAUSE</button>
+  <button class="action" type="button" onclick="resumeAudio()">▶ RESUME</button>
+  <button class="action" type="button" onclick="stopAudio()">■ STOP</button>
   <p id="audioStatus" class="muted">Ready to listen. Select a voice and press PLAY SECTION.</p>
  </div>
 
@@ -175,6 +172,7 @@ let mi=0,li=0;
 let activeHelpTab='vocab';
 let currentUtterance=null;
 let availableVoices=[];
+let englishVoices=[];
 let selectedVoice=null;
 
 const $=x=>document.querySelector(x);
@@ -228,8 +226,8 @@ function lessons(){
    <b>${i+1}. ${w.en}</b>
    <span>${w.es}</span>
    <small>Pronunciation: ${w.pron}</small>
-   <button class="listen-button" onclick="speak(${JSON.stringify(w.en)})">🔊 Listen</button>
-   <button class="listen-button" onclick="speak(${JSON.stringify(w.pron)})">🔊 Pronunciation</button>
+   ${listenButton(w.en,'Listen')}
+   ${listenButton(w.pron,'Pronunciation')}
   </div>`
  ).join('');
 
@@ -286,8 +284,10 @@ function toggleSpanishHelp(){
  button.textContent=opening?'🇲🇽 Ocultar ayuda en español':'🇲🇽 Ver ayuda en español';
 }
 
+/* BOTONES INDIVIDUALES DE AUDIO */
 function listenButton(text,label='Listen'){
- return `<button type="button" class="listen-button" onclick="speak(${JSON.stringify(String(text??''))})">🔊 ${label}</button>`;
+ const encoded=encodeURIComponent(String(text??''));
+ return `<button type="button" class="listen-button" onclick="speak(decodeURIComponent('${encoded}'))">🔊 ${label}</button>`;
 }
 
 function renderLesson(){
@@ -383,10 +383,12 @@ function renderLesson(){
     <b>${i+1}. ${q.q}</b>
     ${listenButton(q.q,'Listen to question')}
     ${q.opts.map((o,j)=>`
-     <label>
-      <input type="radio" name="q${i}" value="${j}"> ${o}
+     <div>
+      <label>
+       <input type="radio" name="q${i}" value="${j}"> ${o}
+      </label>
       ${listenButton(o,'Listen')}
-     </label>`).join('')}
+     </div>`).join('')}
     <div class="feedback hidden" id="fb${i}"></div>
    </div>`
   ).join('')+
@@ -436,7 +438,7 @@ function tabs(active){
  });
 }
 
-/* NATURAL ENGLISH VOICE ENGINE */
+/* MOTOR DE AUDIO Y SELECCIÓN DE VOZ */
 
 function voiceScore(v){
  const name=(v.name||'').toLowerCase();
@@ -446,13 +448,11 @@ function voiceScore(v){
 
  let score=0;
 
- // Prioridad al acento británico
  if(lang==='en-gb') score+=100;
  else if(lang.startsWith('en-gb')) score+=90;
  else if(lang.startsWith('en-us')) score+=45;
  else score+=20;
 
- // Preferencia por voces femeninas conocidas
  const femaleNames=[
   'female','woman','samantha','serena','libby','kate',
   'jenny','aria','emma','amy','olivia','victoria',
@@ -461,13 +461,11 @@ function voiceScore(v){
 
  if(femaleNames.some(n=>name.includes(n))) score+=50;
 
- // Preferir voces de mayor calidad cuando el motor las identifica
  if(name.includes('neural')) score+=25;
  if(name.includes('natural')) score+=25;
  if(name.includes('enhanced')) score+=20;
  if(name.includes('premium')) score+=20;
 
- // Evitar voces identificadas explícitamente como masculinas
  if(name.includes('male')) score-=30;
  if(name.includes('daniel')) score-=15;
  if(name.includes('george')) score-=15;
@@ -477,13 +475,8 @@ function voiceScore(v){
 }
 
 function bestVoice(){
- const voices=availableVoices.filter(v=>
-  (v.lang||'').toLowerCase().startsWith('en')
- );
-
- if(!voices.length) return null;
-
- return voices.sort((a,b)=>voiceScore(b)-voiceScore(a))[0];
+ if(!englishVoices.length) return null;
+ return [...englishVoices].sort((a,b)=>voiceScore(b)-voiceScore(a))[0];
 }
 
 function loadVoices(){
@@ -491,61 +484,60 @@ function loadVoices(){
 
  availableVoices=speechSynthesis.getVoices();
 
+ englishVoices=availableVoices
+  .filter(v=>(v.lang||'').toLowerCase().startsWith('en'))
+  .sort((a,b)=>voiceScore(b)-voiceScore(a));
+
  const select=$('#voiceSelect');
  if(!select) return;
 
- const previous=localStorage.getItem('oea_voice')||select.value;
-
- const english=availableVoices.filter(v=>
-  (v.lang||'').toLowerCase().startsWith('en')
- );
-
- if(!english.length){
+ if(!englishVoices.length){
   select.innerHTML='<option value="">No English voices found</option>';
-  audioStatus('Install an English voice in Android text-to-speech settings.');
+  audioStatus('No English voices found. Check Android text-to-speech settings.');
   return;
  }
 
- english.sort((a,b)=>voiceScore(b)-voiceScore(a));
+ const savedName=localStorage.getItem('oea_voice');
 
- select.innerHTML=english.map((v,i)=>
+ select.innerHTML=englishVoices.map((v,i)=>
   `<option value="${i}">${v.name} · ${v.lang}</option>`
  ).join('');
 
- let savedIndex=english.findIndex(v=>v.name===previous);
- let chosen=savedIndex>=0?savedIndex:english.indexOf(bestVoice());
+ let chosen=englishVoices.findIndex(v=>v.name===savedName);
+
+ if(chosen<0){
+  chosen=englishVoices.findIndex(v=>
+   (v.lang||'').toLowerCase().startsWith('en-gb')
+  );
+ }
 
  if(chosen<0) chosen=0;
 
  select.value=String(chosen);
- selectedVoice=english[chosen];
+ selectedVoice=englishVoices[chosen];
 
  select.onchange=()=>{
-  const v=english[Number(select.value)];
-  selectedVoice=v||bestVoice();
+  const index=Number(select.value);
+  selectedVoice=englishVoices[index]||bestVoice();
 
   if(selectedVoice){
    localStorage.setItem('oea_voice',selectedVoice.name);
-   audioStatus('Selected voice: '+selectedVoice.name+'. Test it before starting your lesson.');
+   audioStatus('Selected voice: '+selectedVoice.name+'. Press TEST VOICE to listen.');
   }
  };
-
- if(!selectedVoice) selectedVoice=bestVoice();
 }
 
 if('speechSynthesis' in window){
  loadVoices();
  speechSynthesis.onvoiceschanged=loadVoices;
+ window.addEventListener('load',loadVoices);
 }
 
 function getSelectedVoice(){
  const select=$('#voiceSelect');
 
- if(select && select.value!=='' && availableVoices.length){
-  const english=availableVoices.filter(v=>
-   (v.lang||'').toLowerCase().startsWith('en')
-  );
-  return english[Number(select.value)]||selectedVoice||bestVoice();
+ if(select && select.value!=='' && englishVoices.length){
+  return englishVoices[Number(select.value)]||selectedVoice||bestVoice();
  }
 
  return selectedVoice||bestVoice();
@@ -580,13 +572,18 @@ function speak(t){
   utterance.lang='en-GB';
  }
 
- // Velocidad moderada y tono natural
  utterance.rate=0.91;
  utterance.pitch=1.02;
  utterance.volume=1;
 
- utterance.onstart=()=>audioStatus('🔊 Playing with '+(voice?voice.name:'English voice')+'...');
- utterance.onend=()=>audioStatus('✓ Audio finished. Ready to repeat.');
+ utterance.onstart=()=>{
+  audioStatus('🔊 Playing with '+(voice?voice.name:'English voice')+'...');
+ };
+
+ utterance.onend=()=>{
+  audioStatus('✓ Audio finished. Ready to repeat.');
+ };
+
  utterance.onerror=e=>{
   if(e.error!=='canceled' && e.error!=='interrupted'){
    audioStatus('Audio error: '+e.error+'. Check Android text-to-speech settings.');
