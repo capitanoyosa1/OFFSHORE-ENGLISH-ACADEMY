@@ -1,19 +1,402 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071827"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-192.png"><title>OFFSHORE ENGLISH ACADEMY</title><style>
-:root{--bg:#071827;--panel:#102d43;--line:#294c62;--gold:#e6b85c;--muted:#a9c1cf;--ink:#142536}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,sans-serif}header{padding:14px 16px;background:#061321;position:sticky;top:0;z-index:5;font-weight:850;letter-spacing:1.3px;display:flex;justify-content:space-between;align-items:center}header small{display:block;color:var(--muted);font-size:10px;margin-top:4px;letter-spacing:1px}.stat{font-size:12px;color:var(--gold);letter-spacing:0}main{max-width:960px;margin:auto;padding:15px}.hero{min-height:390px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:end}.hero img{position:absolute;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.words{position:relative;padding:22px;background:linear-gradient(transparent,#061321)}h1{font-size:clamp(30px,7vw,48px);line-height:1;margin:12px 0}.gold{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:850}.muted{color:var(--muted);font-size:13px}.primary,.action{cursor:pointer;background:var(--gold);color:#102131;border:0;border-radius:9px;padding:12px 16px;font-weight:850;margin-top:10px}.action{background:#183d56;color:#fff;border:1px solid #3c647b;margin:4px 5px 4px 0}.back{margin:6px 0 14px;background:none;border:1px solid #49697d;color:white;border-radius:8px;padding:9px;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px;margin-top:16px}.card,.lesson{background:var(--panel);border:1px solid var(--line);color:white;border-radius:12px;padding:15px;text-align:left;cursor:pointer}.card{min-height:116px}.card b{color:var(--gold);font-size:11px}.card strong{display:block;margin:8px 0}.lesson{display:block;width:100%;margin:9px 0}.panel{background:#f2f6f8;color:var(--ink);border-radius:14px;padding:17px;margin:10px 0}.panel h2,.panel h3{margin:6px 0 10px}.panel p,.panel li{line-height:1.5}.panel .muted{color:#526879}.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}.tab{white-space:nowrap;border:1px solid #45657b;background:#102d43;color:white;padding:9px 12px;border-radius:20px;cursor:pointer}.tab.active{background:var(--gold);color:#102131;border-color:var(--gold)}.content{display:none}.content.active{display:block}.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.word{border:1px solid #d0dbe1;border-radius:9px;padding:10px}.word b{display:block;color:#0c496a}.word small{display:block;color:#5b6e7b}.dialogue{padding:10px;border-left:3px solid var(--gold);margin:8px 0;background:#fff}.dialogue b{color:#0c496a}.quizq{padding:12px;border:1px solid #d0dbe1;border-radius:10px;margin:10px 0}.quizq label{display:block;padding:7px}.feedback{font-size:13px;color:#24563a;margin-top:6px}.hidden{display:none!important}textarea{width:100%;min-height:110px;border:1px solid #aabac4;border-radius:9px;padding:10px;font:inherit}.progress{height:8px;background:#294354;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:var(--gold)}footer{text-align:center;color:#7995a7;font-size:11px;padding:25px}.notice{background:#fff4d9;border-left:4px solid #d29a27;padding:11px;border-radius:7px;font-size:13px}.pill{display:inline-block;background:#e5edf2;border-radius:20px;padding:4px 8px;font-size:11px;margin:2px}@media(max-width:520px){.hero{min-height:340px}.words{padding:16px}}
-</style></head><body><header><div>OFFSHORE ENGLISH ACADEMY<small>TRAIN. COMMUNICATE. LEAD. BE READY.</small></div><div class="stat" id="points">0 PTS</div></header><main>
-<section id="home"><div class="hero"><img src="assets/cover-ship.jpg" alt="Offshore vessel at sea"><div class="words"><div class="gold">MARITIME ENGLISH TRAINING</div><h1>OFFSHORE<br>ENGLISH ACADEMY</h1><div class="gold">TRAIN. COMMUNICATE. LEAD. BE READY.</div><button class="primary" id="enter">ENTER THE COURSE</button></div></div><h2>Your training</h2><p class="muted">16 modules · 128 lessons · Offline-ready course</p><div class="panel"><b id="overall">0 / 128 lessons completed</b><div class="progress"><span id="overallBar" style="width:0%"></span></div><p class="muted">Your progress is saved on this device. Study in short 10-minute sessions.</p></div><div class="notice">This is English-language training. Always follow the vessel's SMS, Master's orders and company procedures for real operations.</div></section>
-<section id="modules" class="hidden"><button class="back" data-show="home">← HOME</button><h2>COURSE MODULES</h2><p class="muted">Select a module to open its 8 lessons and technical vocabulary.</p><div class="grid" id="moduleGrid"></div></section>
-<section id="lessons" class="hidden"><button class="back" data-show="modules">← MODULES</button><h2 id="moduleTitle"></h2><div class="panel"><b>Module vocabulary</b><p class="muted">15 technical terms. Learn about five at a time.</p><div id="moduleVocab" class="vocab"></div></div><div id="lessonList"></div></section>
-<section id="lesson" class="hidden"><button class="back" data-show="lessons">← LESSONS</button><div class="gold" id="lessonModule"></div><h2 id="lessonTitle"></h2><p class="muted" id="lessonObjective"></p><div class="tabs" id="tabs"></div><div class="panel content active" id="c-vocab"></div><div class="panel content" id="c-dialogue"></div><div class="panel content" id="c-reading"></div><div class="panel content" id="c-grammar"></div><div class="panel content" id="c-speaking"></div><div class="panel content" id="c-writing"></div><div class="panel content" id="c-quiz"></div><div class="panel"><button class="primary" id="done">MARK LESSON AS COMPLETED ✓</button><p class="muted">Completion and points are stored locally on this device.</p></div></section>
-</main><footer>OFFSHORE ENGLISH ACADEMY · Built for practical offshore communication</footer>
-<script src="course-data.js"></script><script>
-let mi=0,li=0;const $=x=>document.querySelector(x),done=()=>JSON.parse(localStorage.getItem('oea_done')||'{}'),stats=()=>JSON.parse(localStorage.getItem('oea_stats')||'{"points":0}');function saveStats(s){localStorage.setItem('oea_stats',JSON.stringify(s));$('#points').textContent=s.points+' PTS'}function show(id){['home','modules','lessons','lesson'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));scrollTo(0,0);refreshOverall()}function refreshOverall(){let d=done(),n=Object.keys(d).filter(k=>d[k]).length,p=Math.min(100,n/128*100);$('#overall').textContent=n+' / 128 lessons completed';$('#overallBar').style.width=p+'%';saveStats(stats())}function modules(){let d=done();$('#moduleGrid').innerHTML=COURSE_MODULES.map((m,i)=>{let n=m.lessons.filter(l=>d[i+'-'+l.id]).length;return `<button class="card" data-m="${i}"><b>MODULE ${String(i+1).padStart(2,'0')}</b><strong>${m.title}</strong><span class="muted">${n}/8 lessons completed</span><div class="progress"><span style="width:${n/8*100}%"></span></div></button>`}).join('')}function lessons(){let m=COURSE_MODULES[mi],d=done();$('#moduleTitle').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;$('#moduleVocab').innerHTML=m.vocabulary.map((w,i)=>`<div class="word"><b>${i+1}. ${w.en}</b><span>${w.es}</span><small>Pronunciation: ${w.pron}</small></div>`).join('');$('#lessonList').innerHTML=m.lessons.map((l,i)=>`<button class="lesson" data-l="${i}">${String(l.id).padStart(2,'0')} · ${l.title} ${d[mi+'-'+l.id]?' ✓':''}</button>`).join('')}function renderLesson(){let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;$('#lessonModule').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;$('#lessonTitle').textContent=l.title;$('#lessonObjective').textContent=c.objective+' · '+c.duration;$('#c-vocab').innerHTML='<h3>Technical vocabulary · 5 terms</h3><div class="vocab">'+c.vocabulary.map(w=>`<div class="word"><b>${w.en}</b>${w.es}<small>Say: ${w.pron}</small><small>Example: ${w.example}</small><button class="action" onclick="speak(${JSON.stringify(w.en)})">🔊 Listen</button></div>`).join('')+'</div><h3>Useful expressions</h3><ul>'+c.phrases.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="muted">The module glossary contains 15 terms. Study five per short session; return for the next group when ready.</p>';
-$('#c-dialogue').innerHTML='<h3>Operational scenario</h3><p>'+c.scenario+'</p><h3>Model conversation</h3>'+c.dialogue.map(x=>`<div class="dialogue"><b>${x[0]}:</b> ${x[1]} <button class="action" onclick="speak(${JSON.stringify(x[1])})">🔊</button></div>`).join('')+'<p class="muted">Listen, repeat aloud, then cover the text and reproduce the message in your own words.</p>';
-$('#c-reading').innerHTML='<h3>Reading practice</h3><p>'+c.reading+'</p><h3>Check your understanding</h3>'+c.comprehension.map((q,i)=>`<p><b>${i+1}. ${q}</b><textarea id="read${i}" placeholder="Write your answer in English..."></textarea></p>`).join('');
-$('#c-grammar').innerHTML='<h3>'+c.grammar.title+'</h3><p>'+c.grammar.explain+'</p><ul>'+c.grammar.examples.map(x=>'<li>'+x+'</li>').join('')+'</ul><p><b>Quick practice:</b> Say one sentence about your normal routine and one about what you are doing now.</p>';
-$('#c-speaking').innerHTML='<h3>Speaking challenge</h3><ol>'+c.speaking.map(x=>'<li>'+x+'</li>').join('')+'</ol><button class="action" onclick="speak('+JSON.stringify(c.speaking[0])+')">🔊 Listen to prompt</button><p>Record yourself with your phone if you wish. Then listen and check: Was the message clear? Did you use a complete sentence? Did you confirm the next step?</p><textarea placeholder="Optional: type what you said so you can review it..."></textarea>';
-$('#c-writing').innerHTML='<h3>Writing task</h3><p>'+c.writing+'</p><textarea id="writingAnswer" placeholder="Write your message here..."></textarea><p><button class="action" onclick="showModel()">Show model answer</button></p><div id="model" class="hidden"><b>Model answer</b><p>'+c.modelAnswer+'</p></div><p class="muted">Compare your message with the model. Check clarity, facts, status and next action.</p>';
-$('#c-quiz').innerHTML='<h3>Knowledge check</h3>'+c.quiz.map((q,i)=>`<div class="quizq"><b>${i+1}. ${q.q}</b>${q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<div class="feedback hidden" id="fb${i}"></div></div>`).join('')+'<button class="primary" onclick="gradeQuiz()">CHECK MY ANSWERS</button><p id="score" class="feedback"></p>';
-let d=done();$('#done').textContent=d[mi+'-'+l.id]?'COMPLETED ✓':'MARK LESSON AS COMPLETED ✓';tabs('vocab')}
-function tabs(active){let names=[['vocab','VOCABULARY'],['dialogue','DIALOGUE'],['reading','READING'],['grammar','GRAMMAR'],['speaking','SPEAKING'],['writing','WRITING'],['quiz','TEST']];$('#tabs').innerHTML=names.map(([id,n])=>`<button class="tab ${id===active?'active':''}" data-tab="${id}">${n}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id==='c-'+b.dataset.tab))})}function speak(t){if(!('speechSynthesis'in window)){alert('Text-to-speech is not available in this browser.');return}let u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}function showModel(){$('#model').classList.toggle('hidden')}function gradeQuiz(){let l=COURSE_MODULES[mi].lessons[li],correct=0;l.content.quiz.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`),fb=$('#fb'+i);fb.classList.remove('hidden');if(v&&+v.value===q.a){correct++;fb.textContent='✓ '+q.why}else fb.textContent='Review: '+q.why});$('#score').textContent='Score: '+correct+'/'+l.content.quiz.length+' · Review the explanations and try again if needed.';let s=stats();s.points=(s.points||0)+correct*5;saveStats(s)}$('#enter').onclick=()=>{modules();show('modules')};document.addEventListener('click',e=>{let m=e.target.closest('[data-m]'),l=e.target.closest('[data-l]'),b=e.target.closest('[data-show]');if(m){mi=+m.dataset.m;lessons();show('lessons')}if(l){li=+l.dataset.l;renderLesson();show('lesson')}if(b){if(b.dataset.show==='modules')modules();if(b.dataset.show==='lessons')lessons();show(b.dataset.show)}});$('#done').onclick=()=>{let l=COURSE_MODULES[mi].lessons[li],d=done(),k=mi+'-'+l.id;if(!d[k]){d[k]=true;localStorage.setItem('oea_done',JSON.stringify(d));let s=stats();s.points=(s.points||0)+20;saveStats(s)}$('#done').textContent='COMPLETED ✓';refreshOverall()};refreshOverall();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>OFFSHORE ENGLISH ACADEMY</title>
+<style>
+:root{--bg:#071827;--panel:#102d43;--line:#294c62;--gold:#e6b85c;--muted:#a9c1cf;--ink:#142536}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,sans-serif}
+header{padding:14px 16px;background:#061321;position:sticky;top:0;z-index:5;font-weight:850;letter-spacing:1.3px;display:flex;justify-content:space-between;align-items:center}
+header small{display:block;color:var(--muted);font-size:10px;margin-top:4px;letter-spacing:1px}
+.stat{font-size:12px;color:var(--gold);letter-spacing:0}
+main{max-width:960px;margin:auto;padding:15px}
+.hero{min-height:390px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:end}
+.hero img{position:absolute;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.words{position:relative;padding:22px;background:linear-gradient(transparent,#061321)}
+h1{font-size:clamp(30px,7vw,48px);line-height:1;margin:12px 0}
+.gold{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:850}
+.muted{color:var(--muted);font-size:13px}
+.primary,.action{cursor:pointer;background:var(--gold);color:#102131;border:0;border-radius:9px;padding:12px 16px;font-weight:850;margin-top:10px}
+.action{background:#183d56;color:#fff;border:1px solid #3c647b;margin:4px 5px 4px 0}
+.back{margin:6px 0 14px;background:none;border:1px solid #49697d;color:white;border-radius:8px;padding:9px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px;margin-top:16px}
+.card,.lesson{background:var(--panel);border:1px solid var(--line);color:white;border-radius:12px;padding:15px;text-align:left;cursor:pointer}
+.card{min-height:116px}
+.card b{color:var(--gold);font-size:11px}
+.card strong{display:block;margin:8px 0}
+.lesson{display:block;width:100%;margin:9px 0}
+.panel{background:#f2f6f8;color:var(--ink);border-radius:14px;padding:17px;margin:10px 0}
+.panel h2,.panel h3{margin:6px 0 10px}
+.panel p,.panel li{line-height:1.5}
+.panel .muted{color:#526879}
+.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}
+.tab{white-space:nowrap;border:1px solid #45657b;background:#102d43;color:white;padding:9px 12px;border-radius:20px;cursor:pointer}
+.tab.active{background:var(--gold);color:#102131;border-color:var(--gold)}
+.content{display:none}
+.content.active{display:block}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}
+.word{border:1px solid #d0dbe1;border-radius:9px;padding:10px}
+.word b{display:block;color:#0c496a}
+.word small{display:block;color:#5b6e7b}
+.dialogue{padding:10px;border-left:3px solid var(--gold);margin:8px 0;background:#fff}
+.dialogue b{color:#0c496a}
+.quizq{padding:12px;border:1px solid #d0dbe1;border-radius:10px;margin:10px 0}
+.quizq label{display:block;padding:7px}
+.feedback{font-size:13px;color:#24563a;margin-top:6px}
+.hidden{display:none!important}
+textarea{width:100%;min-height:110px;border:1px solid #aabac4;border-radius:9px;padding:10px;font:inherit}
+.progress{height:8px;background:#294354;border-radius:20px;overflow:hidden;margin-top:8px}
+.progress span{display:block;height:100%;background:var(--gold)}
+footer{text-align:center;color:#7995a7;font-size:11px;padding:25px}
+.notice{background:#fff4d9;border-left:4px solid #d29a27;padding:11px;border-radius:7px;font-size:13px}
+.help-toggle{width:100%;text-align:left;background:#183d56;color:white;border:1px solid #54748a;border-radius:9px;padding:12px;font-weight:750;cursor:pointer;margin:12px 0 0}
+.help-box{background:#fff4d9;color:#263746;border-left:4px solid #d29a27;border-radius:9px;padding:14px;margin:8px 0 14px;line-height:1.5}
+.help-box b{display:block;margin-bottom:5px;color:#785313}
+@media(max-width:520px){.hero{min-height:340px}.words{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+<div>OFFSHORE ENGLISH ACADEMY<small>TRAIN. COMMUNICATE. LEAD. BE READY.</small></div>
+<div class="stat" id="points">0 PTS</div>
+</header>
+
+<main>
+<section id="home">
+<div class="hero">
+<img src="assets/cover-ship.jpg" alt="Offshore vessel at sea">
+<div class="words">
+<div class="gold">MARITIME ENGLISH TRAINING</div>
+<h1>OFFSHORE<br>ENGLISH ACADEMY</h1>
+<div class="gold">TRAIN. COMMUNICATE. LEAD. BE READY.</div>
+<button class="primary" id="enter">ENTER THE COURSE</button>
+</div>
+</div>
+<h2>Your training</h2>
+<p class="muted">16 modules · 128 lessons · Offline-ready course</p>
+<div class="panel">
+<b id="overall">0 / 128 lessons completed</b>
+<div class="progress"><span id="overallBar" style="width:0%"></span></div>
+<p class="muted">Your progress is saved on this device. Study in short 10-minute sessions.</p>
+</div>
+<div class="notice">This is English-language training. Always follow the vessel's SMS, Master's orders and company procedures for real operations.</div>
+</section>
+
+<section id="modules" class="hidden">
+<button class="back" data-show="home">← HOME</button>
+<h2>COURSE MODULES</h2>
+<p class="muted">Select a module to open its 8 lessons and technical vocabulary.</p>
+<div class="grid" id="moduleGrid"></div>
+</section>
+
+<section id="lessons" class="hidden">
+<button class="back" data-show="modules">← MODULES</button>
+<h2 id="moduleTitle"></h2>
+<div class="panel">
+<b>Module vocabulary</b>
+<p class="muted">15 technical terms. Learn about five at a time.</p>
+<div id="moduleVocab" class="vocab"></div>
+</div>
+<div id="lessonList"></div>
+</section>
+
+<section id="lesson" class="hidden">
+<button class="back" data-show="lessons">← LESSONS</button>
+<div class="gold" id="lessonModule"></div>
+<h2 id="lessonTitle"></h2>
+<p class="muted" id="lessonObjective"></p>
+
+<button class="help-toggle" id="helpToggle" aria-expanded="false">🇲🇽 Ver ayuda en español</button>
+<div class="help-box hidden" id="spanishHelp" aria-live="polite">
+<b id="helpHeading">Ayuda en español</b>
+<span id="helpText"></span>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div class="panel content active" id="c-vocab"></div>
+<div class="panel content" id="c-dialogue"></div>
+<div class="panel content" id="c-reading"></div>
+<div class="panel content" id="c-grammar"></div>
+<div class="panel content" id="c-speaking"></div>
+<div class="panel content" id="c-writing"></div>
+<div class="panel content" id="c-quiz"></div>
+<div class="panel">
+<button class="primary" id="done">MARK LESSON AS COMPLETED ✓</button>
+<p class="muted">Completion and points are stored locally on this device.</p>
+</div>
+</section>
+</main>
+
+<footer>OFFSHORE ENGLISH ACADEMY · Built for practical offshore communication</footer>
+
+<script src="course-data.js"></script>
+<script>
+let mi=0,li=0;
+let activeHelpTab='vocab';
+
+const $=x=>document.querySelector(x);
+const done=()=>JSON.parse(localStorage.getItem('oea_done')||'{}');
+const stats=()=>JSON.parse(localStorage.getItem('oea_stats')||'{"points":0}');
+
+function saveStats(s){
+ localStorage.setItem('oea_stats',JSON.stringify(s));
+ $('#points').textContent=s.points+' PTS';
+}
+
+function show(id){
+ ['home','modules','lessons','lesson'].forEach(x=>
+  $('#'+x).classList.toggle('hidden',x!==id)
+ );
+ scrollTo(0,0);
+ refreshOverall();
+}
+
+function refreshOverall(){
+ let d=done();
+ let n=Object.keys(d).filter(k=>d[k]).length;
+ let p=Math.min(100,n/128*100);
+ $('#overall').textContent=n+' / 128 lessons completed';
+ $('#overallBar').style.width=p+'%';
+ saveStats(stats());
+}
+
+function modules(){
+ let d=done();
+ $('#moduleGrid').innerHTML=COURSE_MODULES.map((m,i)=>{
+  let n=m.lessons.filter(l=>d[i+'-'+l.id]).length;
+  return `<button class="card" data-m="${i}">
+   <b>MODULE ${String(i+1).padStart(2,'0')}</b>
+   <strong>${m.title}</strong>
+   <span class="muted">${n}/8 lessons completed</span>
+   <div class="progress"><span style="width:${n/8*100}%"></span></div>
+  </button>`;
+ }).join('');
+}
+
+function lessons(){
+ let m=COURSE_MODULES[mi],d=done();
+ $('#moduleTitle').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;
+ $('#moduleVocab').innerHTML=m.vocabulary.map((w,i)=>
+  `<div class="word"><b>${i+1}. ${w.en}</b><span>${w.es}</span><small>Pronunciation: ${w.pron}</small></div>`
+ ).join('');
+ $('#lessonList').innerHTML=m.lessons.map((l,i)=>
+  `<button class="lesson" data-l="${i}">${String(l.id).padStart(2,'0')} · ${l.title} ${d[mi+'-'+l.id]?' ✓':''}</button>`
+ ).join('');
+}
+
+const spanishHelp={
+ vocab:{
+  title:'Vocabulario técnico',
+  text:'Aprende las palabras marítimas en inglés. Lee la pronunciación aproximada, escucha el audio y repite cada término en voz alta. Concéntrate en cinco palabras por sesión.'
+ },
+ dialogue:{
+  title:'Diálogo operativo',
+  text:'Esta conversación representa una situación a bordo. Identifica quién habla, qué informa y qué respuesta se espera. Escucha y repite las frases para acostumbrarte a comunicarte en inglés.'
+ },
+ reading:{
+  title:'Comprensión de lectura',
+  text:'Lee el informe o escenario completo. Después responde las preguntas en inglés usando la información del texto. Intenta identificar la situación, el problema, las acciones tomadas y el resultado.'
+ },
+ grammar:{
+  title:'Gramática aplicada',
+  text:'Aquí practicarás estructuras del inglés que necesitas a bordo. Observa los ejemplos y crea tus propias frases relacionadas con tus tareas como Chief Officer o Master.'
+ },
+ speaking:{
+  title:'Práctica oral',
+  text:'Lee el reto y responde en voz alta en inglés. No traduzcas palabra por palabra desde el español. Intenta comunicar primero la idea principal con frases claras y completas.'
+ },
+ writing:{
+  title:'Redacción',
+  text:'Escribe tu mensaje como si estuvieras informando al Master, a un oficial o al personal de plataforma. Incluye qué ocurrió, dónde, cuál es el estado y qué acción recomiendas.'
+ },
+ quiz:{
+  title:'Examen de conocimientos',
+  text:'Selecciona una respuesta para cada pregunta y pulsa CHECK MY ANSWERS. Revisa las explicaciones de tus errores y vuelve a intentarlo para reforzar el aprendizaje.'
+ }
+};
+
+function updateSpanishHelp(tab){
+ activeHelpTab=tab;
+ let h=spanishHelp[tab]||spanishHelp.vocab;
+ $('#helpHeading').textContent=h.title;
+ $('#helpText').textContent=h.text;
+}
+
+function toggleSpanishHelp(){
+ let box=$('#spanishHelp');
+ let button=$('#helpToggle');
+ let opening=box.classList.contains('hidden');
+ box.classList.toggle('hidden',!opening);
+ button.setAttribute('aria-expanded',String(opening));
+ button.textContent=opening?'🇲🇽 Ocultar ayuda en español':'🇲🇽 Ver ayuda en español';
+}
+
+function renderLesson(){
+ let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;
+ $('#lessonModule').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;
+ $('#lessonTitle').textContent=l.title;
+ $('#lessonObjective').textContent=c.objective+' · '+c.duration;
+
+ $('#c-vocab').innerHTML='<h3>Technical vocabulary · 5 terms</h3><div class="vocab">'+
+ c.vocabulary.map(w=>`<div class="word"><b>${w.en}</b>${w.es}<small>Say: ${w.pron}</small><small>Example: ${w.example}</small><button class="action" onclick="speak(${JSON.stringify(w.en)})">🔊 Listen</button></div>`).join('')+
+ '</div><h3>Useful expressions</h3><ul>'+c.phrases.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="muted">The module glossary contains 15 terms. Study five per short session; return for the next group when ready.</p>';
+
+ $('#c-dialogue').innerHTML='<h3>Operational scenario</h3><p>'+c.scenario+'</p><h3>Model conversation</h3>'+
+ c.dialogue.map(x=>`<div class="dialogue"><b>${x[0]}:</b> ${x[1]} <button class="action" onclick="speak(${JSON.stringify(x[1])})">🔊</button></div>`).join('')+
+ '<p class="muted">Listen, repeat aloud, then cover the text and reproduce the message in your own words.</p>';
+
+ $('#c-reading').innerHTML='<h3>Reading practice</h3><p>'+c.reading+'</p><h3>Check your understanding</h3>'+
+ c.comprehension.map((q,i)=>`<p><b>${i+1}. ${q}</b><textarea id="read${i}" placeholder="Write your answer in English..."></textarea></p>`).join('');
+
+ $('#c-grammar').innerHTML='<h3>'+c.grammar.title+'</h3><p>'+c.grammar.explain+'</p><ul>'+
+ c.grammar.examples.map(x=>'<li>'+x+'</li>').join('')+
+ '</ul><p><b>Quick practice:</b> Say one sentence about your normal routine and one about what you are doing now.</p>';
+
+ $('#c-speaking').innerHTML='<h3>Speaking challenge</h3><ol>'+
+ c.speaking.map(x=>'<li>'+x+'</li>').join('')+
+ '</ol><button class="action" onclick="speak('+JSON.stringify(c.speaking[0])+')">🔊 Listen to prompt</button><p>Record yourself with your phone if you wish. Then listen and check: Was the message clear? Did you use a complete sentence? Did you confirm the next step?</p><textarea placeholder="Optional: type what you said so you can review it..."></textarea>';
+
+ $('#c-writing').innerHTML='<h3>Writing task</h3><p>'+c.writing+'</p><textarea id="writingAnswer" placeholder="Write your message here..."></textarea><p><button class="action" onclick="showModel()">Show model answer</button></p><div id="model" class="hidden"><b>Model answer</b><p>'+c.modelAnswer+'</p></div><p class="muted">Compare your message with the model. Check clarity, facts, status and next action.</p>';
+
+ $('#c-quiz').innerHTML='<h3>Knowledge check</h3>'+
+ c.quiz.map((q,i)=>`<div class="quizq"><b>${i+1}. ${q.q}</b>${q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<div class="feedback hidden" id="fb${i}"></div></div>`).join('')+
+ '<button class="primary" onclick="gradeQuiz()">CHECK MY ANSWERS</button><p id="score" class="feedback"></p>';
+
+ let d=done();
+ $('#done').textContent=d[mi+'-'+l.id]?'COMPLETED ✓':'MARK LESSON AS COMPLETED ✓';
+
+ $('#spanishHelp').classList.add('hidden');
+ $('#helpToggle').textContent='🇲🇽 Ver ayuda en español';
+ $('#helpToggle').setAttribute('aria-expanded','false');
+
+ tabs('vocab');
+}
+
+function tabs(active){
+ let names=[
+  ['vocab','VOCABULARY'],
+  ['dialogue','DIALOGUE'],
+  ['reading','READING'],
+  ['grammar','GRAMMAR'],
+  ['speaking','SPEAKING'],
+  ['writing','WRITING'],
+  ['quiz','TEST']
+ ];
+
+ $('#tabs').innerHTML=names.map(([id,n])=>
+  `<button class="tab ${id===active?'active':''}" data-tab="${id}">${n}</button>`
+ ).join('');
+
+ updateSpanishHelp(active);
+
+ document.querySelectorAll('[data-tab]').forEach(b=>{
+  b.onclick=()=>{
+   document.querySelectorAll('.tab').forEach(x=>
+    x.classList.toggle('active',x===b)
+   );
+   document.querySelectorAll('.content').forEach(x=>
+    x.classList.toggle('active',x.id==='c-'+b.dataset.tab)
+   );
+   updateSpanishHelp(b.dataset.tab);
+  };
+ });
+}
+
+function speak(t){
+ if(!('speechSynthesis'in window)){
+  alert('Text-to-speech is not available in this browser.');
+  return;
+ }
+ let u=new SpeechSynthesisUtterance(t);
+ u.lang='en-GB';
+ u.rate=.88;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(u);
+}
+
+function showModel(){
+ $('#model').classList.toggle('hidden');
+}
+
+function gradeQuiz(){
+ let l=COURSE_MODULES[mi].lessons[li],correct=0;
+ l.content.quiz.forEach((q,i)=>{
+  let v=document.querySelector(`input[name="q${i}"]:checked`);
+  let fb=$('#fb'+i);
+  fb.classList.remove('hidden');
+  if(v&&+v.value===q.a){
+   correct++;
+   fb.textContent='✓ '+q.why;
+  }else{
+   fb.textContent='Review: '+q.why;
+  }
+ });
+ $('#score').textContent='Score: '+correct+'/'+l.content.quiz.length+' · Review the explanations and try again if needed.';
+ let s=stats();
+ s.points=(s.points||0)+correct*5;
+ saveStats(s);
+}
+
+$('#helpToggle').onclick=toggleSpanishHelp;
+
+$('#enter').onclick=()=>{
+ modules();
+ show('modules');
+};
+
+document.addEventListener('click',e=>{
+ let m=e.target.closest('[data-m]');
+ let l=e.target.closest('[data-l]');
+ let b=e.target.closest('[data-show]');
+
+ if(m){
+  mi=+m.dataset.m;
+  lessons();
+  show('lessons');
+ }
+
+ if(l){
+  li=+l.dataset.l;
+  renderLesson();
+  show('lesson');
+ }
+
+ if(b){
+  if(b.dataset.show==='modules')modules();
+  if(b.dataset.show==='lessons')lessons();
+  show(b.dataset.show);
+ }
+});
+
+$('#done').onclick=()=>{
+ let l=COURSE_MODULES[mi].lessons[li];
+ let d=done();
+ let k=mi+'-'+l.id;
+
+ if(!d[k]){
+  d[k]=true;
+  localStorage.setItem('oea_done',JSON.stringify(d));
+  let s=stats();
+  s.points=(s.points||0)+20;
+  saveStats(s);
+ }
+
+ $('#done').textContent='COMPLETED ✓';
+ refreshOverall();
+};
+
+refreshOverall();
+
+if('serviceWorker'in navigator){
+ addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
+
