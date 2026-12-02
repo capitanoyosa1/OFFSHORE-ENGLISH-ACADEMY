@@ -28,9 +28,12 @@ h1{font-size:clamp(30px,7vw,48px);line-height:1;margin:12px 0}
 .back{margin:6px 0 14px;background:none;border:1px solid #49697d;color:white;border-radius:8px;padding:9px;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px;margin-top:16px}
 .card,.lesson{background:var(--panel);border:1px solid var(--line);color:white;border-radius:12px;padding:15px;text-align:left;cursor:pointer}
-.card{min-height:116px}
+.card{min-height:220px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.module-photo{width:100%;height:145px;object-fit:cover;display:block;background:#183d56}
+.card-info{padding:12px 15px 15px;width:100%}
 .card b{color:var(--gold);font-size:11px}
 .card strong{display:block;margin:8px 0}
+.card .progress{margin-top:9px}
 .lesson{display:block;width:100%;margin:9px 0}
 .panel{background:#f2f6f8;color:var(--ink);border-radius:14px;padding:17px;margin:10px 0}
 .panel h2,.panel h3{margin:6px 0 10px}
@@ -67,7 +70,15 @@ footer{text-align:center;color:#7995a7;font-size:11px;padding:25px}
 .listen-button:active{background:#315d78}
 .voice-select{width:100%;padding:11px;border:1px solid #aabac4;border-radius:8px;background:white;color:#142536;font:inherit;margin:7px 0}
 .voice-note{font-size:12px;color:#526879;line-height:1.4}
-@media(max-width:520px){.hero{min-height:340px}.words{padding:16px}}
+@media(max-width:520px){
+ .hero{min-height:340px}
+ .words{padding:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{min-height:205px}
+ .module-photo{height:115px}
+ .card-info{padding:10px}
+ .card strong{font-size:14px}
+}
 </style>
 </head>
 
@@ -203,15 +214,45 @@ function refreshOverall(){
  saveStats(stats());
 }
 
+/* PHOTOGRAPHS FOR THE 16 COURSE MODULES */
+const modulePhotos=[
+ '01_bridge-communication.jpg',
+ '02_navigation-watch.jpg',
+ '03_safety-briefing.jpg',
+ '04_deck-inspection.jpg',
+ '05_cargo-operations.jpg',
+ '06_firefighting.jpg',
+ '07_engine-room.jpg',
+ '08_medical-emergency.jpg',
+ '09_offshore-vessel.jpg',
+ '10_radar-ecdis.jpg',
+ '11_deck-securing.jpg',
+ '12_platform-operations.jpg',
+ '13_team-leadership.jpg',
+ '14_lifesaving-equipment.jpg',
+ '15_engine-department.jpg',
+ '16_master-interview.jpg'
+];
+
 function modules(){
  let d=done();
+
  $('#moduleGrid').innerHTML=COURSE_MODULES.map((m,i)=>{
   let n=m.lessons.filter(l=>d[i+'-'+l.id]).length;
+  let photo='assets/module-photos/'+modulePhotos[i];
+
   return `<button class="card" data-m="${i}">
-   <b>MODULE ${String(i+1).padStart(2,'0')}</b>
-   <strong>${m.title}</strong>
-   <span class="muted">${n}/8 lessons completed</span>
-   <div class="progress"><span style="width:${n/8*100}%"></span></div>
+   <img class="module-photo"
+    src="${photo}"
+    alt="Module ${i+1}: ${m.title}"
+    loading="lazy"
+    onerror="this.style.display='none'">
+   <div class="card-info">
+    <b>MODULE ${String(i+1).padStart(2,'0')}</b>
+    <strong>${m.title}</strong>
+    <span class="muted">${n}/8 lessons completed</span>
+    <div class="progress"><span style="width:${n/8*100}%"></span></div>
+   </div>
   </button>`;
  }).join('');
 }
@@ -284,11 +325,19 @@ function toggleSpanishHelp(){
  button.textContent=opening?'🇲🇽 Ocultar ayuda en español':'🇲🇽 Ver ayuda en español';
 }
 
-/* BOTONES INDIVIDUALES DE AUDIO */
+/* INDIVIDUAL AUDIO BUTTONS */
 function listenButton(text,label='Listen'){
  const encoded=encodeURIComponent(String(text??''));
- return `<button type="button" class="listen-button" onclick="speak(decodeURIComponent('${encoded}'))">🔊 ${label}</button>`;
+ return `<button type="button" class="listen-button" data-speak="${encoded}">🔊 ${label}</button>`;
 }
+
+document.addEventListener('click',e=>{
+ const audioButton=e.target.closest('[data-speak]');
+ if(audioButton){
+  try{speak(decodeURIComponent(audioButton.dataset.speak));}
+  catch(error){speak(audioButton.dataset.speak);}
+ }
+});
 
 function renderLesson(){
  let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;
@@ -438,7 +487,7 @@ function tabs(active){
  });
 }
 
-/* MOTOR DE AUDIO Y SELECCIÓN DE VOZ */
+/* AUDIO ENGINE AND VOICE SELECTION */
 
 function voiceScore(v){
  const name=(v.name||'').toLowerCase();
