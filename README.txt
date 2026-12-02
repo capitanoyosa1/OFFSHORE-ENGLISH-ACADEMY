@@ -1,19 +1,32 @@
-OFFSHORE ENGLISH ACADEMY — COURSE UPDATE v2
+OFFSHORE ENGLISH ACADEMY — V3.1 UPDATE
+TRAIN. COMMUNICATE. LEAD. BE READY.
 
-This package contains the offline-ready PWA course: 16 modules and 128 lessons.
-Each lesson includes five focused vocabulary terms, translations, approximate pronunciation, examples, useful phrases, an operational scenario, a model dialogue, reading comprehension, grammar guidance, speaking prompts, a writing task, and a three-question knowledge check with explanations.
+PACKAGE CONTENTS
+- index.html: lesson interface, section-by-section Spanish translation and learning checks
+- manifest.webmanifest: installable PWA identity and description
+- sw.js: offline cache for the application and all course modules
+- course-data1.js through course-data16.js: 16 modules / 128 lessons
+- assets/: original ship cover and application icons
 
-INSTALL / UPDATE
-1. Upload and replace the files in the ROOT of the existing GitHub repository OFFSHORE-ENGLISH-ACADEMY.
-2. Keep the assets folder and its three original image files.
-3. Wait for GitHub Pages to finish deploying.
-4. Open the existing app URL in Chrome while online, refresh, then close and reopen it.
-5. The service worker cache has been versioned to oea-course-v2. The app icon and design are preserved.
+LANGUAGE SUPPORT
+- English remains the main course language.
+- Each lesson section (vocabulary, dialogue, reading, grammar, speaking, writing and test) has its own “Ver traducción de esta sección en español” control.
+- The control translates the actual visible text of that section when internet is available.
+- Successful translations are saved on the device and can be viewed again offline. A section not previously translated still requires an internet connection for its first translation.
+- The separate Spanish guidance button provides study instructions; it is not a substitute for the section translation controls.
 
-The existing local progress key (oea_done) is preserved. Points use oea_stats. Do not clear Chrome site data if you want to preserve progress.
+WRITING AND SPEAKING REVIEW
+- Writing review uses LanguageTool's public English grammar endpoint when online. If offline or unavailable, the answer is saved as pending.
+- Speaking practice uses browser speech recognition where supported. The displayed comparison is a text estimate, NOT a phonetic pronunciation score.
+- A lesson cannot be marked complete until both writing and speaking reviews have a completed status. Pending answers must be submitted again after reconnecting.
 
-OFFLINE
-The lesson text and images are cached for offline use after the first successful online load. AI-generated conversation feedback is not included; this package provides prepared examples and self-checks. Audio uses the device/browser English text-to-speech voices and may require an installed voice or internet access.
+OFFLINE USE
+- The service worker caches the app shell, original assets and all 16 course-data files.
+- Previously requested Spanish section translations are stored locally for offline reference. First-time translations require internet.
+- Progress keys preserved: oea_done and oea_stats. Review keys: oea_reviews and oea_pending. Translation cache: oea_translation_cache_v1.
+- Do not clear Chrome site data if you want to preserve progress and saved translations.
 
-IMPORTANT
-This is English-language training, not operational or certification guidance. Follow the vessel SMS, Master's orders and company procedures in real operations.
+PUBLISH / UPDATE
+Upload the updated index.html, README.txt, manifest.webmanifest and sw.js to the ROOT of the existing GitHub Pages repository, replacing the matching files. Keep course-data1.js through course-data16.js and the assets folder. Connect to the internet and reload the app so the new service worker can install.
+
+For actual vessel operations, always follow the vessel SMS, Master's orders and company procedures. This app is language training, not operational or certification guidance.

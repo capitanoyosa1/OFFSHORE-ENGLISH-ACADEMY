@@ -1,4 +1,4 @@
-const CACHE='oea-course-v4';
+const CACHE='oea-course-v5';
 const MODULES=Array.from({length:16},(_,i)=>'./course-data'+(i+1)+'.js');
 const CORE=['./','./index.html','./manifest.webmanifest','./assets/cover-ship.jpg','./assets/icon-192.png','./assets/icon-512.png',...MODULES];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));

@@ -9,6 +9,10 @@
 .translation-help ul{margin:7px 0;padding-left:20px}
 .translation-help li{margin:5px 0;line-height:1.45}
 .translation-help small{display:block;color:#526879;margin-top:2px}
+.section-translation{margin:10px 0;padding:10px;border:1px dashed #9aafbb;border-radius:9px;background:#f7fafb}
+.section-translation button{margin:0 0 8px}
+.section-translation .translated-text{white-space:pre-wrap;line-height:1.55;color:#18384b}
+.section-translation .translation-status{font-size:12px;color:#526879;margin:5px 0}
 .review-result{white-space:pre-wrap;background:#eaf2f6;border-radius:8px;padding:10px;margin:8px 0;color:#17364a;font-size:13px}.pending{color:#8a4c00;font-weight:700}.ok{color:#17643a;font-weight:700}
 </style></head><body><header><div>OFFSHORE ENGLISH ACADEMY<small>TRAIN. COMMUNICATE. LEAD. BE READY.</small></div><div class="stat" id="points">0 PTS</div></header><main>
 <section id="home"><div class="hero"><img src="assets/cover-ship.jpg" alt="Offshore vessel at sea"><div class="words"><div class="gold">MARITIME ENGLISH TRAINING</div><h1>OFFSHORE<br>ENGLISH ACADEMY</h1><div class="gold">TRAIN. COMMUNICATE. LEAD. BE READY.</div><button class="primary" id="enter">ENTER THE COURSE</button></div></div><h2>Your training</h2><p class="muted">16 modules · 128 lessons · Offline-ready course</p><div class="panel"><b id="overall">0 / 128 lessons completed</b><div class="progress"><span id="overallBar" style="width:0%"></span></div><p class="muted">Your progress is saved on this device. Study in short 10-minute sessions.</p></div><div class="notice">This is English-language training. Always follow the vessel's SMS, Master's orders and company procedures for real operations.</div></section>
@@ -16,7 +20,7 @@
 <section id="lessons" class="hidden"><button class="back" data-show="modules">← MODULES</button><h2 id="moduleTitle"></h2><div class="panel"><b>Module vocabulary</b><p class="muted">15 technical terms. Learn about five at a time.</p><div id="moduleVocab" class="vocab"></div></div><div id="lessonList"></div></section>
 <section id="lesson" class="hidden"><button class="back" data-show="lessons">← LESSONS</button><div class="gold" id="lessonModule"></div><h2 id="lessonTitle"></h2><p class="muted" id="lessonObjective"></p><div class="tabs" id="tabs"></div>
 <div class="translation-tools">
-  <button class="action translation-toggle" id="translationToggle" type="button" aria-expanded="false">Ver ayuda en español · Show Spanish help</button>
+  <button class="action translation-toggle" id="translationToggle" type="button" aria-expanded="false">Ver ayuda e instrucciones en español · Show Spanish guidance</button>
   <div class="panel translation-help hidden" id="translationHelp" aria-live="polite"></div>
 </div><div class="panel content active" id="c-vocab"></div><div class="panel content" id="c-dialogue"></div><div class="panel content" id="c-reading"></div><div class="panel content" id="c-grammar"></div><div class="panel content" id="c-speaking"></div><div class="panel content" id="c-writing"></div><div class="panel content" id="c-quiz"></div><div class="panel"><button class="primary" id="done">MARK LESSON AS COMPLETED ✓</button><p class="muted" id="reviewGate">Submit your writing and speaking tasks for review before completing this lesson. If offline, they will remain pending.</p></div></section>
 </main><footer>OFFSHORE ENGLISH ACADEMY · Built for practical offshore communication</footer>
@@ -46,7 +50,7 @@ $('#c-grammar').innerHTML='<h3>'+c.grammar.title+'</h3><p>'+c.grammar.explain+'<
 $('#c-speaking').innerHTML='<h3>Speaking challenge</h3><ol>'+c.speaking.map(x=>'<li>'+x+'</li>').join('')+'</ol><button class="action" onclick="speak('+JSON.stringify(c.speaking[0])+')">🔊 Listen to prompt</button><p>Record yourself with your phone if you wish. Then listen and check: Was the message clear? Did you use a complete sentence? Did you confirm the next step?</p><textarea id="speakingAnswer" placeholder="Your spoken answer / transcript appears here. You can also type it..."></textarea><p><button class="action" id="startSpeaking" type="button">🎙 Start speaking practice</button> <button class="action" id="submitSpeaking" type="button">Submit speaking for review</button></p><div id="speakingFeedback" class="notice hidden" aria-live="polite"></div>';
 $('#c-writing').innerHTML='<h3>Writing task</h3><p>'+c.writing+'</p><textarea id="writingAnswer" placeholder="Write your message in English..."></textarea><p><button class="action" id="submitWriting" type="button">Check grammar / Save for review</button></p><div id="writingFeedback" class="notice hidden" aria-live="polite"></div><p><button class="action" onclick="showModel()">Show model answer</button></p><div id="model" class="hidden"><b>Model answer</b><p>'+c.modelAnswer+'</p></div><p class="muted">Compare your message with the model. Check clarity, facts, status and next action.</p>';
 $('#c-quiz').innerHTML='<h3>Knowledge check</h3>'+c.quiz.map((q,i)=>`<div class="quizq"><b>${i+1}. ${q.q}</b>${q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<div class="feedback hidden" id="fb${i}"></div></div>`).join('')+'<button class="primary" onclick="gradeQuiz()">CHECK MY ANSWERS</button><p id="score" class="feedback"></p>';
-let d=done();$('#done').textContent=d[mi+'-'+l.id]?'COMPLETED ✓':'MARK LESSON AS COMPLETED ✓';tabs('vocab');translationHelpOpen=false;updateTranslationHelp();refreshReviewGate()}
+let d=done();$('#done').textContent=d[mi+'-'+l.id]?'COMPLETED ✓':'MARK LESSON AS COMPLETED ✓';tabs('vocab');addSectionTranslationControls();translationHelpOpen=false;updateTranslationHelp();refreshReviewGate()}
 function tabs(active){let names=[['vocab','VOCABULARY'],['dialogue','DIALOGUE'],['reading','READING'],['grammar','GRAMMAR'],['speaking','SPEAKING'],['writing','WRITING'],['quiz','TEST']];$('#tabs').innerHTML=names.map(([id,n])=>`<button class="tab ${id===active?'active':''}" data-tab="${id}">${n}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id==='c-'+b.dataset.tab));if(translationHelpOpen)updateTranslationHelp()})}
 let translationHelpOpen=false;
 function helpEscape(value){
@@ -105,7 +109,53 @@ function updateTranslationHelp(){
   panel.innerHTML=spanishHelpHTML();
   panel.classList.toggle('hidden',!translationHelpOpen);
   button.setAttribute('aria-expanded',String(translationHelpOpen));
-  button.textContent=translationHelpOpen?'Ocultar ayuda en español · Hide Spanish help':'Ver ayuda en español · Show Spanish help';
+  button.textContent=translationHelpOpen?'Ocultar ayuda en español · Hide Spanish help':'Ver ayuda e instrucciones en español · Show Spanish guidance';
+}
+
+// On-demand Spanish translation of the ACTUAL text in the selected lesson section.
+// Results are cached on this device, so previously translated sections remain available offline.
+const OEA_TRANSLATION_CACHE_KEY='oea_translation_cache_v1';
+function readTranslationCache(){try{return JSON.parse(localStorage.getItem(OEA_TRANSLATION_CACHE_KEY)||'{}')}catch(e){return {}}}
+function writeTranslationCache(cache){try{const keys=Object.keys(cache);if(keys.length>180){keys.slice(0,keys.length-180).forEach(k=>delete cache[k])}localStorage.setItem(OEA_TRANSLATION_CACHE_KEY,JSON.stringify(cache))}catch(e){/* Storage may be full; translation still works online. */}}
+function translationSource(panel){
+  const clone=panel.cloneNode(true);
+  clone.querySelectorAll('button,textarea,input,select,.section-translation,.feedback.hidden,.hidden').forEach(n=>n.remove());
+  return (clone.innerText||clone.textContent||'').replace(/\n{3,}/g,'\n\n').trim();
+}
+function splitTranslationText(text,max=430){
+  const parts=[];let remaining=text;
+  while(remaining.length>max){let cut=Math.max(remaining.lastIndexOf('. ',max),remaining.lastIndexOf('? ',max),remaining.lastIndexOf('! ',max),remaining.lastIndexOf('\n',max),remaining.lastIndexOf(' ',max));if(cut<100)cut=max;else if(remaining[cut]===' ')cut++;parts.push(remaining.slice(0,cut).trim());remaining=remaining.slice(cut).trim()}
+  if(remaining)parts.push(remaining);return parts;
+}
+async function translateSection(panel,output,status,button){
+  const key='m'+mi+'-l'+li+'-'+panel.id,cache=readTranslationCache();
+  if(cache[key]){output.textContent=cache[key];output.classList.remove('hidden');status.textContent='Traducción guardada en este dispositivo.';button.textContent='Ocultar traducción';return}
+  if(!navigator.onLine){status.textContent='Esta sección aún no tiene traducción guardada. Conéctate a internet para traducirla; después quedará disponible sin conexión.';return}
+  const source=translationSource(panel);if(!source){status.textContent='No hay texto disponible para traducir en esta sección.';return}
+  button.disabled=true;button.textContent='Traduciendo…';status.textContent='Traduciendo el contenido de esta sección al español…';
+  try{
+    const chunks=splitTranslationText(source),translated=[];
+    for(const chunk of chunks){
+      const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair=en|es';
+      const response=await fetch(url);if(!response.ok)throw new Error('Servicio de traducción no disponible');
+      const data=await response.json();const result=data?.responseData?.translatedText;
+      if(!result||data.responseStatus>=400)throw new Error('No se recibió una traducción válida');
+      translated.push(result.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'));
+    }
+    const result=translated.join('\n\n');cache[key]=result;writeTranslationCache(cache);output.textContent=result;output.classList.remove('hidden');status.textContent='Traducción disponible y guardada para consultar sin conexión.';button.textContent='Ocultar traducción';
+  }catch(error){status.textContent='No fue posible traducir ahora. Conserva el inglés y vuelve a intentarlo cuando haya conexión.';button.textContent='Intentar traducción';}
+  finally{button.disabled=false;}
+}
+function addSectionTranslationControls(){
+  document.querySelectorAll('#lesson .content').forEach(panel=>{
+    panel.querySelectorAll('.section-translation').forEach(x=>x.remove());
+    const wrap=document.createElement('div');wrap.className='section-translation';
+    const button=document.createElement('button');button.type='button';button.className='action';button.textContent='Ver traducción de esta sección en español';
+    const status=document.createElement('p');status.className='translation-status';status.textContent='Traduce el vocabulario, diálogo, lectura, gramática, práctica o examen de esta sección.';
+    const output=document.createElement('div');output.className='translated-text hidden';output.setAttribute('aria-live','polite');
+    button.addEventListener('click',()=>{if(!output.classList.contains('hidden')){output.classList.add('hidden');button.textContent='Ver traducción de esta sección en español';return}translateSection(panel,output,status,button)});
+    wrap.append(button,status,output);panel.appendChild(wrap);
+  });
 }
 
 function reviewState(){try{return JSON.parse(localStorage.getItem('oea_reviews')||'{}')}catch(e){return {}}}
