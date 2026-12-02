@@ -8,6 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>OFFSHORE ENGLISH ACADEMY</title>
+
 <style>
 :root{--bg:#071827;--panel:#102d43;--line:#294c62;--gold:#e6b85c;--muted:#a9c1cf;--ink:#142536}
 *{box-sizing:border-box}
@@ -58,89 +59,110 @@ footer{text-align:center;color:#7995a7;font-size:11px;padding:25px}
 .help-toggle{width:100%;text-align:left;background:#183d56;color:white;border:1px solid #54748a;border-radius:9px;padding:12px;font-weight:750;cursor:pointer;margin:12px 0 0}
 .help-box{background:#fff4d9;color:#263746;border-left:4px solid #d29a27;border-radius:9px;padding:14px;margin:8px 0 14px;line-height:1.5}
 .help-box b{display:block;margin-bottom:5px;color:#785313}
+.audio-panel{position:relative}
+.audio-panel button{margin:4px 4px 4px 0}
+#audioStatus{font-weight:650}
 @media(max-width:520px){.hero{min-height:340px}.words{padding:16px}}
 </style>
 </head>
+
 <body>
 <header>
-<div>OFFSHORE ENGLISH ACADEMY<small>TRAIN. COMMUNICATE. LEAD. BE READY.</small></div>
-<div class="stat" id="points">0 PTS</div>
+ <div>OFFSHORE ENGLISH ACADEMY
+  <small>TRAIN. COMMUNICATE. LEAD. BE READY.</small>
+ </div>
+ <div class="stat" id="points">0 PTS</div>
 </header>
 
 <main>
 <section id="home">
-<div class="hero">
-<img src="assets/cover-ship.jpg" alt="Offshore vessel at sea">
-<div class="words">
-<div class="gold">MARITIME ENGLISH TRAINING</div>
-<h1>OFFSHORE<br>ENGLISH ACADEMY</h1>
-<div class="gold">TRAIN. COMMUNICATE. LEAD. BE READY.</div>
-<button class="primary" id="enter">ENTER THE COURSE</button>
-</div>
-</div>
-<h2>Your training</h2>
-<p class="muted">16 modules · 128 lessons · Offline-ready course</p>
-<div class="panel">
-<b id="overall">0 / 128 lessons completed</b>
-<div class="progress"><span id="overallBar" style="width:0%"></span></div>
-<p class="muted">Your progress is saved on this device. Study in short 10-minute sessions.</p>
-</div>
-<div class="notice">This is English-language training. Always follow the vessel's SMS, Master's orders and company procedures for real operations.</div>
+ <div class="hero">
+  <img src="assets/cover-ship.jpg" alt="Offshore vessel at sea">
+  <div class="words">
+   <div class="gold">MARITIME ENGLISH TRAINING</div>
+   <h1>OFFSHORE<br>ENGLISH ACADEMY</h1>
+   <div class="gold">TRAIN. COMMUNICATE. LEAD. BE READY.</div>
+   <button class="primary" id="enter">ENTER THE COURSE</button>
+  </div>
+ </div>
+ <h2>Your training</h2>
+ <p class="muted">16 modules · 128 lessons · Offline-ready course</p>
+ <div class="panel">
+  <b id="overall">0 / 128 lessons completed</b>
+  <div class="progress"><span id="overallBar" style="width:0%"></span></div>
+  <p class="muted">Your progress is saved on this device. Study in short 10-minute sessions.</p>
+ </div>
+ <div class="notice">This is English-language training. Always follow the vessel's SMS, Master's orders and company procedures for real operations.</div>
 </section>
 
 <section id="modules" class="hidden">
-<button class="back" data-show="home">← HOME</button>
-<h2>COURSE MODULES</h2>
-<p class="muted">Select a module to open its 8 lessons and technical vocabulary.</p>
-<div class="grid" id="moduleGrid"></div>
+ <button class="back" data-show="home">← HOME</button>
+ <h2>COURSE MODULES</h2>
+ <p class="muted">Select a module to open its 8 lessons and technical vocabulary.</p>
+ <div class="grid" id="moduleGrid"></div>
 </section>
 
 <section id="lessons" class="hidden">
-<button class="back" data-show="modules">← MODULES</button>
-<h2 id="moduleTitle"></h2>
-<div class="panel">
-<b>Module vocabulary</b>
-<p class="muted">15 technical terms. Learn about five at a time.</p>
-<div id="moduleVocab" class="vocab"></div>
-</div>
-<div id="lessonList"></div>
+ <button class="back" data-show="modules">← MODULES</button>
+ <h2 id="moduleTitle"></h2>
+ <div class="panel">
+  <b>Module vocabulary</b>
+  <p class="muted">15 technical terms. Learn about five at a time.</p>
+  <div id="moduleVocab" class="vocab"></div>
+ </div>
+ <div id="lessonList"></div>
 </section>
 
 <section id="lesson" class="hidden">
-<button class="back" data-show="lessons">← LESSONS</button>
-<div class="gold" id="lessonModule"></div>
-<h2 id="lessonTitle"></h2>
-<p class="muted" id="lessonObjective"></p>
+ <button class="back" data-show="lessons">← LESSONS</button>
+ <div class="gold" id="lessonModule"></div>
+ <h2 id="lessonTitle"></h2>
+ <p class="muted" id="lessonObjective"></p>
 
-<button class="help-toggle" id="helpToggle" aria-expanded="false">🇲🇽 Ver ayuda en español</button>
-<div class="help-box hidden" id="spanishHelp" aria-live="polite">
-<b id="helpHeading">Ayuda en español</b>
-<span id="helpText"></span>
-</div>
+ <button class="help-toggle" id="helpToggle" aria-expanded="false">🇲🇽 Ver ayuda en español</button>
+ <div class="help-box hidden" id="spanishHelp" aria-live="polite">
+  <b id="helpHeading">Ayuda en español</b>
+  <span id="helpText"></span>
+ </div>
 
-<div class="tabs" id="tabs"></div>
-<div class="panel content active" id="c-vocab"></div>
-<div class="panel content" id="c-dialogue"></div>
-<div class="panel content" id="c-reading"></div>
-<div class="panel content" id="c-grammar"></div>
-<div class="panel content" id="c-speaking"></div>
-<div class="panel content" id="c-writing"></div>
-<div class="panel content" id="c-quiz"></div>
-<div class="panel">
-<button class="primary" id="done">MARK LESSON AS COMPLETED ✓</button>
-<p class="muted">Completion and points are stored locally on this device.</p>
-</div>
+ <div class="tabs" id="tabs"></div>
+
+ <div class="panel audio-panel" id="audioPanel">
+  <h3>🎧 AUDIO PLAYER</h3>
+  <button class="primary" onclick="speakActiveSection()">▶ PLAY SECTION</button>
+  <button class="action" onclick="pauseAudio()">⏸ PAUSE</button>
+  <button class="action" onclick="resumeAudio()">▶ RESUME</button>
+  <button class="action" onclick="stopAudio()">■ STOP</button>
+  <p id="audioStatus" class="muted">Ready to listen. Select a section and press PLAY SECTION.</p>
+ </div>
+
+ <div class="panel content active" id="c-vocab"></div>
+ <div class="panel content" id="c-dialogue"></div>
+ <div class="panel content" id="c-reading"></div>
+ <div class="panel content" id="c-grammar"></div>
+ <div class="panel content" id="c-speaking"></div>
+ <div class="panel content" id="c-writing"></div>
+ <div class="panel content" id="c-quiz"></div>
+
+ <div class="panel">
+  <button class="primary" id="done">MARK LESSON AS COMPLETED ✓</button>
+  <p class="muted">Completion and points are stored locally on this device.</p>
+ </div>
 </section>
 </main>
 
 <footer>OFFSHORE ENGLISH ACADEMY · Built for practical offshore communication</footer>
 
 <script src="course-data.js"></script>
+
 <script>
 let mi=0,li=0;
 let activeHelpTab='vocab';
+let currentUtterance=null;
+let availableVoices=[];
 
 const $=x=>document.querySelector(x);
+
 const done=()=>JSON.parse(localStorage.getItem('oea_done')||'{}');
 const stats=()=>JSON.parse(localStorage.getItem('oea_stats')||'{"points":0}');
 
@@ -150,10 +172,11 @@ function saveStats(s){
 }
 
 function show(id){
+ stopAudio();
  ['home','modules','lessons','lesson'].forEach(x=>
   $('#'+x).classList.toggle('hidden',x!==id)
  );
- scrollTo(0,0);
+ window.scrollTo(0,0);
  refreshOverall();
 }
 
@@ -181,10 +204,18 @@ function modules(){
 
 function lessons(){
  let m=COURSE_MODULES[mi],d=done();
+
  $('#moduleTitle').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;
+
  $('#moduleVocab').innerHTML=m.vocabulary.map((w,i)=>
-  `<div class="word"><b>${i+1}. ${w.en}</b><span>${w.es}</span><small>Pronunciation: ${w.pron}</small></div>`
+  `<div class="word">
+   <b>${i+1}. ${w.en}</b>
+   <span>${w.es}</span>
+   <small>Pronunciation: ${w.pron}</small>
+   <button class="action" onclick="speak(${JSON.stringify(w.en)})">🔊 Listen</button>
+  </div>`
  ).join('');
+
  $('#lessonList').innerHTML=m.lessons.map((l,i)=>
   `<button class="lesson" data-l="${i}">${String(l.id).padStart(2,'0')} · ${l.title} ${d[mi+'-'+l.id]?' ✓':''}</button>`
  ).join('');
@@ -232,6 +263,7 @@ function toggleSpanishHelp(){
  let box=$('#spanishHelp');
  let button=$('#helpToggle');
  let opening=box.classList.contains('hidden');
+
  box.classList.toggle('hidden',!opening);
  button.setAttribute('aria-expanded',String(opening));
  button.textContent=opening?'🇲🇽 Ocultar ayuda en español':'🇲🇽 Ver ayuda en español';
@@ -239,34 +271,68 @@ function toggleSpanishHelp(){
 
 function renderLesson(){
  let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;
+
  $('#lessonModule').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;
  $('#lessonTitle').textContent=l.title;
  $('#lessonObjective').textContent=c.objective+' · '+c.duration;
 
- $('#c-vocab').innerHTML='<h3>Technical vocabulary · 5 terms</h3><div class="vocab">'+
- c.vocabulary.map(w=>`<div class="word"><b>${w.en}</b>${w.es}<small>Say: ${w.pron}</small><small>Example: ${w.example}</small><button class="action" onclick="speak(${JSON.stringify(w.en)})">🔊 Listen</button></div>`).join('')+
- '</div><h3>Useful expressions</h3><ul>'+c.phrases.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="muted">The module glossary contains 15 terms. Study five per short session; return for the next group when ready.</p>';
+ $('#c-vocab').innerHTML=
+  '<h3>Technical vocabulary · 5 terms</h3><div class="vocab">'+
+  c.vocabulary.map(w=>`
+   <div class="word">
+    <b>${w.en}</b>${w.es}
+    <small>Say: ${w.pron}</small>
+    <small>Example: ${w.example}</small>
+    <button class="action" onclick="speak(${JSON.stringify(w.en)})">🔊 Listen</button>
+    <button class="action" onclick="speak(${JSON.stringify(w.example)})">▶ Example</button>
+   </div>`).join('')+
+  '</div><h3>Useful expressions</h3><ul>'+
+  c.phrases.map(x=>'<li>'+x+'</li>').join('')+
+  '</ul><p class="muted">The module glossary contains 15 terms. Study five per short session; return for the next group when ready.</p>';
 
- $('#c-dialogue').innerHTML='<h3>Operational scenario</h3><p>'+c.scenario+'</p><h3>Model conversation</h3>'+
- c.dialogue.map(x=>`<div class="dialogue"><b>${x[0]}:</b> ${x[1]} <button class="action" onclick="speak(${JSON.stringify(x[1])})">🔊</button></div>`).join('')+
- '<p class="muted">Listen, repeat aloud, then cover the text and reproduce the message in your own words.</p>';
+ $('#c-dialogue').innerHTML=
+  '<h3>Operational scenario</h3><p>'+c.scenario+'</p><h3>Model conversation</h3>'+
+  c.dialogue.map(x=>`
+   <div class="dialogue">
+    <b>${x[0]}:</b> ${x[1]}
+    <button class="action" onclick="speak(${JSON.stringify(x[1])})">🔊 Listen</button>
+   </div>`).join('')+
+  '<p class="muted">Listen, repeat aloud, then cover the text and reproduce the message in your own words.</p>';
 
- $('#c-reading').innerHTML='<h3>Reading practice</h3><p>'+c.reading+'</p><h3>Check your understanding</h3>'+
- c.comprehension.map((q,i)=>`<p><b>${i+1}. ${q}</b><textarea id="read${i}" placeholder="Write your answer in English..."></textarea></p>`).join('');
+ $('#c-reading').innerHTML=
+  '<h3>Reading practice</h3><p>'+c.reading+'</p><h3>Check your understanding</h3>'+
+  c.comprehension.map((q,i)=>
+   `<p><b>${i+1}. ${q}</b><textarea id="read${i}" placeholder="Write your answer in English..."></textarea></p>`
+  ).join('');
 
- $('#c-grammar').innerHTML='<h3>'+c.grammar.title+'</h3><p>'+c.grammar.explain+'</p><ul>'+
- c.grammar.examples.map(x=>'<li>'+x+'</li>').join('')+
- '</ul><p><b>Quick practice:</b> Say one sentence about your normal routine and one about what you are doing now.</p>';
+ $('#c-grammar').innerHTML=
+  '<h3>'+c.grammar.title+'</h3><p>'+c.grammar.explain+'</p><ul>'+
+  c.grammar.examples.map(x=>'<li>'+x+'</li>').join('')+
+  '</ul><p><b>Quick practice:</b> Say one sentence about your normal routine and one about what you are doing now.</p>';
 
- $('#c-speaking').innerHTML='<h3>Speaking challenge</h3><ol>'+
- c.speaking.map(x=>'<li>'+x+'</li>').join('')+
- '</ol><button class="action" onclick="speak('+JSON.stringify(c.speaking[0])+')">🔊 Listen to prompt</button><p>Record yourself with your phone if you wish. Then listen and check: Was the message clear? Did you use a complete sentence? Did you confirm the next step?</p><textarea placeholder="Optional: type what you said so you can review it..."></textarea>';
+ $('#c-speaking').innerHTML=
+  '<h3>Speaking challenge</h3><ol>'+
+  c.speaking.map(x=>'<li>'+x+'</li>').join('')+
+  '</ol><p>Record yourself with your phone if you wish. Then listen and check: Was the message clear? Did you use a complete sentence? Did you confirm the next step?</p>'+
+  '<textarea placeholder="Optional: type what you said so you can review it..."></textarea>';
 
- $('#c-writing').innerHTML='<h3>Writing task</h3><p>'+c.writing+'</p><textarea id="writingAnswer" placeholder="Write your message here..."></textarea><p><button class="action" onclick="showModel()">Show model answer</button></p><div id="model" class="hidden"><b>Model answer</b><p>'+c.modelAnswer+'</p></div><p class="muted">Compare your message with the model. Check clarity, facts, status and next action.</p>';
+ $('#c-writing').innerHTML=
+  '<h3>Writing task</h3><p>'+c.writing+'</p>'+
+  '<textarea id="writingAnswer" placeholder="Write your message here..."></textarea>'+
+  '<p><button class="action" onclick="showModel()">Show model answer</button></p>'+
+  '<div id="model" class="hidden"><b>Model answer</b><p>'+c.modelAnswer+'</p></div>'+
+  '<p class="muted">Compare your message with the model. Check clarity, facts, status and next action.</p>';
 
- $('#c-quiz').innerHTML='<h3>Knowledge check</h3>'+
- c.quiz.map((q,i)=>`<div class="quizq"><b>${i+1}. ${q.q}</b>${q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<div class="feedback hidden" id="fb${i}"></div></div>`).join('')+
- '<button class="primary" onclick="gradeQuiz()">CHECK MY ANSWERS</button><p id="score" class="feedback"></p>';
+ $('#c-quiz').innerHTML=
+  '<h3>Knowledge check</h3>'+
+  c.quiz.map((q,i)=>
+   `<div class="quizq">
+    <b>${i+1}. ${q.q}</b>
+    ${q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}
+    <div class="feedback hidden" id="fb${i}"></div>
+   </div>`
+  ).join('')+
+  '<button class="primary" onclick="gradeQuiz()">CHECK MY ANSWERS</button><p id="score" class="feedback"></p>';
 
  let d=done();
  $('#done').textContent=d[mi+'-'+l.id]?'COMPLETED ✓':'MARK LESSON AS COMPLETED ✓';
@@ -297,27 +363,123 @@ function tabs(active){
 
  document.querySelectorAll('[data-tab]').forEach(b=>{
   b.onclick=()=>{
+   stopAudio();
+
    document.querySelectorAll('.tab').forEach(x=>
     x.classList.toggle('active',x===b)
    );
+
    document.querySelectorAll('.content').forEach(x=>
     x.classList.toggle('active',x.id==='c-'+b.dataset.tab)
    );
+
    updateSpanishHelp(b.dataset.tab);
   };
  });
 }
 
+/* AUDIO ENGINE */
+
+function loadVoices(){
+ if(!('speechSynthesis' in window)) return;
+ availableVoices=speechSynthesis.getVoices();
+}
+
+if('speechSynthesis' in window){
+ loadVoices();
+ speechSynthesis.onvoiceschanged=loadVoices;
+}
+
+function audioStatus(message){
+ const el=$('#audioStatus');
+ if(el) el.textContent=message;
+}
+
 function speak(t){
- if(!('speechSynthesis'in window)){
-  alert('Text-to-speech is not available in this browser.');
+ if(!('speechSynthesis' in window)){
+  audioStatus('Speech is not supported by this browser.');
+  alert('Your browser does not support text-to-speech.');
   return;
  }
- let u=new SpeechSynthesisUtterance(t);
- u.lang='en-GB';
- u.rate=.88;
+
+ if(!t || !String(t).trim()){
+  audioStatus('There is no text to play.');
+  return;
+ }
+
  speechSynthesis.cancel();
- speechSynthesis.speak(u);
+
+ const utterance=new SpeechSynthesisUtterance(String(t).trim());
+ const voices=availableVoices.length?availableVoices:speechSynthesis.getVoices();
+
+ const voice=
+  voices.find(v=>v.lang.toLowerCase()==='en-gb')||
+  voices.find(v=>v.lang.toLowerCase().startsWith('en-gb'))||
+  voices.find(v=>v.lang.toLowerCase().startsWith('en-us'))||
+  voices.find(v=>v.lang.toLowerCase().startsWith('en'));
+
+ if(voice){
+  utterance.voice=voice;
+  utterance.lang=voice.lang;
+ }else{
+  utterance.lang='en-GB';
+ }
+
+ utterance.rate=0.85;
+ utterance.pitch=1;
+
+ utterance.onstart=()=>audioStatus('🔊 Playing English audio...');
+ utterance.onend=()=>audioStatus('✓ Audio finished. Ready to repeat.');
+ utterance.onerror=e=>{
+  audioStatus('Audio error: '+e.error+'. Check Android text-to-speech settings.');
+ };
+
+ currentUtterance=utterance;
+ speechSynthesis.speak(utterance);
+}
+
+function pauseAudio(){
+ if('speechSynthesis' in window && speechSynthesis.speaking && !speechSynthesis.paused){
+  speechSynthesis.pause();
+  audioStatus('⏸ Audio paused.');
+ }
+}
+
+function resumeAudio(){
+ if('speechSynthesis' in window && speechSynthesis.paused){
+  speechSynthesis.resume();
+  audioStatus('▶ Audio resumed.');
+ }
+}
+
+function stopAudio(){
+ if('speechSynthesis' in window){
+  speechSynthesis.cancel();
+ }
+ currentUtterance=null;
+ audioStatus('■ Audio stopped.');
+}
+
+function speakActiveSection(){
+ const active=document.querySelector('.content.active');
+
+ if(!active){
+  audioStatus('Select a lesson section first.');
+  return;
+ }
+
+ const clone=active.cloneNode(true);
+
+ clone.querySelectorAll('button,textarea,input,.feedback').forEach(el=>el.remove());
+
+ const text=clone.innerText||clone.textContent;
+
+ if(!text.trim()){
+  audioStatus('There is no text to play in this section.');
+  return;
+ }
+
+ speak(text);
 }
 
 function showModel(){
@@ -326,10 +488,13 @@ function showModel(){
 
 function gradeQuiz(){
  let l=COURSE_MODULES[mi].lessons[li],correct=0;
+
  l.content.quiz.forEach((q,i)=>{
   let v=document.querySelector(`input[name="q${i}"]:checked`);
   let fb=$('#fb'+i);
+
   fb.classList.remove('hidden');
+
   if(v&&+v.value===q.a){
    correct++;
    fb.textContent='✓ '+q.why;
@@ -337,7 +502,9 @@ function gradeQuiz(){
    fb.textContent='Review: '+q.why;
   }
  });
+
  $('#score').textContent='Score: '+correct+'/'+l.content.quiz.length+' · Review the explanations and try again if needed.';
+
  let s=stats();
  s.points=(s.points||0)+correct*5;
  saveStats(s);
@@ -382,6 +549,7 @@ $('#done').onclick=()=>{
  if(!d[k]){
   d[k]=true;
   localStorage.setItem('oea_done',JSON.stringify(d));
+
   let s=stats();
   s.points=(s.points||0)+20;
   saveStats(s);
@@ -393,10 +561,11 @@ $('#done').onclick=()=>{
 
 refreshOverall();
 
-if('serviceWorker'in navigator){
- addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){
+ addEventListener('load',()=>{
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ });
 }
 </script>
 </body>
 </html>
-
