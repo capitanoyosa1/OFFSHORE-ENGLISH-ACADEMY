@@ -62,6 +62,10 @@ footer{text-align:center;color:#7995a7;font-size:11px;padding:25px}
 .audio-panel{position:relative}
 .audio-panel button{margin:4px 4px 4px 0}
 #audioStatus{font-weight:650}
+.listen-row{margin:8px 0;padding:9px;border:1px solid #d0dbe1;border-radius:9px;background:#fff}
+.listen-row p{margin:4px 0}
+.listen-button{display:inline-block;background:#183d56;color:#fff;border:1px solid #3c647b;border-radius:8px;padding:7px 11px;margin:5px 4px 3px 0;font-weight:750;cursor:pointer}
+.listen-button:active{background:#315d78}
 @media(max-width:520px){.hero{min-height:340px}.words{padding:16px}}
 </style>
 </head>
@@ -212,7 +216,8 @@ function lessons(){
    <b>${i+1}. ${w.en}</b>
    <span>${w.es}</span>
    <small>Pronunciation: ${w.pron}</small>
-   <button class="action" onclick="speak(${JSON.stringify(w.en)})">🔊 Listen</button>
+   <button class="listen-button" onclick="speak(${JSON.stringify(w.en)})">🔊 Listen</button>
+   <button class="listen-button" onclick="speak(${JSON.stringify(w.pron)})">🔊 Pronunciation</button>
   </div>`
  ).join('');
 
@@ -269,6 +274,11 @@ function toggleSpanishHelp(){
  button.textContent=opening?'🇲🇽 Ocultar ayuda en español':'🇲🇽 Ver ayuda en español';
 }
 
+/* CREA UN BOTÓN DE AUDIO PARA CADA TEXTO */
+function listenButton(text,label='Listen'){
+ return `<button type="button" class="listen-button" onclick="speak(${JSON.stringify(String(text??''))})">🔊 ${label}</button>`;
+}
+
 function renderLesson(){
  let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;
 
@@ -283,44 +293,76 @@ function renderLesson(){
     <b>${w.en}</b>${w.es}
     <small>Say: ${w.pron}</small>
     <small>Example: ${w.example}</small>
-    <button class="action" onclick="speak(${JSON.stringify(w.en)})">🔊 Listen</button>
-    <button class="action" onclick="speak(${JSON.stringify(w.example)})">▶ Example</button>
+    ${listenButton(w.en,'Listen')}
+    ${listenButton(w.pron,'Pronunciation')}
+    ${listenButton(w.example,'Example')}
    </div>`).join('')+
-  '</div><h3>Useful expressions</h3><ul>'+
-  c.phrases.map(x=>'<li>'+x+'</li>').join('')+
-  '</ul><p class="muted">The module glossary contains 15 terms. Study five per short session; return for the next group when ready.</p>';
+  '</div><h3>Useful expressions</h3>'+
+  c.phrases.map(x=>`
+   <div class="listen-row">
+    <p>${x}</p>${listenButton(x,'Listen')}
+   </div>`).join('')+
+  '<p class="muted">The module glossary contains 15 terms. Study five per short session; return for the next group when ready.</p>';
 
  $('#c-dialogue').innerHTML=
-  '<h3>Operational scenario</h3><p>'+c.scenario+'</p><h3>Model conversation</h3>'+
+  '<h3>Operational scenario</h3>'+
+  `<div class="listen-row"><p>${c.scenario}</p>${listenButton(c.scenario,'Listen to scenario')}</div>`+
+  '<h3>Model conversation</h3>'+
   c.dialogue.map(x=>`
    <div class="dialogue">
     <b>${x[0]}:</b> ${x[1]}
-    <button class="action" onclick="speak(${JSON.stringify(x[1])})">🔊 Listen</button>
+    ${listenButton(x[1],'Listen')}
    </div>`).join('')+
   '<p class="muted">Listen, repeat aloud, then cover the text and reproduce the message in your own words.</p>';
 
  $('#c-reading').innerHTML=
-  '<h3>Reading practice</h3><p>'+c.reading+'</p><h3>Check your understanding</h3>'+
+  '<h3>Reading practice</h3>'+
+  `<div class="listen-row"><p>${c.reading}</p>${listenButton(c.reading,'Listen to reading')}</div>`+
+  '<h3>Check your understanding</h3>'+
   c.comprehension.map((q,i)=>
-   `<p><b>${i+1}. ${q}</b><textarea id="read${i}" placeholder="Write your answer in English..."></textarea></p>`
+   `<div class="listen-row">
+    <p><b>${i+1}. ${q}</b></p>
+    ${listenButton(q,'Listen to question')}
+    <textarea id="read${i}" placeholder="Write your answer in English..."></textarea>
+   </div>`
   ).join('');
 
  $('#c-grammar').innerHTML=
-  '<h3>'+c.grammar.title+'</h3><p>'+c.grammar.explain+'</p><ul>'+
-  c.grammar.examples.map(x=>'<li>'+x+'</li>').join('')+
-  '</ul><p><b>Quick practice:</b> Say one sentence about your normal routine and one about what you are doing now.</p>';
+  '<h3>'+c.grammar.title+'</h3>'+
+  `<div class="listen-row"><p>${c.grammar.explain}</p>${listenButton(c.grammar.explain,'Listen to explanation')}</div>`+
+  '<h3>Examples</h3>'+
+  c.grammar.examples.map((x,i)=>`
+   <div class="listen-row">
+    <p><b>${i+1}.</b> ${x}</p>
+    ${listenButton(x,'Listen to example')}
+   </div>`).join('')+
+  `<div class="listen-row">
+   <p><b>Quick practice:</b> Say one sentence about your normal routine and one about what you are doing now.</p>
+   ${listenButton('Say one sentence about your normal routine and one about what you are doing now.','Listen to instruction')}
+  </div>`;
 
  $('#c-speaking').innerHTML=
-  '<h3>Speaking challenge</h3><ol>'+
-  c.speaking.map(x=>'<li>'+x+'</li>').join('')+
-  '</ol><p>Record yourself with your phone if you wish. Then listen and check: Was the message clear? Did you use a complete sentence? Did you confirm the next step?</p>'+
+  '<h3>Speaking challenge</h3>'+
+  c.speaking.map((x,i)=>`
+   <div class="listen-row">
+    <p><b>${i+1}.</b> ${x}</p>
+    ${listenButton(x,'Listen to challenge')}
+   </div>`).join('')+
+  `<div class="listen-row">
+   <p>Record yourself with your phone if you wish. Then listen and check: Was the message clear? Did you use a complete sentence? Did you confirm the next step?</p>
+   ${listenButton('Record yourself with your phone if you wish. Then listen and check: Was the message clear? Did you use a complete sentence? Did you confirm the next step?','Listen to instructions')}
+  </div>`+
   '<textarea placeholder="Optional: type what you said so you can review it..."></textarea>';
 
  $('#c-writing').innerHTML=
-  '<h3>Writing task</h3><p>'+c.writing+'</p>'+
+  '<h3>Writing task</h3>'+
+  `<div class="listen-row"><p>${c.writing}</p>${listenButton(c.writing,'Listen to task')}</div>`+
   '<textarea id="writingAnswer" placeholder="Write your message here..."></textarea>'+
-  '<p><button class="action" onclick="showModel()">Show model answer</button></p>'+
-  '<div id="model" class="hidden"><b>Model answer</b><p>'+c.modelAnswer+'</p></div>'+
+  `<p><button class="action" onclick="showModel()">Show model answer</button></p>`+
+  `<div id="model" class="hidden">
+   <b>Model answer</b>
+   <div class="listen-row"><p>${c.modelAnswer}</p>${listenButton(c.modelAnswer,'Listen to model answer')}</div>
+  </div>`+
   '<p class="muted">Compare your message with the model. Check clarity, facts, status and next action.</p>';
 
  $('#c-quiz').innerHTML=
@@ -328,7 +370,12 @@ function renderLesson(){
   c.quiz.map((q,i)=>
    `<div class="quizq">
     <b>${i+1}. ${q.q}</b>
-    ${q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}
+    ${listenButton(q.q,'Listen to question')}
+    ${q.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${i}" value="${j}"> ${o}
+      ${listenButton(o,'Listen')}
+     </label>`).join('')}
     <div class="feedback hidden" id="fb${i}"></div>
    </div>`
   ).join('')+
