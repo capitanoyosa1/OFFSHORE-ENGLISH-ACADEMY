@@ -1,32 +1,38 @@
-OFFSHORE ENGLISH ACADEMY — V3.1 UPDATE
+OFFSHORE ENGLISH ACADEMY — COMPLETE UPDATE
 TRAIN. COMMUNICATE. LEAD. BE READY.
 
 PACKAGE CONTENTS
-- index.html: lesson interface, section-by-section Spanish translation and learning checks
-- manifest.webmanifest: installable PWA identity and description
-- sw.js: offline cache for the application and all course modules
-- course-data1.js through course-data16.js: 16 modules / 128 lessons
+- index.html: main course interface, audio playback, speaking and writing review, translations and lesson controls
+- assessment-engine.js: independent scored tests for vocabulary, dialogue, reading and grammar in every lesson
+- sw.js: updated offline cache for the application, assessment engine, assets and all 16 modules
+- manifest.webmanifest: installable PWA identity
+- course-data1.js through course-data16.js: original 16 modules / 128 lessons
 - assets/: original ship cover and application icons
+- course-data.js: retained original support file; do not delete
 
-LANGUAGE SUPPORT
-- English remains the main course language.
-- Each lesson section (vocabulary, dialogue, reading, grammar, speaking, writing and test) has its own “Ver traducción de esta sección en español” control.
-- The control translates the actual visible text of that section when internet is available.
-- Successful translations are saved on the device and can be viewed again offline. A section not previously translated still requires an internet connection for its first translation.
-- The separate Spanish guidance button provides study instructions; it is not a substitute for the section translation controls.
+WHAT WAS UPDATED
+1. AUDIO: improved browser text-to-speech voice selection, voice loading and playback handling. Audio depends on the device/browser having an English text-to-speech voice installed and enabled. Open the PWA in an up-to-date browser (preferably Chrome on Android). If the phone has no English TTS voice, install/enable one in Android Settings > Text-to-speech output.
+2. SECTION TESTS: vocabulary, dialogue, reading and grammar now each have their own scored test within the corresponding lesson section. Scores are stored locally under oea_section_tests_v1. The original lesson Knowledge Check remains available.
+3. SPEAKING: speech recognition is used where supported by the browser and permission is granted. The app compares the recognised transcript with the lesson sample and points out that this is an estimate. It is NOT a phonetic/accent assessment and cannot reliably identify every mispronounced sound. Browser speech recognition normally needs internet and HTTPS.
+4. WRITING: LanguageTool checks English grammar and spelling online and returns detected issues, explanations and suggested replacements. If offline or the service is unavailable, the answer is saved as pending. Pending work does not unlock lesson completion.
+5. COMPLETION: a lesson is unlocked only after both writing and speaking reviews have status DONE. Pending answers remain locked until reviewed online.
+6. SPANISH SUPPORT: English remains the main language. Per-section translation controls and Spanish study help are retained.
 
-WRITING AND SPEAKING REVIEW
-- Writing review uses LanguageTool's public English grammar endpoint when online. If offline or unavailable, the answer is saved as pending.
-- Speaking practice uses browser speech recognition where supported. The displayed comparison is a text estimate, NOT a phonetic pronunciation score.
-- A lesson cannot be marked complete until both writing and speaking reviews have a completed status. Pending answers must be submitted again after reconnecting.
+IMPORTANT LIMITATIONS
+- Speech playback depends on the device's installed TTS engine; this package cannot install Android voices.
+- Speech recognition support varies by browser/device and often requires internet. A transcript similarity score is not a true phonetic pronunciation score.
+- LanguageTool is an external online grammar service. The app does not claim to validate operational correctness or maritime procedures.
+- The new section test engine generates objective questions from the lesson's existing vocabulary, dialogue, reading and grammar data. Reading questions are based only on statements present in the lesson text.
 
-OFFLINE USE
-- The service worker caches the app shell, original assets and all 16 course-data files.
-- Previously requested Spanish section translations are stored locally for offline reference. First-time translations require internet.
-- Progress keys preserved: oea_done and oea_stats. Review keys: oea_reviews and oea_pending. Translation cache: oea_translation_cache_v1.
-- Do not clear Chrome site data if you want to preserve progress and saved translations.
+PROGRESS AND DATA
+The original course data and design are retained. Existing local progress keys remain unchanged: oea_done, oea_stats, oea_reviews, oea_pending and oea_translation_cache_v1. New section test scores use oea_section_tests_v1. Do not clear browser site data if you want to preserve progress and translations.
 
-PUBLISH / UPDATE
-Upload the updated index.html, README.txt, manifest.webmanifest and sw.js to the ROOT of the existing GitHub Pages repository, replacing the matching files. Keep course-data1.js through course-data16.js and the assets folder. Connect to the internet and reload the app so the new service worker can install.
+REPLACING FILES IN GITHUB
+1. Extract this ZIP.
+2. Open the extracted OFFSHORE-ENGLISH-ACADEMY-main folder.
+3. Upload/replace ALL files and folders from inside that folder in the ROOT of the existing GitHub repository.
+4. In particular, make sure assessment-engine.js is uploaded, along with index.html, sw.js, manifest.webmanifest, README.txt, course-data1.js through course-data16.js, course-data.js and the assets folder.
+5. Do not upload the outer folder as a nested directory. The index.html file must remain in the repository root.
+6. After GitHub Pages finishes deploying, open the site online and refresh it. The new service worker uses cache v6. If an old version remains visible, close the installed PWA, open the site in Chrome, refresh twice, then reopen it.
 
 For actual vessel operations, always follow the vessel SMS, Master's orders and company procedures. This app is language training, not operational or certification guidance.
