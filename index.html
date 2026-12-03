@@ -169,7 +169,17 @@ function startSpeaking(){const box=$('#speakingFeedback'),field=$('#speakingAnsw
 async function submitSpeaking(){const text=$('#speakingAnswer')?.value.trim();if(!text){alert('Speak or type your answer first.');return}const k=mi+'-'+COURSE_MODULES[mi].lessons[li].id,box=$('#speakingFeedback');box.classList.remove('hidden');if(!navigator.onLine){queueReview(k,'speaking',text);box.innerHTML='<b class="pending">Speaking answer saved — pending online review.</b><p>Your lesson remains locked until you reconnect and submit it again.</p>';return}const target=COURSE_MODULES[mi].lessons[li].content.dialogue?.[1]?.[1]||COURSE_MODULES[mi].lessons[li].content.speaking?.[0]||'';const score=similarity(text,target);const clean=s=>s.toLowerCase().replace(/[^a-z0-9\s']/g,' ').split(/\s+/).filter(Boolean);const heard=new Set(clean(text)),expected=[...new Set(clean(target))];const reviewWords=expected.filter(w=>!heard.has(w));const wordNote=reviewWords.length?' Words not detected in your transcript: '+reviewWords.join(', ')+'. Listen to the model and repeat these words slowly.':' The main words in the sample were recognised.';const note=`Speech-to-text captured: “${text}”. Similarity to the lesson sample: ${score}%.${wordNote} This is only an automatic transcript comparison; the browser cannot identify exactly which sounds were mispronounced or certify pronunciation.`;saveReview(k,'speaking',text,'done',note);let q=pendingReviews().filter(x=>!(x.key===k&&x.type==='speaking'));localStorage.setItem('oea_pending',JSON.stringify(q));box.innerHTML='<b class="ok">Speaking response received.</b><div class="review-result">'+escapeHTML(note)+'</div><small>For a true phonetic assessment, an audio-analysis service is required; this version provides speech recognition and a text-based clarity estimate.</small>';refreshReviewGate()}
 function refreshReviewGate(){const k=mi+'-'+COURSE_MODULES[mi].lessons[li].id,r=reviewState()[k]||{},gate=$('#reviewGate');if(gate)gate.textContent='Writing: '+(r.writing?.status==='done'?'reviewed ✓':'pending')+' · Speaking: '+(r.speaking?.status==='done'?'reviewed ✓':'pending')+'. Complete both reviews to unlock lesson completion.';}
 window.addEventListener('online',()=>{const q=pendingReviews();if(q.length){const box=document.querySelector('#writingFeedback');if(box){box.classList.remove('hidden');box.textContent=`You are online again. ${q.length} task(s) are waiting. Open each task and submit it again for review.`}}});
+function escapeAttr(value){
+ return String(value??'')
+  .replace(/&/g,'&amp;')
+  .replace(/"/g,'&quot;')
+  .replace(/</g,'&lt;');
+}
 
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-speak]');
+ if(button) speak(button.dataset.speak);
+});
 let oeaSpeechRequest=0;
 
 function speak(t){
