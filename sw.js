@@ -1,4 +1,4 @@
-const CACHE = 'oea-course-v7';
+const CACHE = 'oea-course-v8';
 
 const MODULES = Array.from(
   { length: 16 },
