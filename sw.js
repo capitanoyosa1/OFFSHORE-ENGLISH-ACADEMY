@@ -1,5 +1,4 @@
-
-const CACHE = 'oea-course-v6';
+const CACHE = 'oea-course-v7';
 
 const MODULES = Array.from(
   { length: 16 },
@@ -51,11 +50,9 @@ self.addEventListener('fetch', event => {
           .then(response => {
             if (response.ok) {
               const copy = response.clone();
-
               caches.open(CACHE)
                 .then(cache => cache.put(event.request, copy));
             }
-
             return response;
           })
           .catch(() => caches.match('./index.html'));
