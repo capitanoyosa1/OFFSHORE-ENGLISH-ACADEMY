@@ -43,11 +43,11 @@
 <script src="course-data16.js"></script>
 <script>
 const COURSE_MODULES=window.OEA_MODULES;
-let mi=0,li=0;const $=x=>document.querySelector(x),done=()=>JSON.parse(localStorage.getItem('oea_done')||'{}'),stats=()=>JSON.parse(localStorage.getItem('oea_stats')||'{"points":0}');function saveStats(s){localStorage.setItem('oea_stats',JSON.stringify(s));$('#points').textContent=s.points+' PTS'}function show(id){['home','modules','lessons','lesson'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));scrollTo(0,0);refreshOverall()}function refreshOverall(){let d=done(),n=Object.keys(d).filter(k=>d[k]).length,p=Math.min(100,n/128*100);$('#overall').textContent=n+' / 128 lessons completed';$('#overallBar').style.width=p+'%';saveStats(stats())}function modules(){let d=done();$('#moduleGrid').innerHTML=COURSE_MODULES.map((m,i)=>{let n=m.lessons.filter(l=>d[i+'-'+l.id]).length;return `<button class="card" data-m="${i}"><b>MODULE ${String(i+1).padStart(2,'0')}</b><strong>${m.title}</strong><span class="muted">${n}/8 lessons completed</span><div class="progress"><span style="width:${n/8*100}%"></span></div></button>`}).join('')}function lessons(){let m=COURSE_MODULES[mi],d=done();$('#moduleTitle').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;$('#moduleVocab').innerHTML=m.vocabulary.map((w,i)=>`<div class="word"><b>${i+1}. ${w.en}</b><span>${w.es}</span><small>Pronunciation: ${w.pron}</small></div>`).join('');$('#lessonList').innerHTML=m.lessons.map((l,i)=>`<button class="lesson" data-l="${i}">${String(l.id).padStart(2,'0')} · ${l.title} ${d[mi+'-'+l.id]?' ✓':''}</button>`).join('')}function renderLesson(){let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;$('#lessonModule').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;$('#lessonTitle').textContent=l.title;$('#lessonObjective').textContent=c.objective+' · '+c.duration;$('#c-vocab').innerHTML='<h3>Technical vocabulary · 5 terms</h3><div class="vocab">'+c.vocabulary.map(w=>`<div class="word"><b>${w.en}</b>${w.es}<small>Say: ${w.pron}</small><small>Example: ${w.example}</small><button class="action" data-speak="${escapeAttr(w.en)}">🔊 Listen</button></div>`).join('')+'</div><h3>Useful expressions</h3><ul>'+c.phrases.map(x=>`<li>${x} <button class="action" type="button" onclick="speak(${JSON.stringify(x)})">🔊</button></li>`).join('')+'</ul><p class="muted">The module glossary contains 15 terms. Study five per short session; return for the next group when ready.</p>';
-$('#c-dialogue').innerHTML='<h3>Operational scenario</h3><p>'+c.scenario+'</p><h3>Model conversation</h3>'+c.dialogue.map(x=>`<div class="dialogue"><b>${x[0]}:</b> ${x[1]} <button class="action" onclick="speak(${JSON.stringify(x[1])})">🔊</button></div>`).join('')+'<p class="muted">Listen, repeat aloud, then cover the text and reproduce the message in your own words.</p>';
-$('#c-reading').innerHTML='<h3>Reading practice</h3><p>'+c.reading+'</p><button class="action" type="button" onclick="speak('+JSON.stringify(c.reading)+')">🔊 Listen to reading</button><h3>Check your understanding</h3>'+c.comprehension.map((q,i)=>`<p><b>${i+1}. ${q}</b><textarea id="read${i}" placeholder="Write your answer in English..."></textarea></p>`).join('');
-$('#c-grammar').innerHTML='<h3>'+c.grammar.title+'</h3><p>'+c.grammar.explain+'</p><ul>'+c.grammar.examples.map(x=>`<li>${x} <button class="action" type="button" onclick="speak(${JSON.stringify(x)})">🔊</button></li>`).join('')+'</ul><p><b>Quick practice:</b> Say one sentence about your normal routine and one about what you are doing now.</p>';
-$('#c-speaking').innerHTML='<h3>Speaking challenge</h3><ol>'+c.speaking.map(x=>'<li>'+x+'</li>').join('')+'</ol><button class="action" onclick="speak('+JSON.stringify(c.speaking[0])+')">🔊 Listen to prompt</button><p>Record yourself with your phone if you wish. Then listen and check: Was the message clear? Did you use a complete sentence? Did you confirm the next step?</p><textarea id="speakingAnswer" placeholder="Your spoken answer / transcript appears here. You can also type it..."></textarea><p><button class="action" id="startSpeaking" type="button">🎙 Start speaking practice</button> <button class="action" id="submitSpeaking" type="button">Submit speaking for review</button></p><div id="speakingFeedback" class="notice hidden" aria-live="polite"></div>';
+let mi=0,li=0;const $=x=>document.querySelector(x),done=()=>JSON.parse(localStorage.getItem('oea_done')||'{}'),stats=()=>JSON.parse(localStorage.getItem('oea_stats')||'{"points":0}');function saveStats(s){localStorage.setItem('oea_stats',JSON.stringify(s));$('#points').textContent=s.points+' PTS'}function show(id){['home','modules','lessons','lesson'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));scrollTo(0,0);refreshOverall()}function refreshOverall(){let d=done(),n=Object.keys(d).filter(k=>d[k]).length,p=Math.min(100,n/128*100);$('#overall').textContent=n+' / 128 lessons completed';$('#overallBar').style.width=p+'%';saveStats(stats())}function modules(){let d=done();$('#moduleGrid').innerHTML=COURSE_MODULES.map((m,i)=>{let n=m.lessons.filter(l=>d[i+'-'+l.id]).length;return `<button class="card" data-m="${i}"><b>MODULE ${String(i+1).padStart(2,'0')}</b><strong>${m.title}</strong><span class="muted">${n}/8 lessons completed</span><div class="progress"><span style="width:${n/8*100}%"></span></div></button>`}).join('')}function lessons(){let m=COURSE_MODULES[mi],d=done();$('#moduleTitle').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;$('#moduleVocab').innerHTML=m.vocabulary.map((w,i)=>`<div class="word"><b>${i+1}. ${w.en}</b><span>${w.es}</span><small>Pronunciation: ${w.pron}</small><button class="action" type="button" data-speak="${escapeAttr(w.en)}">🔊 Listen</button></div>`).join('');$('#lessonList').innerHTML=m.lessons.map((l,i)=>`<button class="lesson" data-l="${i}">${String(l.id).padStart(2,'0')} · ${l.title} ${d[mi+'-'+l.id]?' ✓':''}</button>`).join('')}function renderLesson(){let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;$('#lessonModule').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;$('#lessonTitle').textContent=l.title;$('#lessonObjective').textContent=c.objective+' · '+c.duration;$('#c-vocab').innerHTML='<h3>Technical vocabulary · 5 terms</h3><div class="vocab">'+c.vocabulary.map(w=>`<div class="word"><b>${w.en}</b>${w.es}<small>Say: ${w.pron}</small><small>Example: ${w.example}</small><button class="action" type="button" data-speak="${escapeAttr(w.en)}">🔊 Listen</button></div>`).join('')+'</div><h3>Useful expressions</h3><ul>'+c.phrases.map(x=>`<li>${x} <button class="action" type="button" data-speak="${escapeAttr(x)}">🔊 Listen</button></li>`).join('')+'</ul><p class="muted">The module glossary contains 15 terms. Study five per short session; return for the next group when ready.</p>';
+$('#c-dialogue').innerHTML='<h3>Operational scenario</h3><p>'+c.scenario+'</p><h3>Model conversation</h3>'+c.dialogue.map(x=>`<div class="dialogue"><b>${x[0]}:</b> ${x[1]} <button class="action" type="button" data-speak="${escapeAttr(x[1])}">🔊 Listen</button></div>`).join('')+'<p class="muted">Listen, repeat aloud, then cover the text and reproduce the message in your own words.</p>';
+$('#c-reading').innerHTML='<h3>Reading practice</h3><p>'+c.reading+'</p><button class="action" type="button" data-speak="'+escapeAttr(c.reading)+'">🔊 Listen to reading</button><h3>Check your understanding</h3>'+c.comprehension.map((q,i)=>`<p><b>${i+1}. ${q}</b><textarea id="read${i}" placeholder="Write your answer in English..."></textarea></p>`).join('');
+$('#c-grammar').innerHTML='<h3>'+c.grammar.title+'</h3><p>'+c.grammar.explain+'</p><ul>'+c.grammar.examples.map(x=>`<li>${x} <button class="action" type="button" data-speak="${escapeAttr(x)}">🔊 Listen</button></li>`).join('')+'</ul><p><b>Quick practice:</b> Say one sentence about your normal routine and one about what you are doing now.</p>';
+$('#c-speaking').innerHTML='<h3>Speaking challenge</h3><ol>'+c.speaking.map(x=>'<li>'+x+'</li>').join('')+'</ol><button class="action" type="button" data-speak="'+escapeAttr(c.speaking[0])+'">🔊 Listen to prompt</button><p>Record yourself with your phone if you wish. Then listen and check: Was the message clear? Did you use a complete sentence? Did you confirm the next step?</p><textarea id="speakingAnswer" placeholder="Your spoken answer / transcript appears here. You can also type it..."></textarea><p><button class="action" id="startSpeaking" type="button">🎙 Start speaking practice</button> <button class="action" id="submitSpeaking" type="button">Submit speaking for review</button></p><div id="speakingFeedback" class="notice hidden" aria-live="polite"></div>';
 $('#c-writing').innerHTML='<h3>Writing task</h3><p>'+c.writing+'</p><textarea id="writingAnswer" placeholder="Write your message in English..."></textarea><p><button class="action" id="submitWriting" type="button">Check grammar / Save for review</button></p><div id="writingFeedback" class="notice hidden" aria-live="polite"></div><p><button class="action" onclick="showModel()">Show model answer</button></p><div id="model" class="hidden"><b>Model answer</b><p>'+c.modelAnswer+'</p></div><p class="muted">Compare your message with the model. Check clarity, facts, status and next action.</p>';
 $('#c-quiz').innerHTML='<h3>Knowledge check</h3>'+c.quiz.map((q,i)=>`<div class="quizq"><b>${i+1}. ${q.q}</b>${q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<div class="feedback hidden" id="fb${i}"></div></div>`).join('')+'<button class="primary" onclick="gradeQuiz()">CHECK MY ANSWERS</button><p id="score" class="feedback"></p>';
 let d=done();$('#done').textContent=d[mi+'-'+l.id]?'COMPLETED ✓':'MARK LESSON AS COMPLETED ✓';tabs('vocab');addSectionTranslationControls();translationHelpOpen=false;updateTranslationHelp();refreshReviewGate();if(window.renderOEASectionTests)window.renderOEASectionTests(mi,li)}
@@ -169,108 +169,40 @@ function startSpeaking(){const box=$('#speakingFeedback'),field=$('#speakingAnsw
 async function submitSpeaking(){const text=$('#speakingAnswer')?.value.trim();if(!text){alert('Speak or type your answer first.');return}const k=mi+'-'+COURSE_MODULES[mi].lessons[li].id,box=$('#speakingFeedback');box.classList.remove('hidden');if(!navigator.onLine){queueReview(k,'speaking',text);box.innerHTML='<b class="pending">Speaking answer saved — pending online review.</b><p>Your lesson remains locked until you reconnect and submit it again.</p>';return}const target=COURSE_MODULES[mi].lessons[li].content.dialogue?.[1]?.[1]||COURSE_MODULES[mi].lessons[li].content.speaking?.[0]||'';const score=similarity(text,target);const clean=s=>s.toLowerCase().replace(/[^a-z0-9\s']/g,' ').split(/\s+/).filter(Boolean);const heard=new Set(clean(text)),expected=[...new Set(clean(target))];const reviewWords=expected.filter(w=>!heard.has(w));const wordNote=reviewWords.length?' Words not detected in your transcript: '+reviewWords.join(', ')+'. Listen to the model and repeat these words slowly.':' The main words in the sample were recognised.';const note=`Speech-to-text captured: “${text}”. Similarity to the lesson sample: ${score}%.${wordNote} This is only an automatic transcript comparison; the browser cannot identify exactly which sounds were mispronounced or certify pronunciation.`;saveReview(k,'speaking',text,'done',note);let q=pendingReviews().filter(x=>!(x.key===k&&x.type==='speaking'));localStorage.setItem('oea_pending',JSON.stringify(q));box.innerHTML='<b class="ok">Speaking response received.</b><div class="review-result">'+escapeHTML(note)+'</div><small>For a true phonetic assessment, an audio-analysis service is required; this version provides speech recognition and a text-based clarity estimate.</small>';refreshReviewGate()}
 function refreshReviewGate(){const k=mi+'-'+COURSE_MODULES[mi].lessons[li].id,r=reviewState()[k]||{},gate=$('#reviewGate');if(gate)gate.textContent='Writing: '+(r.writing?.status==='done'?'reviewed ✓':'pending')+' · Speaking: '+(r.speaking?.status==='done'?'reviewed ✓':'pending')+'. Complete both reviews to unlock lesson completion.';}
 window.addEventListener('online',()=>{const q=pendingReviews();if(q.length){const box=document.querySelector('#writingFeedback');if(box){box.classList.remove('hidden');box.textContent=`You are online again. ${q.length} task(s) are waiting. Open each task and submit it again for review.`}}});
-function escapeAttr(value){
- return String(value??'')
-  .replace(/&/g,'&amp;')
-  .replace(/"/g,'&quot;')
-  .replace(/</g,'&lt;');
-}
-
+function escapeAttr(value){return String(value??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+let oeaSpeechRequest=0;
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-speak]');
  if(button) speak(button.dataset.speak);
 });
-let oeaSpeechRequest=0;
-
-function speak(t){
+function speak(text){
  const synth=window.speechSynthesis;
-
- if(!synth || typeof SpeechSynthesisUtterance==='undefined'){
+ if(!synth||typeof SpeechSynthesisUtterance==='undefined'){
   alert('Text-to-speech is not available. Enable a speech engine in Android Settings.');
   return;
  }
-
  const request=++oeaSpeechRequest;
-
  const getVoices=()=>new Promise(resolve=>{
   let voices=synth.getVoices();
-
-  if(voices.length){
-   resolve(voices);
-   return;
-  }
-
+  if(voices.length){resolve(voices);return;}
   let finished=false;
-
-  const done=()=>{
-   if(finished)return;
-   finished=true;
-   synth.removeEventListener('voiceschanged',changed);
-   resolve(synth.getVoices());
-  };
-
-  const changed=()=>{
-   if(synth.getVoices().length)done();
-  };
-
+  const done=()=>{if(finished)return;finished=true;synth.removeEventListener('voiceschanged',changed);resolve(synth.getVoices());};
+  const changed=()=>{if(synth.getVoices().length)done();};
   synth.addEventListener('voiceschanged',changed);
   setTimeout(done,1500);
  });
-
  getVoices().then(voices=>{
   if(request!==oeaSpeechRequest)return;
-
   try{
    synth.cancel();
-
-   const u=new SpeechSynthesisUtterance(String(t||''));
-
+   const utterance=new SpeechSynthesisUtterance(String(text||''));
    const english=voices.filter(v=>/^en([-_]|$)/i.test(v.lang||''));
-
-   const voice=
-    english.find(v=>/^en[-_]GB/i.test(v.lang||''))||
-    english.find(v=>/^en[-_]AU/i.test(v.lang||''))||
-    english.find(v=>/^en[-_]US/i.test(v.lang||''))||
-    english[0]||null;
-
-   if(voice){
-    u.voice=voice;
-    u.lang=voice.lang;
-   }else{
-    u.lang='en-GB';
-   }
-
-   u.rate=.86;
-   u.pitch=1.0;
-   u.volume=1.0;
-
-   u.onerror=e=>{
-    if(e.error!=='interrupted'&&e.error!=='canceled'){
-     alert('Audio playback failed ('+e.error+'). Check Android Text-to-speech output and media volume.');
-    }
-   };
-
-   setTimeout(()=>{
-    if(request!==oeaSpeechRequest)return;
-
-    try{
-     synth.speak(u);
-     synth.resume();
-    }catch(err){
-     alert('Could not start audio: '+err.message);
-    }
-   },120);
-
-  }catch(err){
-   alert('Audio error: '+err.message);
-  }
-
- }).catch(err=>{
-  alert('Could not load English voices: '+err.message);
+   const voice=english.find(v=>/^en[-_]GB/i.test(v.lang||''))||english.find(v=>/^en[-_]AU/i.test(v.lang||''))||english.find(v=>/^en[-_]US/i.test(v.lang||''))||english[0]||null;
+   if(voice){utterance.voice=voice;utterance.lang=voice.lang;}else{utterance.lang='en-GB';}
+   utterance.rate=.86;utterance.pitch=1;utterance.volume=1;
+   utterance.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')alert('Audio playback failed ('+e.error+'). Check Android Text-to-speech output and media volume.');};
+   setTimeout(()=>{if(request===oeaSpeechRequest)synth.speak(utterance);},80);
+  }catch(error){alert('Could not play audio. Check the Android Text-to-speech settings.');}
  });
-}
-
-
-function showModel(){$('#model').classList.toggle('hidden')}function gradeQuiz(){let l=COURSE_MODULES[mi].lessons[li],correct=0;l.content.quiz.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`),fb=$('#fb'+i);fb.classList.remove('hidden');if(v&&+v.value===q.a){correct++;fb.textContent='✓ '+q.why}else fb.textContent='Review: '+q.why});$('#score').textContent='Score: '+correct+'/'+l.content.quiz.length+' · Review the explanations and try again if needed.';let s=stats();s.points=(s.points||0)+correct*5;saveStats(s)}document.getElementById('translationToggle').onclick=()=>{translationHelpOpen=!translationHelpOpen;updateTranslationHelp()};document.addEventListener('click',e=>{if(e.target.id==='submitWriting')checkWriting();if(e.target.id==='startSpeaking')startSpeaking();if(e.target.id==='submitSpeaking')submitSpeaking()});$('#enter').onclick=()=>{modules();show('modules')};document.addEventListener('click',e=>{let m=e.target.closest('[data-m]'),l=e.target.closest('[data-l]'),b=e.target.closest('[data-show]');if(m){mi=+m.dataset.m;lessons();show('lessons')}if(l){li=+l.dataset.l;renderLesson();show('lesson')}if(b){if(b.dataset.show==='modules')modules();if(b.dataset.show==='lessons')lessons();show(b.dataset.show)}});$('#done').onclick=()=>{let l=COURSE_MODULES[mi].lessons[li],k=mi+'-'+l.id,r=reviewState()[k]||{};if(r.writing?.status!=='done'||r.speaking?.status!=='done'){alert('Complete both online reviews first. Pending answers do not unlock lesson completion.');return}let d=done();if(!d[k]){d[k]=true;localStorage.setItem('oea_done',JSON.stringify(d));let s=stats();s.points=(s.points||0)+20;saveStats(s)}$('#done').textContent='COMPLETED ✓';refreshOverall()};refreshOverall();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}function showModel(){$('#model').classList.toggle('hidden')}function gradeQuiz(){let l=COURSE_MODULES[mi].lessons[li],correct=0;l.content.quiz.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`),fb=$('#fb'+i);fb.classList.remove('hidden');if(v&&+v.value===q.a){correct++;fb.textContent='✓ '+q.why}else fb.textContent='Review: '+q.why});$('#score').textContent='Score: '+correct+'/'+l.content.quiz.length+' · Review the explanations and try again if needed.';let s=stats();s.points=(s.points||0)+correct*5;saveStats(s)}document.getElementById('translationToggle').onclick=()=>{translationHelpOpen=!translationHelpOpen;updateTranslationHelp()};document.addEventListener('click',e=>{if(e.target.id==='submitWriting')checkWriting();if(e.target.id==='startSpeaking')startSpeaking();if(e.target.id==='submitSpeaking')submitSpeaking()});$('#enter').onclick=()=>{modules();show('modules')};document.addEventListener('click',e=>{let m=e.target.closest('[data-m]'),l=e.target.closest('[data-l]'),b=e.target.closest('[data-show]');if(m){mi=+m.dataset.m;lessons();show('lessons')}if(l){li=+l.dataset.l;renderLesson();show('lesson')}if(b){if(b.dataset.show==='modules')modules();if(b.dataset.show==='lessons')lessons();show(b.dataset.show)}});$('#done').onclick=()=>{let l=COURSE_MODULES[mi].lessons[li],k=mi+'-'+l.id,r=reviewState()[k]||{};if(r.writing?.status!=='done'||r.speaking?.status!=='done'){alert('Complete both online reviews first. Offline or pending answers do not unlock lesson completion. Reconnect and submit each answer again for review.');return}let d=done();if(!d[k]){d[k]=true;localStorage.setItem('oea_done',JSON.stringify(d));let s=stats();s.points=(s.points||0)+20;saveStats(s)}$('#done').textContent='COMPLETED ✓';refreshOverall()};refreshOverall();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script><script src="assessment-engine.js"></script></body></html>
-
