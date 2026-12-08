@@ -1,5 +1,5 @@
 
-const CACHE='oea-course-v9-audio-all-sections';
+const CACHE='oea-course-v10-audio-all-sections';
 const MODULES=Array.from({length:16},(_,i)=>'./course-data'+(i+1)+'.js');
 const CORE=['./','./index.html','./manifest.webmanifest','./assets/cover-ship.jpg','./assets/icon-192.png','./assets/icon-512.png','./assessment-engine.js',...MODULES];
 
