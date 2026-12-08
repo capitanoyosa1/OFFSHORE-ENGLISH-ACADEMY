@@ -47,7 +47,10 @@ let mi=0,li=0;const $=x=>document.querySelector(x),done=()=>JSON.parse(localStor
 function saveStats(s){localStorage.setItem('oea_stats',JSON.stringify(s));$('#points').textContent=s.points+' PTS'}
 function show(id){stopOeaAudio();['home','modules','lessons','lesson'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));scrollTo(0,0);refreshOverall()}
 function refreshOverall(){let d=done(),n=Object.keys(d).filter(k=>d[k]).length,p=Math.min(100,n/128*100);$('#overall').textContent=n+' / 128 lessons completed';$('#overallBar').style.width=p+'%';saveStats(stats())}
-function audioButton(text,label='Listen'){return `<button class="action" type="button" data-speak="${escapeAttr(text)}">🔊 ${label}</button>`}
+function audioButton(text,label='Listen'){
+  const encoded=encodeURIComponent(String(text??''));
+  return `<button class="action" type="button" data-speak="${encoded}">🔊 ${label}</button>`;
+}
 function modules(){let d=done();$('#moduleGrid').innerHTML=COURSE_MODULES.map((m,i)=>{let n=m.lessons.filter(l=>d[i+'-'+l.id]).length;return `<button class="card" data-m="${i}"><b>MODULE ${String(i+1).padStart(2,'0')}</b><strong>${m.title}</strong><span class="muted">${n}/8 lessons completed</span><div class="progress"><span style="width:${n/8*100}%"></span></div></button>`}).join('')}
 function lessons(){let m=COURSE_MODULES[mi],d=done();$('#moduleTitle').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;$('#moduleVocab').innerHTML=m.vocabulary.map((w,i)=>`<div class="word"><b>${i+1}. ${w.en}</b><span>${w.es}</span><small>Pronunciation: ${w.pron}</small>${audioButton(w.en,'Listen')}${audioButton(w.en,'Repeat')}</div>`).join('');$('#lessonList').innerHTML=m.lessons.map((l,i)=>`<button class="lesson" data-l="${i}">${String(l.id).padStart(2,'0')} · ${l.title} ${d[mi+'-'+l.id]?' ✓':''}</button>`).join('')}
 function renderLesson(){let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;$('#lessonModule').textContent='MODULE '+String(mi+1).padStart(2,'0')+' · '+m.title;$('#lessonTitle').textContent=l.title;$('#lessonObjective').textContent=c.objective+' · '+c.duration;
@@ -185,6 +188,29 @@ if('speechSynthesis'in window){loadOeaSpeechVoice();speechSynthesis.onvoiceschan
 function splitOeaSpeech(text,max=210){const chunks=[];let rest=String(text||'').trim();while(rest.length>max){let cut=Math.max(rest.lastIndexOf('. ',max),rest.lastIndexOf('? ',max),rest.lastIndexOf('! ',max),rest.lastIndexOf('; ',max),rest.lastIndexOf(' ',max));if(cut<80)cut=max;else if(rest[cut]===' ')cut++;chunks.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim();}if(rest)chunks.push(rest);return chunks;}
 function speak(text){const clean=String(text||'').replace(/\s+/g,' ').trim();if(!clean){oeaAudioStatus('There is no text to play.');return;}const synth=window.speechSynthesis;if(!synth||typeof SpeechSynthesisUtterance==='undefined'){oeaAudioStatus('Text-to-speech is not supported in this browser.');return;}const request=++oeaSpeechRequest;synth.cancel();try{if(synth.paused)synth.resume();}catch(e){}const chunks=splitOeaSpeech(clean);let index=0;function playNext(){if(request!==oeaSpeechRequest)return;if(index>=chunks.length){oeaAudioStatus('✓ Audio finished. Press Listen to repeat.');return;}const utterance=new SpeechSynthesisUtterance(chunks[index++]);const voices=synth.getVoices()||[];const voice=oeaSpeechVoice||(voices.find(v=>/^en[-_]GB/i.test(v.lang||''))||voices.find(v=>/^en/i.test(v.lang||''))||null);utterance.lang=voice?.lang||'en-GB';if(voice)utterance.voice=voice;utterance.rate=.88;utterance.pitch=1;utterance.volume=1;utterance.onstart=()=>oeaAudioStatus('🔊 Playing in '+utterance.lang+'…');utterance.onend=()=>{if(request===oeaSpeechRequest){if(index<chunks.length){setTimeout(playNext,60);}else oeaAudioStatus('✓ Audio finished. Press Listen to repeat.');}};utterance.onerror=e=>{if(request===oeaSpeechRequest&&e.error!=='interrupted'&&e.error!=='canceled')oeaAudioStatus('Audio error: '+(e.error||'unknown')+'. Check Android Text-to-speech output and media volume.');};try{synth.speak(utterance);if(synth.paused)synth.resume();}catch(e){oeaAudioStatus('Could not start audio. Check Android Text-to-speech settings.');}}playNext();}
 function stopOeaAudio(){oeaSpeechRequest++;if('speechSynthesis'in window){speechSynthesis.cancel();try{speechSynthesis.resume()}catch(e){}}oeaAudioStatus('Audio stopped.');}
-document.addEventListener('click',event=>{const stop=event.target.closest('#stopOeaAudio');if(stop){stopOeaAudio();return;}const button=event.target.closest('[data-speak]');if(button)speak(button.dataset.speak);});
+document.addEventListener('click',event=>{
+  const target=event.target instanceof Element ? event.target : null;
+  if(!target)return;
+
+  const stop=target.closest('#stopOeaAudio');
+  if(stop){
+    event.preventDefault();
+    stopOeaAudio();
+    return;
+  }
+
+  const button=target.closest('button[data-speak]');
+  if(button){
+    event.preventDefault();
+    const text=button.getAttribute('data-speak');
+    if(text && text.trim()){
+      try{
+        speak(decodeURIComponent(text));
+      }catch(error){
+        speak(text);
+      }
+    }
+  }
+},true);
 function showModel(){$('#model').classList.toggle('hidden')}function gradeQuiz(){let l=COURSE_MODULES[mi].lessons[li],correct=0;l.content.quiz.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`),fb=$('#fb'+i);fb.classList.remove('hidden');if(v&&+v.value===q.a){correct++;fb.innerHTML='✓ '+escapeHTML(q.why)+' '+audioButton(q.why,'Listen to explanation')}else fb.innerHTML='Review: '+escapeHTML(q.why)+' '+audioButton(q.why,'Listen to explanation')});$('#score').textContent='Score: '+correct+'/'+l.content.quiz.length+' · Review the explanations and try again if needed.';let s=stats();s.points=(s.points||0)+correct*5;saveStats(s)}document.getElementById('translationToggle').onclick=()=>{translationHelpOpen=!translationHelpOpen;updateTranslationHelp()};document.addEventListener('click',e=>{if(e.target.id==='submitWriting')checkWriting();if(e.target.id==='startSpeaking')startSpeaking();if(e.target.id==='submitSpeaking')submitSpeaking()});$('#enter').onclick=()=>{modules();show('modules')};document.addEventListener('click',e=>{let m=e.target.closest('[data-m]'),l=e.target.closest('[data-l]'),b=e.target.closest('[data-show]');if(m){mi=+m.dataset.m;lessons();show('lessons')}if(l){li=+l.dataset.l;renderLesson();show('lesson')}if(b){if(b.dataset.show==='modules')modules();if(b.dataset.show==='lessons')lessons();show(b.dataset.show)}});$('#done').onclick=()=>{let l=COURSE_MODULES[mi].lessons[li],k=mi+'-'+l.id,r=reviewState()[k]||{};if(r.writing?.status!=='done'||r.speaking?.status!=='done'){alert('Complete both online reviews first. Offline or pending answers do not unlock lesson completion. Reconnect and submit each answer again for review.');return}let d=done();if(!d[k]){d[k]=true;localStorage.setItem('oea_done',JSON.stringify(d));let s=stats();s.points=(s.points||0)+20;saveStats(s)}$('#done').textContent='COMPLETED ✓';refreshOverall()};refreshOverall();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script><script src="assessment-engine.js"></script></body></html>
