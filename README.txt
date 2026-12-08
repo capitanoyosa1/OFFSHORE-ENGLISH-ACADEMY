@@ -11,7 +11,7 @@ PACKAGE CONTENTS
 - course-data.js: retained original support file; do not delete
 
 WHAT WAS UPDATED
-1. AUDIO: improved browser text-to-speech voice selection, voice loading and playback handling. Audio depends on the device/browser having an English text-to-speech voice installed and enabled. Open the PWA in an up-to-date browser (preferably Chrome on Android). If the phone has no English TTS voice, install/enable one in Android Settings > Text-to-speech output.
+1. AUDIO: global text-to-speech controls are now wired to module vocabulary, lesson vocabulary terms and examples, useful phrases, scenario, every dialogue line, full reading, every comprehension question, grammar explanation and examples, every speaking prompt and instruction, writing task, model answer, Knowledge Check questions and answer choices, plus the independent section tests. The player uses English voices, starts playback directly from the tap, splits long passages into short chunks, cancels previous speech, supports STOP, resumes a paused engine, and reports playback errors. Audio depends on the device/browser having an English text-to-speech voice installed and enabled. Open the PWA in an up-to-date browser (preferably Chrome on Android). If the phone has no English TTS voice, install/enable one in Android Settings > Text-to-speech output.
 2. SECTION TESTS: vocabulary, dialogue, reading and grammar now each have their own scored test within the corresponding lesson section. Scores are stored locally under oea_section_tests_v1. The original lesson Knowledge Check remains available.
 3. SPEAKING: speech recognition is used where supported by the browser and permission is granted. The app compares the recognised transcript with the lesson sample and points out that this is an estimate. It is NOT a phonetic/accent assessment and cannot reliably identify every mispronounced sound. Browser speech recognition normally needs internet and HTTPS.
 4. WRITING: LanguageTool checks English grammar and spelling online and returns detected issues, explanations and suggested replacements. If offline or the service is unavailable, the answer is saved as pending. Pending work does not unlock lesson completion.
@@ -33,6 +33,10 @@ REPLACING FILES IN GITHUB
 3. Upload/replace ALL files and folders from inside that folder in the ROOT of the existing GitHub repository.
 4. In particular, make sure assessment-engine.js is uploaded, along with index.html, sw.js, manifest.webmanifest, README.txt, course-data1.js through course-data16.js, course-data.js and the assets folder.
 5. Do not upload the outer folder as a nested directory. The index.html file must remain in the repository root.
-6. After GitHub Pages finishes deploying, open the site online and refresh it. The new service worker uses cache v6. If an old version remains visible, close the installed PWA, open the site in Chrome, refresh twice, then reopen it.
+6. After GitHub Pages finishes deploying, open the site online and refresh it. The new service worker uses cache v11. Do not delete browser site data; the cache is refreshed automatically. If an old version remains visible, close the installed PWA, open the site in Chrome, refresh twice, then reopen it.
 
 For actual vessel operations, always follow the vessel SMS, Master's orders and company procedures. This app is language training, not operational or certification guidance.
+
+
+AUDIO TEST NOTE
+The application code can verify that each control is connected to the corresponding text and that the browser speech engine is invoked. Actual sound output still depends on the Android/iOS text-to-speech engine, installed English voice, device media volume and browser support. Test the voice on the phone after deployment.
