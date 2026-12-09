@@ -2,7 +2,7 @@
    Cache v15: includes the virtual instructor script and all instructor images.
    Existing localStorage progress, points, reviews and translations are untouched.
 */
-const CACHE = 'oea-course-v16-instructor-offline';
+const CACHE = 'oea-course-v17-instructor-offline';
 
 const MODULES = Array.from(
   { length: 16 },
