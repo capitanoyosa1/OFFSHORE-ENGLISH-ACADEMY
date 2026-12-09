@@ -208,4 +208,304 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else {checkAndRefresh();observer.observe(document.body,{childList:true,subtree:true});}
 window.addEventListener('storage',e=>{if(e.key==='oea_done'){awardParts();modules();}});
 window.addEventListener('online',()=>updateAssistant('Connection restored. Ready to continue studying.'));
+
+// OEA — Instructor flotante al reproducir audio y traducción de vocabulario
+
+const oeaBubbleCSS = document.createElement('style');
+
+oeaBubbleCSS.textContent = `
+.oea-assistant{display:none!important}
+
+#oeaSpeakingBubble{
+ position:fixed;
+ right:12px;
+ bottom:18px;
+ z-index:99999;
+ width:min(340px,calc(100vw - 24px));
+ display:none;
+ align-items:center;
+ gap:12px;
+ padding:11px;
+ background:#102d43;
+ color:#fff;
+ border:2px solid #e6b85c;
+ border-radius:16px;
+ box-shadow:0 5px 24px #0009;
+}
+
+#oeaSpeakingBubble.show{display:flex}
+
+#oeaSpeakingBubble img{
+ width:100px;
+ height:100px;
+ object-fit:cover;
+ object-position:center top;
+ border-radius:12px;
+ animation:oeaTalk .55s ease-in-out infinite alternate;
+}
+
+#oeaSpeakingBubble b{
+ display:block;
+ color:#e6b85c;
+ font-size:11px;
+}
+
+#oeaSpeakingBubble span{
+ display:block;
+ font-size:13px;
+ line-height:1.4;
+ margin-top:5px;
+}
+
+#oeaSpeakingBubble i{
+ display:block;
+ color:#79d5ed;
+ font-size:12px;
+ margin-top:5px;
+}
+
+@keyframes oeaTalk{
+ from{transform:translateY(0)}
+ to{transform:translateY(-3px)}
+}
+`;
+
+document.head.appendChild(oeaBubbleCSS);
+
+let oeaBubbleTimer = null;
+let oeaAudioStarted = false;
+
+function oeaHideBubble(){
+ const bubble = document.getElementById('oeaSpeakingBubble');
+
+ if(bubble){
+  bubble.classList.remove('show');
+ }
+
+ clearTimeout(oeaBubbleTimer);
+}
+
+function oeaShowBubble(phrase){
+ let bubble = document.getElementById('oeaSpeakingBubble');
+
+ if(!bubble){
+  bubble = document.createElement('div');
+  bubble.id = 'oeaSpeakingBubble';
+
+  bubble.innerHTML = `
+   <img alt="Virtual maritime English instructor">
+   <div>
+    <b>OFFSHORE ENGLISH ACADEMY</b>
+    <span></span>
+    <i>● SPEAKING</i>
+   </div>
+  `;
+
+  document.body.appendChild(bubble);
+ }
+
+ const p = String(phrase || '').toLowerCase();
+
+ let img = 'assets/assistant-radio-speaking.png';
+
+ if(/warning|danger|emergency|fire|stop|caution|unsafe|mayday/.test(p)){
+  img = 'assets/assistant-radio-speaking.png';
+ }
+ else if(/\?|what|where|when|who|which|how|why|confirm|could you/.test(p)){
+  img = 'assets/assistant-deck-listening.png';
+ }
+ else if(/engine|pump|valve|generator|machinery|maintenance/.test(p)){
+  img = 'assets/assistant-engine-thinking.png';
+ }
+ else if(/deck|cargo|crane|mooring|lifting|secure/.test(p)){
+  img = 'assets/assistant-deck-explaining.png';
+ }
+ else if(/platform|offshore|transfer|installation/.test(p)){
+  img = 'assets/assistant-platform.png';
+ }
+ else if(/hello|good morning|welcome|thank you|well done/.test(p)){
+  img = 'assets/assistant-encouraging.png';
+ }
+
+ bubble.querySelector('img').src = img;
+ bubble.querySelector('span').textContent = phrase;
+ bubble.classList.add('show');
+}
+
+// Mostrar el instructor al pulsar la bocina.
+document.addEventListener('click', event => {
+ const target = event.target;
+
+ if(!target || !target.closest) return;
+
+ const stop = target.closest('#stopOeaAudio');
+
+ if(stop){
+  oeaHideBubble();
+  return;
+ }
+
+ const button = target.closest('[data-speak]');
+
+ if(!button) return;
+
+ let phrase = '';
+
+ try{
+  phrase = decodeURIComponent(button.dataset.speak || '');
+ }catch(error){
+  phrase = button.dataset.speak || '';
+ }
+
+ oeaAudioStarted = false;
+
+ oeaShowBubble(phrase);
+
+ clearTimeout(oeaBubbleTimer);
+
+ oeaBubbleTimer = setTimeout(() => {
+  if(!oeaAudioStarted){
+   oeaHideBubble();
+  }
+ },15000);
+
+},true);
+
+// Ocultar la burbuja al terminar o detener el audio.
+const oeaStatus = document.getElementById('oeaAudioStatus');
+
+if(oeaStatus && typeof MutationObserver !== 'undefined'){
+
+ new MutationObserver(() => {
+
+  const status = oeaStatus.textContent || '';
+
+  if(/Playing in/i.test(status)){
+   oeaAudioStarted = true;
+   clearTimeout(oeaBubbleTimer);
+  }
+
+  if(/Audio finished|Audio stopped|Audio error|not supported|Could not start|There is no text/i.test(status)){
+   oeaHideBubble();
+  }
+
+ }).observe(oeaStatus,{
+  childList:true,
+  subtree:true,
+  characterData:true
+ });
+}
+
+// Ampliar el diccionario a todos los módulos y lecciones.
+document.addEventListener('click',async event => {
+
+ const target = event.target;
+
+ if(!target || !target.closest) return;
+
+ const element = target.closest('[data-word]');
+
+ if(!element) return;
+
+ event.preventDefault();
+ event.stopImmediatePropagation();
+
+ const word = element.dataset.word || '';
+ const box = document.getElementById('wordMeaning');
+
+ if(!box) return;
+
+ box.classList.remove('hidden');
+ box.textContent = 'Translating "' + word + '"…';
+
+ let map = {};
+
+ try{
+  map = wordDictionary();
+ }catch(error){}
+
+ try{
+
+  COURSE_MODULES.forEach(module => {
+
+   const entries = [
+    ...(module.vocabulary || []),
+    ...(module.lessons || []).flatMap(lesson =>
+     lesson.content?.vocabulary || []
+    )
+   ];
+
+   entries.forEach(item => {
+
+    if(item.en && item.es){
+     map[item.en.toLowerCase()] = item.es;
+    }
+
+   });
+
+  });
+
+ }catch(error){}
+
+ const key = word.toLowerCase();
+
+ if(map[key]){
+  box.textContent = word + ' = ' + map[key];
+  return;
+ }
+
+ let cache = {};
+
+ try{
+  cache = JSON.parse(
+   localStorage.getItem('oea_word_translations_v1') || '{}'
+  );
+ }catch(error){}
+
+ if(cache[key]){
+  box.textContent = word + ' = ' + cache[key];
+  return;
+ }
+
+ if(!navigator.onLine){
+  box.textContent = 'No hay traducción guardada para "' + word + '". Conéctate para traducirla.';
+  return;
+ }
+
+ try{
+
+  const response = await fetch(
+   'https://api.mymemory.translated.net/get?q=' +
+   encodeURIComponent(word) +
+   '&langpair=en|es'
+  );
+
+  if(!response.ok){
+   throw new Error('Translation request failed');
+  }
+
+  const data = await response.json();
+  const translated = data?.responseData?.translatedText;
+
+  if(!translated){
+   throw new Error('No translation');
+  }
+
+  cache[key] = translated;
+
+  localStorage.setItem(
+   'oea_word_translations_v1',
+   JSON.stringify(cache)
+  );
+
+  box.textContent = word + ' = ' + translated;
+
+ }catch(error){
+
+  box.textContent =
+   'No fue posible traducir esta palabra ahora. Inténtalo de nuevo con conexión a internet.';
+
+ }
+
+},true);
 })();
