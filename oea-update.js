@@ -109,19 +109,17 @@ function scene(){
  if(/deck|cargo|crane|mooring|inspection|lifting|secur/.test(text))return 'deck';
  return 'bridge';
 }
-function updateAssistant(status='Ready. Listen, repeat and practise your maritime English.'){
+function updateAssistant(status='Ready. Listen, repeat and practise your maritime English.',pose=0){
  const box=$('#oeaAssistant');if(!box)return;
- const s=scene(),files=scenes[s];const img=$('#oeaAssistantImage');
- if(img){img.src=files[0];img.dataset.pose='0';}
+ const s=scene(),files=scenes[s],img=$('#oeaAssistantImage');
+ const index=Math.max(0,Math.min(files.length-1,Number(pose)||0));
+ if(img){img.src=files[index]||files[0];img.dataset.pose=String(index);}
  const label={bridge:'Bridge · VHF communication',deck:'Main deck · Cargo and safety',engine:'Engine room · Machinery and maintenance',platform:'Offshore platform · Operations'}[s];
  if($('#oeaAssistantScene'))$('#oeaAssistantScene').textContent=label;
  if($('#oeaAssistantStatus'))$('#oeaAssistantStatus').textContent=status;
 }
 function setAssistantSpeaking(){
- const s=scene(),files=scenes[s],img=$('#oeaAssistantImage');
- if(!img)return;
- img.src=files[1]||files[0];
- updateAssistant('Audio playing. Listen carefully and repeat the phrase.');
+ updateAssistant('Audio playing. Listen carefully and repeat the phrase.',1);
 }
 function installModuleLocks(){
  if(typeof window.modules!=='function'||window.modules.__oeaLocked)return;
