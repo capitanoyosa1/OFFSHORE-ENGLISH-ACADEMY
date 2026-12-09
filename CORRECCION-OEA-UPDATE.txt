@@ -1,0 +1,67 @@
+CORRECCIÓN PUNTUAL — OFFSHORE ENGLISH ACADEMY
+Fecha: 9 de diciembre de 2026
+
+ARCHIVOS INCLUIDOS
+1. sw.js
+   Reemplaza el archivo sw.js completo por el incluido en este paquete.
+
+2. oea-update.js
+   NO reemplaces el archivo completo. Conserva todo su contenido y modifica
+   únicamente las dos funciones indicadas abajo.
+
+PASO A — CORREGIR LA FUNCIÓN updateAssistant
+
+En oea-update.js busca la función que comienza exactamente así:
+
+function updateAssistant(status='Ready. Listen, repeat and practise your maritime English.'){
+
+Reemplaza esa función completa por:
+
+function updateAssistant(status='Ready. Listen, repeat and practise your maritime English.',pose=0){
+ const box=$('#oeaAssistant');if(!box)return;
+ const s=scene(),files=scenes[s],img=$('#oeaAssistantImage');
+ const index=Math.max(0,Math.min(files.length-1,Number(pose)||0));
+ if(img){img.src=files[index]||files[0];img.dataset.pose=String(index);}
+ const label={bridge:'Bridge · VHF communication',deck:'Main deck · Cargo and safety',engine:'Engine room · Machinery and maintenance',platform:'Offshore platform · Operations'}[s];
+ if($('#oeaAssistantScene'))$('#oeaAssistantScene').textContent=label;
+ if($('#oeaAssistantStatus'))$('#oeaAssistantStatus').textContent=status;
+}
+
+PASO B — CORREGIR setAssistantSpeaking
+
+Busca la función que comienza así:
+
+function setAssistantSpeaking(){
+
+Reemplaza esa función completa por:
+
+function setAssistantSpeaking(){
+ updateAssistant('Audio playing. Listen carefully and repeat the phrase.',1);
+}
+
+¿QUÉ CORRIGE?
+- El instructor ya no cambia inmediatamente de vuelta a la pose inicial.
+- La pose de audio se selecciona de acuerdo con la escena actual.
+- Se conservan todas las demás funciones del complemento.
+
+PASO C — ACTUALIZAR EN GITHUB
+1. Abre el repositorio OFFSHORE-ENGLISH-ACADEMY.
+2. Abre sw.js, pulsa Edit y reemplaza todo su contenido por el archivo sw.js de este paquete.
+3. Guarda con Commit changes.
+4. Abre oea-update.js y realiza solamente los dos reemplazos indicados.
+5. Guarda con Commit changes.
+6. Espera a que GitHub Pages termine el despliegue y abre la aplicación con conexión.
+
+IMPORTANTE
+- No cambies index.html.
+- No reemplaces course-data1.js a course-data16.js.
+- No reemplaces assets/cover-ship.jpg ni los iconos.
+- No borres datos del navegador ni localStorage.
+- Las nueve imágenes del instructor fueron comprobadas en el repositorio y sus nombres coinciden con los incluidos en el nuevo caché.
+- El nuevo nombre de caché es oea-course-v15-instructor-offline. Al activarse, elimina las cachés anteriores cuyo nombre comienza por oea-course-, pero no toca los datos de progreso guardados en localStorage.
+
+COMPROBACIÓN
+El service worker nuevo precarga index.html, los 16 módulos, oea-update.js,
+assessment-engine.js y las nueve imágenes del instructor. Si un recurso no
+está disponible sin conexión y no está en caché, devuelve un error 503 en vez
+de entregar index.html como si fuera un archivo JavaScript o una imagen.
