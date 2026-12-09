@@ -1,0 +1,24 @@
+OFFSHORE ENGLISH ACADEMY — CHANGELOG 2026-12-09
+Base: OFFSHORE-ENGLISH-ACADEMY-V7-AUDIO-GLOBAL-CORREGIDO.zip
+
+- Preserved the existing PWA identity, cover image, icons, module structure, audio player and local progress keys.
+- Updated all 16 modules / 128 lessons.
+- Added five lesson-specific maritime vocabulary terms per lesson (640 placements from rotating technical term banks), separate from the 15-term module glossary; terms do not repeat in adjacent lessons and return later for reinforcement.
+- Added Spanish translations to all Useful Expressions.
+- Added optional word-by-word Spanish lookup and retained full-section translation controls.
+- Added a microphone/repeat control alongside every audio control.
+- Added a clear note that browser speech recognition checks transcripts and is not phoneme-level pronunciation scoring.
+- Reordered lesson sections so Grammar follows Vocabulary.
+- Added 128 different practical grammar micro-focuses selected for shipboard communication.
+- Added a cumulative grammar bank to each lesson, integrating all previously learned structures.
+- Added model dialogues with Chief Officer and relevant crew/specialist roles.
+- Rebuilt reading passages and comprehension as multiple-choice questions with automatic grading.
+- Added model writing reports before the learner's writing task.
+- Added five Spanish-to-English writing prompts to each comprehensive exam.
+- Added a comprehensive exam to every lesson: Vocabulary, Grammar, Dialogue, Reading, Speaking and Writing.
+- Added six open speaking turns plus a final report to each comprehensive exam.
+- Added a test mode that hides study tabs and lesson content while an exam is active.
+- Added a final Master interview assessment for offshore operations in Saudi Arabia, with cumulative grammar questions from the course.
+- Changed lesson completion to an explicit manual action with confirmation. Opening a lesson does not complete it.
+- Kept online grammar review and pending-review behavior. Pending/offline work does not unlock completion.
+- Updated the service worker cache to v14 so the new files replace the old cached version without clearing local progress.

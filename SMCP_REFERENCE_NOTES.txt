@@ -1,0 +1,42 @@
+SMCP REFERENCE NOTES — COURSE UPDATE 2026-12-09
+Source used: user-supplied Standard Marine Communication Phrases (SMCP), 104-page PDF.
+
+HOW THE MANUAL GUIDES THE COURSE
+
+1. PURPOSE AND TEACHING METHOD
+- Printed pages 9–11: SMCP is designed to improve safety and standardize communication between ship and shore, ship to ship and on board multilingual vessels.
+- The manual states that it is not a complete Maritime English syllabus and recommends selective teaching based on the user's specific needs.
+- The course therefore uses SMCP as the communication foundation and adds practical vocabulary and grammar needed by a Chief Officer / Master.
+
+2. BASIC COMMUNICATION DISCIPLINE
+- Printed pages 13–15: message markers include INSTRUCTION, ADVICE, WARNING, INFORMATION, QUESTION, ANSWER, REQUEST and INTENTION.
+- Affirmative and negative answers should begin with “Yes, …” or “No, …” and give the appropriate phrase in full.
+- “Stand by” and “No information” are used when information is not immediately available or cannot be obtained.
+- Use “Mistake … Correction …” to correct a message; use “Repeat …” or “Say again, please” when repetition is required.
+- Numbers are spoken in separate digits where required. Times use 24-hour UTC notation unless local time is clearly stated.
+- MAYDAY is for distress, PAN-PAN for urgency and SECURITE for safety information. Follow the applicable radio regulations.
+
+3. EXTERNAL COMMUNICATION
+- Printed pages 29–56: distress, urgency and safety traffic; SAR; medical assistance; meteorological and navigational warnings; offshore installations and rig moves; pilotage; helicopter operations; VTS communication and GMDSS message structure.
+- Course lessons use these topics for VHF, platform clearance, weather, position reporting, message markers and concise external communication.
+
+4. BRIDGE AND SHIPHANDLING COMMUNICATION
+- Printed pages 57–64: standard wheel orders, standard engine orders, pilot-on-bridge communication, propulsion, manoeuvring, radar, draft and air draft, anchoring and tug assistance.
+- The manual requires wheel and engine orders to be repeated and checked. The course applies this principle to read-back and confirmation exercises.
+
+5. ON-BOARD COMMUNICATION
+- Printed pages 65–89: watch handover, position and movement, draft, traffic, navigation aids, radio communications, weather, standing orders, machinery status, pumping, repairs, logbooks, trim/list/stability, safety, alarms, muster, evacuation, firefighting, damage control and search and rescue.
+- The course includes handover phrases such as “You have the watch now” and “I have the watch now”, along with clear reporting of equipment status and completed checks.
+
+6. CARGO AND CARGO CARE
+- Printed pages 89–97: loading/unloading, cargo capacities, cranes, loading preparation, stowage plans, stability, safe working load, cargo equipment maintenance, stowing and securing, dangerous goods, bunkers, ballast and pollution prevention.
+- The course emphasizes cargo planning, safe working load, slings, securing, backload, transfer rates, equipment condition and reporting of spills or damage.
+
+7. PASSENGER CARE
+- Printed pages 98–103: passenger briefings, prohibited areas, safety announcements, PA emergency messages, person overboard, evacuation, assembly stations, lifejackets and lifeboat/raft instructions.
+- The course uses these topics in PA and fast crew boat/personnel-transfer lessons.
+
+IMPORTANT DISTINCTION
+- Phrases identified as SMCP examples are based on the supplied manual.
+- Lesson-specific collocations, grammar examples, dialogues and assessment prompts are original teaching material written for this course. They are not presented as official IMO wording.
+- SMCP is a communication standard, not a technical operating manual. Follow the vessel SMS, Master's orders, company procedures, emergency plans, COLREGs, ITU radio procedures and applicable regulations.
