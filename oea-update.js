@@ -1,0 +1,213 @@
+/* OEA add-on patch — keep existing cover image unchanged.
+   Load AFTER the main inline script and BEFORE assessment-engine.js. */
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const PARTS_KEY = 'oea_ship_parts_v1';
+const ORIGINAL_COVER = 'assets/cover-ship.jpg'; // deliberately not modified
+const scenes = {
+  bridge: ['assets/assistant-radio.png','assets/assistant-radio-speaking.png','assets/assistant-encouraging.png'],
+  deck: ['assets/assistant-deck.png','assets/assistant-deck-explaining.png','assets/assistant-deck-listening.png'],
+  engine: ['assets/assistant-engine.png','assets/assistant-engine-thinking.png','assets/assistant-engine.png'],
+  platform: ['assets/assistant-platform.png','assets/assistant-platform.png','assets/assistant-encouraging.png']
+};
+const getParts = () => { try { return JSON.parse(localStorage.getItem(PARTS_KEY)||'[]'); } catch(_) { return []; } };
+const setParts = a => localStorage.setItem(PARTS_KEY, JSON.stringify([...new Set(a)].sort((x,y)=>x-y)));
+const allLessonsDone = idx => {
+  const d = typeof done === 'function' ? done() : {};
+  const mod = COURSE_MODULES[idx];
+  return !!mod && mod.lessons.every(l => !!d[idx+'-'+l.id]);
+};
+const unlocked = idx => idx===0 || Array.from({length:idx},(_,i)=>i).every(allLessonsDone);
+const partNames = ['Keel','Hull','Main deck','Superstructure','Bridge','Mast','Navigation array','VHF antennas','Cargo deck','Crane','Deck equipment','Thrusters','Safety systems','Offshore equipment','Final fittings','Completed vessel'];
+
+function addCSS(){
+ if($('#oeaPatchStyles')) return;
+ const st=document.createElement('style'); st.id='oeaPatchStyles';
+ st.textContent=`
+ .notice{color:#203647!important}.notice b,.notice strong{color:#142d40!important}
+ .tap-word{display:inline-block;cursor:pointer;padding:1px 2px;border-bottom:2px dotted #147ca2;border-radius:3px;touch-action:manipulation}
+ .tap-word:active,.tap-word:focus{background:#ffedb5;outline:2px solid #2583a5}
+ .word-meaning{position:sticky;top:58px;z-index:4;box-shadow:0 4px 14px #0015;font-size:15px!important}
+ .section-translation .translated-text{white-space:normal!important;line-height:1.65!important}
+ .section-translation .translated-text p{margin:0 0 12px;padding:9px 11px;background:#fff;border-left:3px solid #d29a27;border-radius:6px}
+ .oea-assistant{display:flex;gap:12px;align-items:center;background:#102d43;color:white;border:1px solid #42657b;border-radius:12px;padding:9px;margin:10px 0}
+ .oea-assistant img{width:112px;height:112px;object-fit:cover;object-position:center top;border-radius:8px;background:#dceaf2}
+ .oea-assistant b{display:block;color:#e6b85c;font-size:11px;letter-spacing:.7px}
+ .oea-assistant span{display:block;font-weight:800;margin:5px 0}
+ .oea-assistant small{display:block;color:#c6d9e4;line-height:1.4}
+ .oea-exit-row{display:flex;justify-content:flex-end;margin:8px 0}
+ .oea-exit{background:#a72a2a!important;border:1px solid #ef9b9b!important;color:white!important}
+ .oea-ship-panel{background:#102d43;border:1px solid #355c73;border-radius:14px;padding:14px;margin:14px 0;color:#fff}
+ .oea-ship-panel h3{margin:0 0 5px;color:#e6b85c}
+ .oea-ship-svg{width:100%;height:auto;display:block;max-height:190px}
+ .oea-part{fill:#e6b85c;opacity:.15;stroke:#f5d48d;stroke-width:1.4}
+ .oea-part.on{opacity:1}
+ .oea-ship-progress{height:9px;background:#294354;border-radius:12px;overflow:hidden;margin:8px 0}
+ .oea-ship-progress i{display:block;height:100%;background:#e6b85c}
+ .oea-locked{opacity:.55;filter:grayscale(.8);cursor:not-allowed!important;position:relative}
+ .oea-lock-note{display:block;color:#f2c66e;font-size:11px;margin-top:5px}
+ .oea-module-state{display:inline-block;margin-top:5px;font-size:11px;color:#f2c66e}
+ @media(max-width:420px){.oea-assistant img{width:88px;height:88px}}
+ `;
+ document.head.appendChild(st);
+}
+function shipMarkup(){
+ const shapes = [
+  '<path d="M36 132 L58 146 L285 146 L316 132 L302 159 L76 159 Z"/>',
+  '<path d="M57 120 L286 120 L285 145 L58 145 Z"/>',
+  '<path d="M82 105 L257 105 L286 120 L57 120 Z"/>',
+  '<path d="M220 69 L275 69 L275 105 L220 105 Z"/>',
+  '<path d="M235 43 L268 43 L268 69 L235 69 Z"/>',
+  '<path d="M247 15 L252 15 L252 43 L247 43 Z"/>',
+  '<path d="M229 57 L236 57 L236 63 L229 63 Z"/>',
+  '<path d="M270 25 L275 25 L275 50 L270 50 Z"/>',
+  '<path d="M92 91 L127 91 L127 105 L92 105 Z"/>',
+  '<path d="M140 79 L147 79 L165 104 L158 104 Z"/>',
+  '<path d="M151 96 L183 96 L183 105 L151 105 Z"/>',
+  '<path d="M65 159 L90 159 L85 166 L70 166 Z"/>',
+  '<path d="M184 83 L202 83 L202 105 L184 105 Z"/>',
+  '<path d="M278 93 L291 93 L291 105 L278 105 Z"/>',
+  '<path d="M99 80 L116 80 L116 91 L99 91 Z"/>',
+  '<path d="M36 132 L58 146 L285 146 L316 132 L302 159 L76 159 Z"/>'
+ ];
+ return `<svg class="oea-ship-svg" viewBox="0 0 350 180" role="img" aria-label="Barco que se construye con 16 piezas">${shapes.map((s,i)=>s.replace('<path','<path id="oeaPart'+i+'" class="oea-part"')).join('')}<path d="M20 169 Q75 160 120 169 T220 169 T330 169" fill="none" stroke="#6bb6d0" stroke-width="3"/><path d="M25 176 Q80 168 135 176 T245 176 T330 176" fill="none" stroke="#6bb6d0" stroke-width="2" opacity=".55"/></svg>`;
+}
+function renderShip(){
+ const home=$('#home'); if(!home||$('#oeaShipPanel')) return;
+ const parts=getParts();
+ const panel=document.createElement('section');panel.id='oeaShipPanel';panel.className='oea-ship-panel';
+ panel.innerHTML=`<h3>BUILD YOUR OFFSHORE VESSEL</h3><p class="muted">Complete each module to earn one ship component. English learning comes first.</p>${shipMarkup()}<div class="oea-ship-progress"><i style="width:${parts.length/16*100}%"></i></div><b>${parts.length}/16 components earned</b><p class="muted">${parts.length===16?'Your vessel is complete. All 16 modules finished!':parts.length?`Next component: ${partNames[parts.length]}`:'Start Module 01 to begin building your vessel.'}</p>`;
+ const training=home.querySelector('h2'); if(training) training.parentNode.insertBefore(panel,training);
+}
+function updateShip(){
+ const panel=$('#oeaShipPanel');if(!panel)return;
+ const parts=getParts(),n=parts.length;
+ panel.querySelectorAll('.oea-part').forEach((p,i)=>p.classList.toggle('on',parts.includes(i)));
+ const bar=panel.querySelector('.oea-ship-progress i');if(bar)bar.style.width=(n/16*100)+'%';
+ const b=panel.querySelector('b');if(b)b.textContent=n+'/16 components earned';
+ const p=panel.querySelectorAll('p')[1];if(p)p.textContent=n===16?'Your vessel is complete. All 16 modules finished!':n?`Next component: ${partNames[n]}`:'Start Module 01 to begin building your vessel.';
+}
+function awardParts(){
+ const d=done(),parts=getParts();let changed=false;
+ COURSE_MODULES.forEach((m,i)=>{
+  if(m.lessons.every(l=>!!d[i+'-'+l.id])&&!parts.includes(i)){parts.push(i);changed=true;}
+ });
+ if(changed)setParts(parts);
+ updateShip();
+}
+function addAssistant(){
+ const lesson=$('#lesson');if(!lesson||$('#oeaAssistant'))return;
+ const box=document.createElement('div');box.id='oeaAssistant';box.className='oea-assistant';
+ box.innerHTML='<img id="oeaAssistantImage" src="assets/assistant-radio.png" alt="Anime maritime English instructor"><div><b>OFFSHORE ENGLISH ACADEMY · VIRTUAL INSTRUCTOR</b><span id="oeaAssistantScene">Bridge · VHF communication</span><small id="oeaAssistantStatus">Ready. Listen, repeat and practise your maritime English.</small></div>';
+ const title=$('#lessonObjective');if(title)title.insertAdjacentElement('afterend',box);
+}
+function scene(){
+ const text=(($('#lessonTitle')?.textContent||'')+' '+($('#lessonModule')?.textContent||'')+' '+($('.tab.active')?.textContent||'')).toLowerCase();
+ if(/engine|machinery|pump|generator|valve|maintenance/.test(text))return 'engine';
+ if(/platform|offshore|rig|installation|personnel transfer/.test(text))return 'platform';
+ if(/deck|cargo|crane|mooring|inspection|lifting|secur/.test(text))return 'deck';
+ return 'bridge';
+}
+function updateAssistant(status='Ready. Listen, repeat and practise your maritime English.'){
+ const box=$('#oeaAssistant');if(!box)return;
+ const s=scene(),files=scenes[s];const img=$('#oeaAssistantImage');
+ if(img){img.src=files[0];img.dataset.pose='0';}
+ const label={bridge:'Bridge · VHF communication',deck:'Main deck · Cargo and safety',engine:'Engine room · Machinery and maintenance',platform:'Offshore platform · Operations'}[s];
+ if($('#oeaAssistantScene'))$('#oeaAssistantScene').textContent=label;
+ if($('#oeaAssistantStatus'))$('#oeaAssistantStatus').textContent=status;
+}
+function setAssistantSpeaking(){
+ const s=scene(),files=scenes[s],img=$('#oeaAssistantImage');
+ if(!img)return;
+ img.src=files[1]||files[0];
+ updateAssistant('Audio playing. Listen carefully and repeat the phrase.');
+}
+function installModuleLocks(){
+ if(typeof window.modules!=='function'||window.modules.__oeaLocked)return;
+ const original=window.modules;
+ const wrapped=function(){
+  const d=done();
+  $('#moduleGrid').innerHTML=COURSE_MODULES.map((m,i)=>{
+   const n=m.lessons.filter(l=>d[i+'-'+l.id]).length,ok=unlocked(i);
+   const complete=n===m.lessons.length;
+   return `<button class="card ${ok?'':'oea-locked'}" data-m="${i}" ${ok?'':'disabled'}><b>MODULE ${String(i+1).padStart(2,'0')}</b><strong>${escapeHTML(m.title)}</strong><span class="muted">${n}/8 lessons completed</span><div class="progress"><span style="width:${n/8*100}%"></span></div><span class="oea-module-state">${complete?'✓ MODULE COMPLETE':ok?'UNLOCKED':'🔒 Complete the previous module to unlock'}</span></button>`;
+  }).join('');
+ };
+ wrapped.__oeaLocked=true;window.modules=wrapped;
+}
+function installLessonLock(){
+ if(typeof window.lessons!=='function'||window.lessons.__oeaLocked)return;
+ const original=window.lessons;
+ const wrapped=function(){
+  if(!unlocked(mi)){alert('This module is locked. Complete all eight lessons in the previous module first.');show('modules');return;}
+  original.apply(this,arguments);
+ };
+ wrapped.__oeaLocked=true;window.lessons=wrapped;
+}
+function installExamExit(){
+ const exam=$('#examContent');
+ if(!exam||!exam.children.length||exam.dataset.oeaExit==='1')return;
+ exam.dataset.oeaExit='1';
+ const row=document.createElement('div');row.className='oea-exit-row';
+ row.innerHTML='<button type="button" class="action oea-exit" id="oeaExitExam">EXIT EXAM · DISCARD ATTEMPT</button>';
+ exam.insertBefore(row,exam.firstChild);
+}
+function exitExam(){
+ if(!confirm('Exit this exam? All answers in this unfinished attempt will be discarded. You will return to the lesson material and must start a new attempt. Previously completed lessons and earned ship parts will remain.'))return;
+ const exam=$('#examContent');if(exam){exam.replaceChildren();delete exam.dataset.oeaExit;}
+ window.currentExamData=null;
+ if(typeof examMode!=='undefined')examMode=false;
+ $('#tabs')?.classList.remove('hidden');
+ $('.translation-tools')?.classList.remove('hidden');
+ $('.audio-tools')?.classList.remove('hidden');
+ $('#completionPanel')?.classList.remove('hidden');
+ document.querySelectorAll('#lesson .content').forEach(x=>x.classList.toggle('active',x.id==='c-vocab'));
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='vocab'));
+ $('#wordMeaning')?.classList.add('hidden');
+ if(typeof stopOeaAudio==='function')stopOeaAudio();
+ updateAssistant('Exam attempt discarded. Return to study, then start a fresh exam.');
+ window.scrollTo(0,0);
+}
+function installTranslationParagraphs(){
+ if(typeof window.translateSection!=='function'||window.translateSection.__oeaParagraphs)return;
+ const original=window.translateSection;
+ const wrapped=async function(panel,output,status,button){
+  const key='m'+mi+'-l'+li+'-'+panel.id;
+  let cache={};try{cache=JSON.parse(localStorage.getItem('oea_translation_cache_v1')||'{}')}catch(_){}
+  const render=value=>{
+   output.replaceChildren();
+   String(value||'').split(/\n{2,}|\n/).map(x=>x.trim()).filter(Boolean).forEach(t=>{
+    const p=document.createElement('p');p.textContent=t;output.appendChild(p);
+   });
+   output.classList.remove('hidden');
+  };
+  if(cache[key]){render(cache[key]);status.textContent='Traducción guardada en este dispositivo.';button.textContent='Ocultar traducción';return;}
+  // Preserve the original translation provider and cache logic, then format its text.
+  await original.apply(this,arguments);
+  if(!output.classList.contains('hidden'))render(output.textContent);
+ };
+ wrapped.__oeaParagraphs=true;window.translateSection=wrapped;
+}
+function installCompletionMessage(){
+ const gate=$('#reviewGate');
+ if(gate)gate.textContent='Complete the lesson practice and submit the writing and speaking reviews. Then submit the comprehensive exam and manually mark this lesson as completed.';
+}
+function checkAndRefresh(){
+ addCSS();renderShip();awardParts();addAssistant();updateAssistant();installModuleLocks();installLessonLock();installTranslationParagraphs();installExamExit();installCompletionMessage();
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#oeaExitExam')){exitExam();return;}
+ if(e.target.closest('[data-tab]'))setTimeout(()=>updateAssistant(),0);
+ if(e.target.closest('[data-m]'))setTimeout(()=>{checkAndRefresh();},0);
+ if(e.target.closest('[data-l]'))setTimeout(()=>{checkAndRefresh();},0);
+ if(e.target.closest('[data-speak]'))setAssistantSpeaking();
+ if(e.target.closest('[data-practice]'))updateAssistant('Microphone practice active. Speak clearly in English.');
+ if(e.target.id==='done')setTimeout(()=>{awardParts();modules();renderShip();},50);
+});
+const observer=new MutationObserver(()=>{installExamExit();});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{checkAndRefresh();observer.observe(document.body,{childList:true,subtree:true});},{once:true});
+else {checkAndRefresh();observer.observe(document.body,{childList:true,subtree:true});}
+window.addEventListener('storage',e=>{if(e.key==='oea_done'){awardParts();modules();}});
+window.addEventListener('online',()=>updateAssistant('Connection restored. Ready to continue studying.'));
+})();

@@ -1,0 +1,54 @@
+OFFSHORE ENGLISH ACADEMY — ADD-ON UPDATE (NO COVER CHANGE)
+
+IMPORTANT
+This is an add-on patch for the current repository, not a replacement copy of the whole app.
+The existing cover image is intentionally untouched. Do NOT replace assets/cover-ship.jpg.
+No course-data1.js through course-data16.js files are changed.
+
+CONTENTS
+- oea-update.js
+- assets/assistant-*.png (9 anime instructor poses/scenes)
+- INSTALACION.txt
+
+FEATURES IN THIS PATCH
+- Anime maritime instructor appears in lesson view. Scene changes by lesson keywords (bridge, deck, engine room, offshore platform); radio pose is used for bridge/audio context.
+- Existing word-tap translation is made easier to see with stronger touch styling and a sticky meaning panel. It continues to use the app's existing dictionary/online translation cache.
+- Existing full-section translation is formatted into separate paragraphs after translation.
+- EXIT EXAM button is added to an active exam. It asks for confirmation and clears the unfinished on-screen attempt only; a fresh attempt is required. Previously submitted records, lesson completions and points remain.
+- Module cards are locked sequentially. Module 1 starts open; module N opens after all 8 lessons in module N-1 are manually completed.
+- A single ship-building progress display is added to the home screen. One component is earned per completed module, using existing oea_done records. It does not award a component until all eight lessons in that module are marked complete.
+- Existing cover photo, course content, points, lesson records and reviews are preserved.
+- The yellow notice gets darker readable text.
+
+INSTALLATION (GitHub, phone or computer)
+1. Download and extract this ZIP.
+2. In GitHub, open your repository.
+3. Upload the 9 PNG files into the existing assets/ folder (do not delete or overwrite other assets).
+4. Upload oea-update.js into the repository root.
+5. Open index.html and choose Edit.
+6. Find the final line near the bottom:
+   <script src="assessment-engine.js"></script></body></html>
+7. Insert this script tag immediately BEFORE the assessment-engine.js tag:
+   <script src="oea-update.js"></script>
+   The end should look like:
+   <script src="oea-update.js"></script><script src="assessment-engine.js"></script></body></html>
+8. Commit changes. Wait for GitHub Pages to deploy.
+9. Open the app and refresh. The original cover remains the same.
+
+TESTING CHECKLIST
+- Home page: cover photo should be exactly the same; ship progress panel should appear below the training summary.
+- Module list: Module 1 is open. Module 2 remains locked until all 8 Module 1 lessons are manually completed.
+- Open a lesson: anime instructor should appear; tapping an English word should show its Spanish meaning.
+- Translate a section: Spanish should display in separate paragraph blocks.
+- Start an exam and choose EXIT EXAM: confirm; all answers in that unfinished attempt disappear; starting again gives a blank exam.
+- Complete all eight lessons in a module: one ship component should be earned and the next module should unlock.
+
+PROGRESS / DATA
+- Do not clear browser data or localStorage.
+- Existing keys such as oea_done, oea_stats, oea_reviews, oea_pending and translation caches are not reset.
+- Ship components are stored separately in oea_ship_parts_v1 and can be reconstructed from existing completed lessons.
+
+LIMITATIONS TO KNOW
+- This patch enforces module order in the app interface. It is not secure anti-tampering: a technically experienced user can still inspect or alter client-side local storage/source.
+- Current course has eight lessons per module. Module unlocking is based on all eight lessons being manually marked complete. There is no separate module-wide exam in the current source; each lesson has its own comprehensive exam.
+- This patch does not create the final animated cover video and does not modify the existing cover image.
