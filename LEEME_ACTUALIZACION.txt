@@ -1,5 +1,5 @@
 OFFSHORE ENGLISH ACADEMY — AUDITORÍA CONSOLIDADA
-EDICIÓN DE REVISIÓN · SERVICE WORKER V27
+EDICIÓN DE REVISIÓN · SERVICE WORKER V28
 
 Esta entrega reemplaza las instrucciones antiguas de parche parcial. Es un paquete completo y coherente.
 
@@ -7,7 +7,9 @@ CAMBIOS TÉCNICOS
 - Corregida la división de palabras en la comparación del transcript de speaking: ahora usa espacios correctamente.
 - Un quiz completado con cero respuestas correctas no consume la recompensa de puntos; el estudiante puede revisar y volver a intentarlo.
 - La recompensa de quiz sigue siendo única por lección.
-- Service Worker actualizado a caché v27 para sustituir la caché v26 sin borrar localStorage.
+- Las nuevas entregas de speaking requieren revisión online de LanguageTool; ante desconexión o error quedan pendientes. Los registros anteriores se conservan.
+- La comparación de similitud speaking usa términos únicos para evitar porcentajes inflados por palabras repetidas.
+- Service Worker actualizado a caché v28 para sustituir cachés anteriores de OEA sin borrar localStorage.
 - Eliminada una implementación de instructor duplicada que no estaba conectada. El instructor activo sigue integrado en oea-update.js.
 
 CAMBIOS DE CONTENIDO

@@ -6,4 +6,4 @@ No pegues el contenido de este archivo dentro de index.html.
 
 La instalación correcta es subir el paquete completo conservando su estructura de carpetas y archivos. Consulta INSTALACION.txt.
 
-El Service Worker usa la caché v27. No borres localStorage ni los datos del sitio: el progreso, puntos, revisiones, pendientes y piezas del barco se guardan por separado de la caché.
+El Service Worker usa la caché v28. No borres localStorage ni los datos del sitio: el progreso, puntos, revisiones, pendientes y piezas del barco se guardan por separado de la caché.

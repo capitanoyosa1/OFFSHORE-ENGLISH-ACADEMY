@@ -41,3 +41,11 @@ CONSOLIDATED AUDIT — 10 DECEMBER 2026 · SERVICE WORKER V27
 - Updated Service Worker cache identifier to v27; localStorage progress is not cleared.
 - Removed an unreferenced duplicate instructor script; the active instructor implementation remains in oea-update.js.
 - Replaced conflicting partial-patch installation notes with full-package deployment instructions.
+
+
+AUDIT FOLLOW-UP — 10 DECEMBER 2026 · SERVICE WORKER V28
+- Speaking responses in individual lessons now require a successful LanguageTool transcript review before their review status is marked complete.
+- Service Worker cache bumped to v28 so previously installed v27 clients download the corrected application without clearing learner data.
+- Offline or failed speaking reviews remain pending and do not unlock lesson completion.
+- Speaking similarity now compares unique recognised words, preventing repeated words from inflating the percentage.
+- Corrected the audit report's Service Worker route count to 44 (34 core + 10 optional scene paths).

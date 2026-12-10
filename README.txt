@@ -51,9 +51,9 @@ Important: Speech recognition is not phonetic pronunciation analysis. It cannot 
 
 WRITING AND GRAMMAR REVIEW
 
-Writing and applicable speaking transcripts are checked online through LanguageTool.
+Writing responses and new speaking submissions are checked online through LanguageTool.
 
-The review provides grammar and spelling feedback, suggestions and explanations.
+The review provides grammar and spelling feedback, suggestions and explanations. A failed or unavailable online review remains pending and does not unlock lesson completion.
 
 When offline, submissions are saved as pending. Online review is required before lesson completion.
 

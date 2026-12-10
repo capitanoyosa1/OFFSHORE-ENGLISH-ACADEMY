@@ -639,7 +639,7 @@ document.head.appendChild(oeaFullBubbleStyle);
       return returned;
     };
   } else {
-    console.error("[OEA V26] No se encontró submitComprehensiveExam; el control del examen no se instaló.");
+    console.error("[OEA V28] No se encontró submitComprehensiveExam; el control del examen no se instaló.");
   }
 
   // Stop the existing completion handler before it can award points or mark
@@ -664,5 +664,5 @@ document.head.appendChild(oeaFullBubbleStyle);
     }
   }, true);
 
-  console.info("[OEA V26] Control de aprobación del examen instalado: 85%.");
+  console.info("[OEA V28] Control de aprobación del examen instalado: 85%.");
 })();

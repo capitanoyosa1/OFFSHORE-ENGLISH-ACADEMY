@@ -1,5 +1,5 @@
 OFFSHORE ENGLISH ACADEMY — RESULTADO DE AUDITORÍA Y PRUEBAS
-Release: OEA-MASTER-AUDIT-2026-R1
+Release: OEA-MASTER-AUDIT-2026-R2
 Fecha: 10 de diciembre de 2026
 
 PRUEBAS AUTOMÁTICAS SUPERADAS
@@ -7,22 +7,24 @@ PRUEBAS AUTOMÁTICAS SUPERADAS
 - 2 bloques JavaScript inline de index.html: node --check sin errores.
 - HTML: 32 identificadores revisados, sin IDs duplicados.
 - Referencias locales src/href de HTML: 0 archivos ausentes.
-- 23 rutas locales referenciadas por el Service Worker: 0 ausentes.
+- 44 rutas de caché del Service Worker (34 CORE + 10 opcionales): 0 archivos ausentes.
 - manifest.webmanifest: JSON válido.
-- Service Worker: identificador de caché v27 presente.
+- Service Worker: identificador de caché v28 presente.
 - Service Worker: no contiene operaciones para borrar localStorage ni IndexedDB.
 - Datos de curso: 16 módulos, 128 lecciones, 384 preguntas de quiz, 397 preguntas de gramática, 384 preguntas de lectura, 768 turnos de diálogo y 640 consignas de escritura.
 - Índices de respuestas objetivas: 0 fuera de rango en las colecciones comprobadas.
 - Linter de las plantillas defectuosas identificadas: 0 coincidencias restantes.
 - Pruebas de regresión: tokenización de similitud speaking, intento de quiz con cero aciertos y recompensa única superadas.
+- Nuevas entregas speaking: requieren revisión LanguageTool en línea; sin conexión o ante fallo del servicio quedan pendientes. Los registros previos se conservan.
 - Portada assets/cover-ship.jpg: SHA-256 idéntico al archivo de origen.
 
 CAMBIOS INCLUIDOS
-- Corrección del separador de palabras en similarity() para comparar transcripciones speaking.
+- Corrección de similarity(): tokenización por espacios y comparación de términos únicos.
 - Un intento de quiz con cero aciertos no consume la recompensa de puntos; un intento con aciertos puede obtenerla una vez.
+- Las nuevas entregas de speaking requieren LanguageTool; si no se completa la revisión, esa entrega permanece pendiente.
 - Correcciones editoriales en módulo 14, lecciones 1 y 8.
 - Corrección de frases generadas en el glosario de módulos y de puntuación en respuestas modelo.
-- Service Worker v27 para sustituir cachés anteriores de OEA sin borrar datos locales.
+- Service Worker v28 para sustituir cachés anteriores de OEA sin borrar datos locales.
 - Retirada de js/oea-instructor.js, duplicado sin conexión activa con index.html.
 - Instrucciones de instalación reescritas para desplegar el paquete completo sin insertar scripts duplicados.
 

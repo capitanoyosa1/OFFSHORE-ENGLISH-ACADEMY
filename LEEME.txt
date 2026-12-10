@@ -15,13 +15,14 @@ ARCHIVOS PRINCIPALES
 - oea-update.js: instructor, navegación de módulos, progreso visual y control de aprobación del examen.
 - js/oea-scene-enhancer.js: selección de escenas del instructor.
 - assessment-engine.js: motor auxiliar de pruebas por sección; su función pública está disponible, pero no se invoca actualmente desde la interfaz principal.
-- sw.js: caché offline, actualmente v27.
+- sw.js: caché offline, actualmente v28.
 - manifest.webmanifest: configuración PWA.
 - assets/: imágenes, portada e iconos.
 
 EVALUACIÓN Y COMPLETITUD
 - El examen integral exige completar las preguntas objetivas, seis respuestas de diálogo, un informe oral final y cinco traducciones escritas.
 - El umbral del 85% se calcula sobre las preguntas objetivas de vocabulario, gramática y lectura; las respuestas abiertas deben estar completas y pasan por revisión de idioma online.
+- Las respuestas de writing y las nuevas entregas de speaking se revisan con LanguageTool. Si el servicio falla o no hay conexión, quedan pendientes y no desbloquean la lección.
 - La revisión de speaking compara el texto reconocido; no mide fonemas ni calidad real de pronunciación.
 - La lección solo se puede marcar como completada después de aprobar el examen y completar las revisiones online de writing y speaking.
 

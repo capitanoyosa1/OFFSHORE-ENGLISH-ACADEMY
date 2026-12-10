@@ -1,6 +1,6 @@
 OFFSHORE ENGLISH ACADEMY — AUDITORÍA CONSOLIDADA
 Fecha: 10 de diciembre de 2026
-Paquete base: OFFSHORE-ENGLISH-ACADEMY-main (4).zip
+Paquete base: OFFSHORE-ENGLISH-ACADEMY-main (6).zip
 
 ESTRUCTURA VERIFICADA
 - 16 módulos, 8 lecciones por módulo: 128 lecciones.
@@ -11,12 +11,13 @@ ESTRUCTURA VERIFICADA
 - Manifest JSON válido; iconos y portada presentes.
 
 CORRECCIONES APLICADAS EN ESTA EDICIÓN
-- similarity() dividía el transcript con una expresión regular mal escapada; ahora tokeniza por espacios correctamente.
+- similarity() ahora tokeniza por espacios y compara términos únicos, evitando inflar el porcentaje por palabras repetidas.
+- Las nuevas entregas de speaking requieren revisión LanguageTool exitosa; si no hay conexión o falla el servicio, esa entrega queda pendiente. Los registros previos no se borran ni se invalidan.
 - Un primer intento de quiz con cero aciertos ya no marca la recompensa como utilizada. Los intentos posteriores pueden obtener puntos; una recompensa concedida sigue siendo única por lección.
 - Las lecciones 1 y 8 del módulo 14 tenían inserciones gramaticales defectuosas (“about at the mess room”, “during speaking naturally”); se corrigieron las frases derivadas conservando los títulos.
 - Se corrigieron signos de puntuación duplicados en ejemplos y respuestas modelo (18 casos con “?.”) y aperturas de respuestas modelo que separaban incorrectamente el contexto y la frase con una coma.
 - Los ejemplos automáticos del glosario de módulo que producían “status status”, “available status”, “usually status” y combinaciones similares se corrigieron con frases de uso apropiadas.
-- Service Worker actualizado a oea-course-v27-quality-audit. La activación elimina cachés antiguas con prefijo oea-course-; no toca localStorage.
+- Service Worker actualizado a oea-course-v28-speaking-review. La activación elimina cachés antiguas con prefijo oea-course-; no toca localStorage.
 - Se retiró js/oea-instructor.js, una implementación duplicada sin referencia desde index.html ni desde el Service Worker. El instructor activo permanece en oea-update.js.
 - Se reescribieron instrucciones de instalación contradictorias: ahora indican despliegue del paquete completo y prohíben insertar scripts duplicados.
 
@@ -24,7 +25,7 @@ REGLAS FUNCIONALES CONFIRMADAS POR INSPECCIÓN
 - El control de aprobación del examen integral exige 85% de aciertos en preguntas objetivas de vocabulario, gramática y lectura.
 - El examen requiere completar todos los turnos de diálogo, el informe oral final y las cinco respuestas escritas.
 - La finalización de lección requiere examen aprobado y revisiones online de writing y speaking completadas.
-- Las revisiones de idioma y traducción dependen de servicios externos y conectividad.
+- Las revisiones de writing y del transcript de speaking dependen de LanguageTool y conectividad; la traducción depende de MyMemory.
 - Speech-to-text no es evaluación fonética.
 
 ARCHIVOS QUE SE CONSERVAN
@@ -33,12 +34,13 @@ ARCHIVOS QUE SE CONSERVAN
 - assets, portada original, iconos, manifest y documentos de referencia.
 - No se borran ni reinician claves de localStorage: oea_done, oea_stats, oea_reviews, oea_pending, oea_ship_parts_v1, claves de traducción, examen y recompensa.
 
-PRUEBAS AUTOMÁTICAS PREVISTAS PARA LA ENTREGA
+PRUEBAS AUTOMÁTICAS EJECUTADAS EN ESTA ENTREGA
 - node --check de cada archivo JavaScript y del JavaScript inline extraído de index.html.
 - Parseo de los 16 módulos y comprobación de cantidades, índices de respuestas y campos requeridos.
 - Verificación de referencias locales de scripts, imágenes, iconos y manifest.
-- Verificación del identificador de caché v27 y de la ausencia de operaciones de borrado de localStorage en sw.js.
-- Comprobaciones de regresión para el cálculo de similitud y la recompensa de quiz.
+- Verificación de las 44 rutas declaradas por el Service Worker: 34 recursos CORE y 10 escenas opcionales; 0 ausentes.
+- Verificación del identificador de caché v28 y de la ausencia de operaciones de borrado de localStorage en sw.js.
+- Comprobaciones de regresión para el cálculo de similitud, la recompensa única de quiz y la revisión online de speaking.
 
 LÍMITES REALES
 La validación automática no equivale a una prueba completa en Chrome Android. No se certifican aquí el micrófono físico, los permisos del dispositivo, LanguageTool en vivo, MyMemory en vivo, instalación PWA ni el funcionamiento offline real después de publicar. Esas pruebas deben ejecutarse en el dominio final.

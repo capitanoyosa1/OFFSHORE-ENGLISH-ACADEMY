@@ -1,5 +1,5 @@
 OFFSHORE ENGLISH ACADEMY — INSTALACIÓN DE PAQUETE COMPLETO
-EDICIÓN DE AUDITORÍA CONSOLIDADA · CACHÉ V27
+EDICIÓN DE AUDITORÍA CONSOLIDADA · CACHÉ V28
 
 ESTE PAQUETE ES UNA COPIA COMPLETA DEL PROYECTO
 No es un parche para pegar dentro de index.html. No insertes etiquetas <script> manualmente.
@@ -11,13 +11,13 @@ INSTALACIÓN EN GITHUB PAGES
 4. Sube el contenido de la carpeta del proyecto a la raíz del repositorio, manteniendo las carpetas assets/ y js/ y la estructura de archivos.
 5. Cuando GitHub pregunte si debe reemplazar archivos existentes, confirma la actualización de los archivos del paquete. No borres archivos ajenos al proyecto.
 6. Confirma el commit y espera a que GitHub Pages termine el despliegue.
-7. Abre la academia en Chrome con conexión y recarga. El Service Worker v27 instalará una caché nueva y retirará las cachés antiguas de OEA.
+7. Abre la academia en Chrome con conexión y recarga. El Service Worker v28 instalará una caché nueva y retirará las cachés antiguas de OEA.
 
 IMPORTANTE SOBRE EL PROGRESO
 - No borres los datos del sitio ni localStorage.
 - No uses “Clear site data”, “Borrar almacenamiento” ni desinstales la PWA para actualizar.
 - Se conservan las claves de progreso, puntos, revisiones, respuestas pendientes y piezas del barco.
-- La caché v27 no modifica los datos del alumno.
+- La caché v28 no modifica los datos del alumno.
 
 COMPROBACIÓN DESPUÉS DEL DESPLIEGUE
 - Abre la página de inicio y comprueba la portada.
@@ -25,7 +25,7 @@ COMPROBACIÓN DESPUÉS DEL DESPLIEGUE
 - Comprueba audio, pestañas, traducción y escenas del instructor.
 - En un quiz nuevo, responde todo incorrectamente y califica: no debe gastar la recompensa de puntos. Después responde correctamente y vuelve a calificar: la recompensa se concede una sola vez.
 - Comprueba el examen integral: exige completar las preguntas objetivas, los seis turnos de diálogo, el informe oral y las cinco respuestas escritas. El control de aprobación exige al menos 85% en la parte objetiva.
-- Comprueba que una lección no se completa sin examen aprobado y sin revisiones online de escritura y speaking.
+- Comprueba que una lección no se completa sin examen aprobado y sin revisiones online de escritura y speaking. En una nueva entrega de speaking, confirma que LanguageTool responde; si falla, esa entrega debe quedar pendiente. Los registros anteriores se conservan.
 
 LIMITACIONES QUE DEBEN CONOCERSE
 - Las revisiones de escritura y del transcript de speaking dependen de LanguageTool y requieren conexión.
