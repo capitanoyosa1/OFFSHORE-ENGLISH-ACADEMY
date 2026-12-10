@@ -1,7 +1,7 @@
 /* OFFSHORE ENGLISH ACADEMY — Service Worker
-   Cache v24: lesson-based instructor scenes + full-frame JPG display.
+   Cache v25: lesson-based instructor scenes + full-frame JPG display.
    Does not access or clear localStorage (progress, points, reviews or translations). */
-const CACHE = "oea-course-v24-lesson-scenes";
+const CACHE = "oea-course-v25-lesson-scenes";
 
 const MODULES = Array.from({ length: 16 }, (_, i) => "./course-data" + (i + 1) + ".js");
 const CORE = [
