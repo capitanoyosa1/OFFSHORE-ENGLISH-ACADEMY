@@ -1,7 +1,8 @@
 /* OFFSHORE ENGLISH ACADEMY — Service Worker
-   Cache v25: lesson-based instructor scenes + full-frame JPG display.
+   Cache v26: 85% exam approval + lesson-based instructor scenes.
    Does not access or clear localStorage (progress, points, reviews or translations). */
-const CACHE = "oea-course-v25-lesson-scenes";
+
+const CACHE = "oea-course-v26-exam-approval";
 
 const MODULES = Array.from({ length: 16 }, (_, i) => "./course-data" + (i + 1) + ".js");
 const CORE = [
