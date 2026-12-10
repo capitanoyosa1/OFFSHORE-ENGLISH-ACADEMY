@@ -1,8 +1,8 @@
 /* OFFSHORE ENGLISH ACADEMY — Service Worker
-   Cache v28: online speaking transcript review + consolidated quality fixes + 85% exam approval.
+   Cache v29: consolidated audit + corrected exam question wording + 85% exam approval.
    Does not access or clear localStorage (progress, points, reviews or translations). */
 
-const CACHE = "oea-course-v28-speaking-review";
+const CACHE = "oea-course-v29-full-audit";
 
 const MODULES = Array.from({ length: 16 }, (_, i) => "./course-data" + (i + 1) + ".js");
 const CORE = [

@@ -189,7 +189,7 @@ function installTranslationParagraphs(){
 }
 function installCompletionMessage(){
  const gate=$('#reviewGate');
- if(gate)gate.textContent='Complete the lesson practice and submit the writing and speaking reviews. Then submit the comprehensive exam and manually mark this lesson as completed.';
+ if(gate)gate.textContent='Complete the lesson practice and online writing and speaking reviews. Then pass the comprehensive exam with at least 85% on its objective questions before marking this lesson as completed.';
 }
 function checkAndRefresh(){
  addCSS();renderShip();awardParts();addAssistant();updateAssistant();installModuleLocks();installLessonLock();installTranslationParagraphs();installExamExit();installCompletionMessage();
@@ -559,16 +559,16 @@ oeaFullBubbleStyle.textContent = `
 
 document.head.appendChild(oeaFullBubbleStyle);
 })();
-/* OFFSHORE ENGLISH ACADEMY — V26 exam approval gate
-   Append this entire file to the VERY END of the existing oea-update.js.
+/* OFFSHORE ENGLISH ACADEMY — V29 exam approval gate
+   This approval gate is included at the end of oea-update.js.
    Keeps existing course data, localStorage keys, points and review workflow.
    Objective exam pass mark: 85%.
 */
 (() => {
   "use strict";
 
-  if (window.__OEA_V26_EXAM_GATE_INSTALLED__) return;
-  window.__OEA_V26_EXAM_GATE_INSTALLED__ = true;
+  if (window.__OEA_V29_EXAM_GATE_INSTALLED__) return;
+  window.__OEA_V29_EXAM_GATE_INSTALLED__ = true;
 
   const PASS_MARK = 85;
 
@@ -624,11 +624,14 @@ document.head.appendChild(oeaFullBubbleStyle);
   if (typeof originalSubmit === "function") {
     window.submitComprehensiveExam = async function (...args) {
       const keyBeforeSubmit = currentLessonKey();
+      const startedAt = Date.now();
       const returned = await originalSubmit.apply(this, args);
 
-      // The original function writes oea_exam_<module>-<lesson> only after
-      // a completed online assessment. Offline/pending attempts remain
-      // unapproved and cannot unlock lesson completion.
+      // Only evaluate a result written by this submission. An incomplete or
+      // offline retry must not re-display a stale result from an earlier try.
+      const submittedResult = readExamResult(keyBeforeSubmit);
+      const savedAt = Date.parse(submittedResult?.at || '');
+      if (!Number.isFinite(savedAt) || savedAt < startedAt) return returned;
       const result = evaluateAndSaveExam(keyBeforeSubmit);
       if (result) {
         const message = result.passed
@@ -639,7 +642,7 @@ document.head.appendChild(oeaFullBubbleStyle);
       return returned;
     };
   } else {
-    console.error("[OEA V28] No se encontró submitComprehensiveExam; el control del examen no se instaló.");
+    console.error("[OEA V29] No se encontró submitComprehensiveExam; el control del examen no se instaló.");
   }
 
   // Stop the existing completion handler before it can award points or mark
@@ -664,5 +667,5 @@ document.head.appendChild(oeaFullBubbleStyle);
     }
   }, true);
 
-  console.info("[OEA V28] Control de aprobación del examen instalado: 85%.");
+  console.info("[OEA V29] Control de aprobación del examen instalado: 85%.");
 })();
