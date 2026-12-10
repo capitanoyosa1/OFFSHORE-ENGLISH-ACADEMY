@@ -1,0 +1,50 @@
+AUDITORÍA Y PENDIENTES — OFFSHORE ENGLISH ACADEMY
+===================================================
+
+HALLAZGOS DE PROGRAMACIÓN DOCUMENTADOS EN LA AUDITORÍA PREVIA
+1. El quiz suma +5 puntos por cada respuesta correcta en cada ejecución.
+   Si gradeQuiz() vuelve a ejecutarse, puede volver a sumar los mismos puntos.
+2. Completar una lección suma +20 puntos, con protección básica para no
+   repetir la bonificación si la clave de lección ya existe en oea_done.
+3. El examen integral parece no ser condición obligatoria para completar
+   una lección en la implementación auditada.
+4. Se registra una pieza del barco por módulo completado, según la auditoría,
+   pero no está implementada la ceremonia final de graduación.
+5. La integración entre index.html y oea-update.js tenía lógica duplicada
+   de selección de escenario y burbuja, con riesgo de eventos y estados
+   contradictorios.
+6. El cierre del audio debe contemplar onend, onerror y cancel/STOP. Si solo
+   se usa onend, el panel puede quedar visible cuando el audio se cancela.
+7. La selección de escenario debe priorizar el contexto de la lección y el
+   texto que se está reproduciendo, no usar una única imagen genérica.
+
+CLAVES DE DATOS QUE DEBEN PRESERVARSE
+- oea_done
+- oea_stats
+- oea_reviews
+- oea_pending
+- oea_ship_parts_v1
+
+ALCANCE DE ESTE KIT
+- Incluye un módulo visual independiente para el instructor.
+- Incluye once imágenes de escenarios distintas.
+- No modifica puntos, quizzes, finalización, evaluaciones, piezas, historial
+  ni progreso.
+- No modifica las claves de localStorage.
+- No implementa FASE 3 ni ceremonia de FASE 4.
+
+DISCREPANCIA DE VERSIONES QUE IMPIDE ENTREGAR UN REEMPLAZO INTEGRAL VERIFICADO
+La vista pública del repositorio consultada para preparar el paquete presenta
+un index.html distinto al descrito en el registro de auditoría: referencia
+course-data.js, y la lista visible del repositorio muestra archivos de curso
+con otra estructura. La lógica oea-update.js tampoco pudo descargarse para
+comparación. Por tanto, no sería responsable inventar un index.html u
+oea-update.js completo y afirmar que es compatible con la versión que el
+usuario tiene desplegada.
+
+SIGUIENTE CORRECCIÓN DE FASE 3 (NO APLICADA)
+- Registrar cada intento de quiz y evitar doble abono por el mismo intento.
+- Definir si el examen integral es requisito de finalización.
+- Validar integridad de las 16 piezas y condición de ceremonia.
+- Verificar que las 128 lecciones tengan las mismas reglas de finalización.
+- Migrar datos solo con copia de seguridad y sin reiniciar el progreso.

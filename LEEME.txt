@@ -1,0 +1,54 @@
+OFFSHORE ENGLISH ACADEMY — KIT FASE 2
+=====================================
+
+CONTENIDO
+- js/oea-instructor.js: módulo autónomo de burbuja del instructor.
+- assets/instructor/: 11 escenas recortadas de la lámina generada.
+- AUDITORIA_Y_PENDIENTES.txt: errores observados y límites de esta entrega.
+- LEEME.txt: instalación Android y comprobaciones.
+
+IMPORTANTE SOBRE LA BASE DEL PROYECTO
+La versión pública que se pudo consultar durante la preparación no coincide
+con la estructura descrita en la auditoría de continuidad: el index.html
+público consultado carga "course-data.js", mientras que la auditoría menciona
+course-data1.js a course-data16.js y una segunda lógica en oea-update.js.
+Además, el acceso de descarga directa al repositorio no estuvo disponible
+desde este entorno. Por seguridad, este ZIP NO reemplaza index.html,
+oea-update.js ni sw.js, y no incluye contenido de lecciones reconstruido.
+No se debe sobrescribir el proyecto entero con esta carpeta.
+
+INTEGRACIÓN DEL INSTRUCTOR
+1. Extrae el ZIP en el teléfono.
+2. Copia la carpeta assets/instructor completa a la carpeta assets del
+   repositorio, de modo que queden:
+   assets/instructor/bridge-navigation.jpg, etc.
+3. Copia js/oea-instructor.js a la carpeta js del repositorio.
+4. En index.html, después del script principal de la aplicación y antes de
+   </body>, agrega:
+   <script src="js/oea-instructor.js"></script>
+5. El módulo escucha SpeechSynthesis y oculta la burbuja al terminar, al
+   producirse error o al cancelar el audio. No toca localStorage.
+6. Si el navegador Android no permite reemplazar speechSynthesis.speak o
+   cancel por ser métodos nativos no modificables, integra explícitamente
+   OEAInstructor.attach(utterance) inmediatamente antes de speechSynthesis.speak(utterance)
+   y OEAInstructor.hide() dentro de stopAudio() después de speechSynthesis.cancel().
+
+SERVICE WORKER / OFFLINE
+No reemplaces sw.js sin comparar primero su versión actual. Añade las rutas
+de las once imágenes a la lista CORE del service worker existente y cambia
+el nombre de caché (por ejemplo, oea-course-v4) para forzar actualización.
+La app debe abrirse una vez con conexión para que las imágenes nuevas queden
+en caché y estén disponibles offline.
+
+PRUEBA EN ANDROID
+- Abrir una lección y pulsar un botón de audio individual.
+- Confirmar que aparece la burbuja y que muestra el texto pronunciado.
+- Confirmar que cambia el escenario según palabras operacionales.
+- Pulsar STOP: la burbuja debe desaparecer.
+- Dejar terminar una frase: la burbuja debe desaparecer.
+- Pausar y reanudar: debe permanecer visible y reanudar la animación.
+- Probar en pantalla estrecha y en modo offline después de la primera carga.
+
+NO BORRES DATOS DEL NAVEGADOR
+No borres almacenamiento del sitio ni localStorage. Este módulo no escribe
+ni elimina claves de almacenamiento del estudiante.
