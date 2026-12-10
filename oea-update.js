@@ -504,5 +504,58 @@ document.addEventListener('click',event => {
   }
  },80);
 });
+// Burbuja amplia para mostrar al instructor completo.
+const oeaFullBubbleStyle = document.createElement('style');
 
+oeaFullBubbleStyle.textContent = `
+#oeaSpeakingBubble{
+  position:fixed!important;
+  inset:8px!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:none!important;
+  max-height:none!important;
+  box-sizing:border-box!important;
+  z-index:999999!important;
+  display:none;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:14px!important;
+  padding:16px!important;
+  overflow:auto!important;
+  text-align:center!important;
+  background:#102d43!important;
+  border:2px solid #e6b85c!important;
+  border-radius:18px!important;
+}
+
+#oeaSpeakingBubble.show{
+  display:flex!important;
+}
+
+#oeaSpeakingBubble img{
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:94%!important;
+  max-height:68vh!important;
+  flex:0 1 auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#fff!important;
+  border-radius:14px!important;
+}
+
+#oeaSpeakingBubble b{
+  font-size:14px!important;
+}
+
+#oeaSpeakingBubble span{
+  font-size:17px!important;
+  line-height:1.5!important;
+}
+`;
+
+document.head.appendChild(oeaFullBubbleStyle);
 })();
