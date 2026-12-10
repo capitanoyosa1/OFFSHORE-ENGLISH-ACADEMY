@@ -1,0 +1,24 @@
+OFFSHORE ENGLISH ACADEMY — ACTUALIZACION DE CACHE
+
+CONTENIDO DE ESTE PAQUETE
+- sw.js: reemplazo completo del service worker, version de cache v21.
+
+IMPORTANTE
+- Este paquete actualiza solamente la cache offline.
+- No modifica index.html ni activa js/oea-instructor.js.
+- El instructor activo sigue siendo el que ya controla oea-update.js.
+- Las escenas JPG se intentan guardar como recursos opcionales. Si alguna imagen no existe, no se bloquea la instalacion de la academia.
+- No se borran ni modifican localStorage, puntos, evaluaciones, revisiones ni progreso.
+
+INSTALACION DESDE ANDROID / GITHUB
+1. Abre el repositorio OFFSHORE-ENGLISH-ACADEMY.
+2. Abre sw.js y pulsa el lapiz.
+3. Reemplaza todo el contenido por el sw.js incluido en este paquete.
+4. Guarda con Commit changes.
+5. Espera a que GitHub Pages termine el despliegue.
+6. Abre la academia en Chrome y recarga. Si sigue mostrando la version anterior, cierra la pestaña y vuelve a abrirla.
+
+NO reemplaces index.html, oea-update.js, assessment-engine.js ni los course-data*.js con este paquete.
+
+ESTADO DE INTEGRACION
+La integracion visual de las escenas JPG dentro de la burbuja existente aun requiere una modificacion separada y prueba funcional. Este paquete no afirma que esa integracion ya este terminada.
