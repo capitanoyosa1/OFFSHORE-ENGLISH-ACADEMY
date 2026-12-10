@@ -559,3 +559,110 @@ oeaFullBubbleStyle.textContent = `
 
 document.head.appendChild(oeaFullBubbleStyle);
 })();
+/* OFFSHORE ENGLISH ACADEMY — V26 exam approval gate
+   Append this entire file to the VERY END of the existing oea-update.js.
+   Keeps existing course data, localStorage keys, points and review workflow.
+   Objective exam pass mark: 85%.
+*/
+(() => {
+  "use strict";
+
+  if (window.__OEA_V26_EXAM_GATE_INSTALLED__) return;
+  window.__OEA_V26_EXAM_GATE_INSTALLED__ = true;
+
+  const PASS_MARK = 85;
+
+  function currentLessonKey() {
+    try {
+      const lesson = COURSE_MODULES?.[mi]?.lessons?.[li];
+      if (!lesson || lesson.id == null) return null;
+      return `${mi}-${lesson.id}`;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function readExamResult(key) {
+    if (!key) return null;
+    try {
+      return JSON.parse(localStorage.getItem(`oea_exam_${key}`) || "null");
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function evaluateAndSaveExam(key) {
+    const result = readExamResult(key);
+    if (!result) return null;
+
+    const correct = Number(result.correct);
+    const total = Number(result.total);
+    if (!Number.isFinite(correct) || !Number.isFinite(total) || total <= 0) {
+      return null;
+    }
+
+    const percent = Math.round((correct / total) * 10000) / 100;
+    const passed = (correct / total) >= (PASS_MARK / 100);
+    const updated = {
+      ...result,
+      passMark: PASS_MARK,
+      percent,
+      passed
+    };
+
+    try {
+      localStorage.setItem(`oea_exam_${key}`, JSON.stringify(updated));
+    } catch (_) {
+      return null;
+    }
+    return updated;
+  }
+
+  // Wrap the existing comprehensive-exam submitter without replacing its
+  // questions, review checks, feedback, or existing score calculation.
+  const originalSubmit = window.submitComprehensiveExam;
+  if (typeof originalSubmit === "function") {
+    window.submitComprehensiveExam = async function (...args) {
+      const keyBeforeSubmit = currentLessonKey();
+      const returned = await originalSubmit.apply(this, args);
+
+      // The original function writes oea_exam_<module>-<lesson> only after
+      // a completed online assessment. Offline/pending attempts remain
+      // unapproved and cannot unlock lesson completion.
+      const result = evaluateAndSaveExam(keyBeforeSubmit);
+      if (result) {
+        const message = result.passed
+          ? `EXAMEN APROBADO: ${result.percent}% (mínimo ${PASS_MARK}%).`
+          : `EXAMEN NO APROBADO: ${result.percent}%. Necesitas al menos ${PASS_MARK}%. Puedes repetirlo.`;
+        window.alert(message);
+      }
+      return returned;
+    };
+  } else {
+    console.error("[OEA V26] No se encontró submitComprehensiveExam; el control del examen no se instaló.");
+  }
+
+  // Stop the existing completion handler before it can award points or mark
+  // the lesson complete unless the current lesson has a passed exam.
+  document.addEventListener("click", function (event) {
+    const button = event.target?.closest?.("#done");
+    if (!button) return;
+
+    const key = currentLessonKey();
+    const result = readExamResult(key);
+    if (!result || result.passed !== true || Number(result.passMark) !== PASS_MARK) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+
+      const detail = result && Number.isFinite(Number(result.percent))
+        ? ` Último resultado: ${Number(result.percent)}%.`
+        : "";
+      window.alert(
+        `No puedes completar esta lección todavía. Primero debes aprobar el examen integral con al menos ${PASS_MARK}%.${detail}`
+      );
+    }
+  }, true);
+
+  console.info("[OEA V26] Control de aprobación del examen instalado: 85%.");
+})();
