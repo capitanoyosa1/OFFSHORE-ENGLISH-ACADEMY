@@ -5,7 +5,7 @@
 
   if (window.OEAInstructor && window.OEAInstructor.__installed) return;
 
-  const ROOT = "assets/instructor/";
+  const ROOT = "assets/";
 
   const SCENES = {
     bridge: ROOT + "bridge-navigation.jpg",
