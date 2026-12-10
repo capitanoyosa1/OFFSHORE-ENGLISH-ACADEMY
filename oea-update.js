@@ -236,10 +236,12 @@ oeaBubbleCSS.textContent = `
 #oeaSpeakingBubble.show{display:flex}
 
 #oeaSpeakingBubble img{
- width:100px;
- height:100px;
- object-fit:cover;
- object-position:center top;
+ width:108px;
+ height:108px;
+ flex:0 0 108px;
+ object-fit:contain;
+ object-position:center;
+ background:#fff;
  border-radius:12px;
  animation:oeaTalk .55s ease-in-out infinite alternate;
 }
@@ -394,118 +396,4 @@ if(oeaStatus && typeof MutationObserver !== 'undefined'){
   subtree:true,
   characterData:true
  });
-}
-
-// Ampliar el diccionario a todos los módulos y lecciones.
-document.addEventListener('click',async event => {
-
- const target = event.target;
-
- if(!target || !target.closest) return;
-
- const element = target.closest('[data-word]');
-
- if(!element) return;
-
- event.preventDefault();
- event.stopImmediatePropagation();
-
- const word = element.dataset.word || '';
- const box = document.getElementById('wordMeaning');
-
- if(!box) return;
-
- box.classList.remove('hidden');
- box.textContent = 'Translating "' + word + '"…';
-
- let map = {};
-
- try{
-  map = wordDictionary();
- }catch(error){}
-
- try{
-
-  COURSE_MODULES.forEach(module => {
-
-   const entries = [
-    ...(module.vocabulary || []),
-    ...(module.lessons || []).flatMap(lesson =>
-     lesson.content?.vocabulary || []
-    )
-   ];
-
-   entries.forEach(item => {
-
-    if(item.en && item.es){
-     map[item.en.toLowerCase()] = item.es;
-    }
-
-   });
-
-  });
-
- }catch(error){}
-
- const key = word.toLowerCase();
-
- if(map[key]){
-  box.textContent = word + ' = ' + map[key];
-  return;
- }
-
- let cache = {};
-
- try{
-  cache = JSON.parse(
-   localStorage.getItem('oea_word_translations_v1') || '{}'
-  );
- }catch(error){}
-
- if(cache[key]){
-  box.textContent = word + ' = ' + cache[key];
-  return;
- }
-
- if(!navigator.onLine){
-  box.textContent = 'No hay traducción guardada para "' + word + '". Conéctate para traducirla.';
-  return;
- }
-
- try{
-
-  const response = await fetch(
-   'https://api.mymemory.translated.net/get?q=' +
-   encodeURIComponent(word) +
-   '&langpair=en|es'
-  );
-
-  if(!response.ok){
-   throw new Error('Translation request failed');
-  }
-
-  const data = await response.json();
-  const translated = data?.responseData?.translatedText;
-
-  if(!translated){
-   throw new Error('No translation');
-  }
-
-  cache[key] = translated;
-
-  localStorage.setItem(
-   'oea_word_translations_v1',
-   JSON.stringify(cache)
-  );
-
-  box.textContent = word + ' = ' + translated;
-
- }catch(error){
-
-  box.textContent =
-   'No fue posible traducir esta palabra ahora. Inténtalo de nuevo con conexión a internet.';
-
- }
-
-},true);
 })();
