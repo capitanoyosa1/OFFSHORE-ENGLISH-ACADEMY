@@ -1,7 +1,7 @@
 /* OFFSHORE ENGLISH ACADEMY — Service Worker
-   Cache v22: existing app + optional JPG training scenes.
+   Cache v23: existing app + optional JPG training scenes.
    Does not access or clear localStorage (progress, points, reviews or translations). */
-const CACHE = "oea-course-v22-instructor-scenes";
+const CACHE = "oea-course-v23-instructor-scenes";
 
 const MODULES = Array.from(
   { length: 16 },
