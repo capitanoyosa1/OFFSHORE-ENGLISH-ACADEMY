@@ -377,9 +377,7 @@ document.addEventListener('click', event => {
 const oeaStatus = document.getElementById('oeaAudioStatus');
 
 if(oeaStatus && typeof MutationObserver !== 'undefined'){
-
  new MutationObserver(() => {
-
   const status = oeaStatus.textContent || '';
 
   if(/Playing in/i.test(status)){
@@ -390,10 +388,121 @@ if(oeaStatus && typeof MutationObserver !== 'undefined'){
   if(/Audio finished|Audio stopped|Audio error|not supported|Could not start|There is no text/i.test(status)){
    oeaHideBubble();
   }
-
  }).observe(oeaStatus,{
   childList:true,
   subtree:true,
   characterData:true
  });
+}
+
+// Mostrar la traducción cerca de la palabra seleccionada.
+const oeaOriginalWordMeaning = window.showWordMeaning;
+
+if(typeof oeaOriginalWordMeaning === 'function'){
+ window.showWordMeaning = async function(word,el){
+  const box = document.getElementById('wordMeaning');
+
+  const positionNote = () => {
+   if(!box || !el) return;
+
+   const rect = el.getBoundingClientRect();
+   const height = box.offsetHeight || 55;
+   const width = box.offsetWidth || 220;
+
+   let top = rect.top - height - 10;
+
+   if(top < 8){
+    top = Math.min(window.innerHeight - height - 8, rect.bottom + 8);
+   }
+
+   const left = Math.max(8,Math.min(rect.left,window.innerWidth - width - 8));
+
+   box.style.position = 'fixed';
+   box.style.zIndex = '100000';
+   box.style.width = 'max-content';
+   box.style.maxWidth = 'calc(100vw - 24px)';
+   box.style.margin = '0';
+   box.style.top = top + 'px';
+   box.style.left = left + 'px';
+  };
+
+  const result = oeaOriginalWordMeaning.call(this,word,el);
+  positionNote();
+
+  await result;
+  positionNote();
+ };
+}
+
+ 
+// Mostrar la traducción junto a la palabra pulsada.
+let oeaWordAnchor = null;
+const oeaWordBox = document.getElementById('wordMeaning');
+
+function oeaPositionWordNote(){
+ const box = oeaWordBox;
+ const anchor = oeaWordAnchor;
+ if(!box || !anchor || !anchor.isConnected || box.classList.contains('hidden')) return;
+
+ const rect = anchor.getBoundingClientRect();
+ const boxHeight = box.offsetHeight || 52;
+ const boxWidth = Math.min(box.offsetWidth || 240, window.innerWidth - 16);
+ let top = rect.top - boxHeight - 9;
+
+ if(top < 8) top = Math.min(window.innerHeight - boxHeight - 8, rect.bottom + 9);
+ const left = Math.max(8, Math.min(rect.left, window.innerWidth - boxWidth - 8));
+
+ box.style.position = 'fixed';
+ box.style.top = top + 'px';
+ box.style.left = left + 'px';
+ box.style.right = 'auto';
+ box.style.bottom = 'auto';
+ box.style.width = 'max-content';
+ box.style.maxWidth = 'calc(100vw - 16px)';
+ box.style.zIndex = '100000';
+ box.style.margin = '0';
+}
+
+if(oeaWordBox){
+ const style = document.createElement('style');
+ style.textContent = '#wordMeaning.word-meaning{position:fixed!important;z-index:100000!important;box-sizing:border-box;max-width:calc(100vw - 16px);box-shadow:0 4px 16px #0018;}';
+ document.head.appendChild(style);
+
+ new MutationObserver(() => {
+  requestAnimationFrame(oeaPositionWordNote);
+ }).observe(oeaWordBox,{
+  childList:true,
+  subtree:true,
+  characterData:true,
+  attributes:true,
+  attributeFilter:['class']
+ });
+}
+
+document.addEventListener('click',event => {
+ const word = event.target.closest && event.target.closest('[data-word]');
+ if(!word) return;
+ oeaWordAnchor = word;
+ requestAnimationFrame(oeaPositionWordNote);
+ setTimeout(oeaPositionWordNote,80);
+});
+
+window.addEventListener('scroll',oeaPositionWordNote,{passive:true});
+window.addEventListener('resize',oeaPositionWordNote);
+
+// Refuerzo de visibilidad de la burbuja del instructor.
+document.addEventListener('click',event => {
+ const button = event.target.closest && event.target.closest('[data-speak]');
+ if(!button) return;
+
+ setTimeout(() => {
+  const bubble = document.getElementById('oeaSpeakingBubble');
+  const status = document.getElementById('oeaAudioStatus')?.textContent || '';
+
+  if(bubble && !/Audio finished|Audio stopped|Audio error|not supported|Could not start|There is no text/i.test(status)){
+   bubble.classList.add('show');
+  }
+ },80);
+});
+
 })();
