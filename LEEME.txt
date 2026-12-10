@@ -1,54 +1,32 @@
-OFFSHORE ENGLISH ACADEMY — KIT FASE 2
-=====================================
+OFFSHORE ENGLISH ACADEMY
+MARITIME & OFFSHORE ENGLISH TRAINING
 
 CONTENIDO
-- js/oea-instructor.js: módulo autónomo de burbuja del instructor.
-- assets/instructor/: 11 escenas recortadas de la lámina generada.
-- AUDITORIA_Y_PENDIENTES.txt: errores observados y límites de esta entrega.
-- LEEME.txt: instalación Android y comprobaciones.
+- 16 módulos y 128 lecciones.
+- Vocabulario técnico, expresiones útiles, gramática progresiva, diálogos, lectura, speaking y writing.
+- Examen integral por lección.
+- Ayuda en español, traducción de secciones y consulta individual de palabras.
+- Audio de texto a voz y práctica de repetición mediante reconocimiento de voz compatible.
+- Progreso, puntos, revisiones y respuestas pendientes guardados localmente.
 
-IMPORTANTE SOBRE LA BASE DEL PROYECTO
-La versión pública que se pudo consultar durante la preparación no coincide
-con la estructura descrita en la auditoría de continuidad: el index.html
-público consultado carga "course-data.js", mientras que la auditoría menciona
-course-data1.js a course-data16.js y una segunda lógica en oea-update.js.
-Además, el acceso de descarga directa al repositorio no estuvo disponible
-desde este entorno. Por seguridad, este ZIP NO reemplaza index.html,
-oea-update.js ni sw.js, y no incluye contenido de lecciones reconstruido.
-No se debe sobrescribir el proyecto entero con esta carpeta.
+ARCHIVOS PRINCIPALES
+- index.html: interfaz y lógica principal.
+- course-data1.js a course-data16.js: contenido de los módulos.
+- oea-update.js: instructor, navegación de módulos, progreso visual y control de aprobación del examen.
+- js/oea-scene-enhancer.js: selección de escenas del instructor.
+- assessment-engine.js: motor auxiliar de pruebas por sección; su función pública está disponible, pero no se invoca actualmente desde la interfaz principal.
+- sw.js: caché offline, actualmente v27.
+- manifest.webmanifest: configuración PWA.
+- assets/: imágenes, portada e iconos.
 
-INTEGRACIÓN DEL INSTRUCTOR
-1. Extrae el ZIP en el teléfono.
-2. Copia la carpeta assets/instructor completa a la carpeta assets del
-   repositorio, de modo que queden:
-   assets/instructor/bridge-navigation.jpg, etc.
-3. Copia js/oea-instructor.js a la carpeta js del repositorio.
-4. En index.html, después del script principal de la aplicación y antes de
-   </body>, agrega:
-   <script src="js/oea-instructor.js"></script>
-5. El módulo escucha SpeechSynthesis y oculta la burbuja al terminar, al
-   producirse error o al cancelar el audio. No toca localStorage.
-6. Si el navegador Android no permite reemplazar speechSynthesis.speak o
-   cancel por ser métodos nativos no modificables, integra explícitamente
-   OEAInstructor.attach(utterance) inmediatamente antes de speechSynthesis.speak(utterance)
-   y OEAInstructor.hide() dentro de stopAudio() después de speechSynthesis.cancel().
+EVALUACIÓN Y COMPLETITUD
+- El examen integral exige completar las preguntas objetivas, seis respuestas de diálogo, un informe oral final y cinco traducciones escritas.
+- El umbral del 85% se calcula sobre las preguntas objetivas de vocabulario, gramática y lectura; las respuestas abiertas deben estar completas y pasan por revisión de idioma online.
+- La revisión de speaking compara el texto reconocido; no mide fonemas ni calidad real de pronunciación.
+- La lección solo se puede marcar como completada después de aprobar el examen y completar las revisiones online de writing y speaking.
 
-SERVICE WORKER / OFFLINE
-No reemplaces sw.js sin comparar primero su versión actual. Añade las rutas
-de las once imágenes a la lista CORE del service worker existente y cambia
-el nombre de caché (por ejemplo, oea-course-v4) para forzar actualización.
-La app debe abrirse una vez con conexión para que las imágenes nuevas queden
-en caché y estén disponibles offline.
+REFERENCIA MARÍTIMA
+El curso usa SMCP como referencia de comunicación. El material formativo no reemplaza el SMS del buque, las órdenes del Capitán, los procedimientos de la compañía, los manuales, COLREGs, procedimientos ITU ni la normativa aplicable.
 
-PRUEBA EN ANDROID
-- Abrir una lección y pulsar un botón de audio individual.
-- Confirmar que aparece la burbuja y que muestra el texto pronunciado.
-- Confirmar que cambia el escenario según palabras operacionales.
-- Pulsar STOP: la burbuja debe desaparecer.
-- Dejar terminar una frase: la burbuja debe desaparecer.
-- Pausar y reanudar: debe permanecer visible y reanudar la animación.
-- Probar en pantalla estrecha y en modo offline después de la primera carga.
-
-NO BORRES DATOS DEL NAVEGADOR
-No borres almacenamiento del sitio ni localStorage. Este módulo no escribe
-ni elimina claves de almacenamiento del estudiante.
+ACTUALIZACIÓN
+Instala el paquete completo siguiendo INSTALACION.txt. No insertes etiquetas de scripts manualmente y no borres el almacenamiento del navegador si deseas conservar el progreso.

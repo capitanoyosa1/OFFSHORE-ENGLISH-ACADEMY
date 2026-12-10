@@ -1,24 +1,28 @@
-OFFSHORE ENGLISH ACADEMY — ACTUALIZACION DE CACHE
+OFFSHORE ENGLISH ACADEMY — AUDITORÍA CONSOLIDADA
+EDICIÓN DE REVISIÓN · SERVICE WORKER V27
 
-CONTENIDO DE ESTE PAQUETE
-- sw.js: reemplazo completo del service worker, version de cache v21.
+Esta entrega reemplaza las instrucciones antiguas de parche parcial. Es un paquete completo y coherente.
 
-IMPORTANTE
-- Este paquete actualiza solamente la cache offline.
-- No modifica index.html ni activa js/oea-instructor.js.
-- El instructor activo sigue siendo el que ya controla oea-update.js.
-- Las escenas JPG se intentan guardar como recursos opcionales. Si alguna imagen no existe, no se bloquea la instalacion de la academia.
-- No se borran ni modifican localStorage, puntos, evaluaciones, revisiones ni progreso.
+CAMBIOS TÉCNICOS
+- Corregida la división de palabras en la comparación del transcript de speaking: ahora usa espacios correctamente.
+- Un quiz completado con cero respuestas correctas no consume la recompensa de puntos; el estudiante puede revisar y volver a intentarlo.
+- La recompensa de quiz sigue siendo única por lección.
+- Service Worker actualizado a caché v27 para sustituir la caché v26 sin borrar localStorage.
+- Eliminada una implementación de instructor duplicada que no estaba conectada. El instructor activo sigue integrado en oea-update.js.
 
-INSTALACION DESDE ANDROID / GITHUB
-1. Abre el repositorio OFFSHORE-ENGLISH-ACADEMY.
-2. Abre sw.js y pulsa el lapiz.
-3. Reemplaza todo el contenido por el sw.js incluido en este paquete.
-4. Guarda con Commit changes.
-5. Espera a que GitHub Pages termine el despliegue.
-6. Abre la academia en Chrome y recarga. Si sigue mostrando la version anterior, cierra la pestaña y vuelve a abrirla.
+CAMBIOS DE CONTENIDO
+- Corregidas frases plantilla defectuosas en las lecciones 1 y 8 del módulo 14.
+- Corregida puntuación duplicada en ejemplos y respuestas modelo de los módulos.
+- Revisados ejemplos de vocabulario del glosario de los módulos para corregir construcciones como “status status”, “available status” y otras combinaciones no naturales.
 
-NO reemplaces index.html, oea-update.js, assessment-engine.js ni los course-data*.js con este paquete.
+CONSERVACIÓN
+- 16 módulos y 128 lecciones.
+- Exámenes, preguntas y respuestas existentes, salvo correcciones editoriales indicadas.
+- Portada original, iconos y recursos visuales.
+- Claves locales de progreso, puntos, revisiones, respuestas pendientes y piezas del barco.
 
-ESTADO DE INTEGRACION
-La integracion visual de las escenas JPG dentro de la burbuja existente aun requiere una modificacion separada y prueba funcional. Este paquete no afirma que esa integracion ya este terminada.
+INSTALACIÓN
+Sube el contenido completo del paquete a la raíz del repositorio siguiendo INSTALACION.txt. No pegues scripts a mano. No borres los datos del sitio.
+
+PRUEBAS
+Se realizan comprobaciones automáticas de sintaxis, estructura de datos, referencias locales, manifest, reglas de puntuación y actualización de caché. No se afirma que los servicios externos, micrófono físico o comportamiento offline hayan sido certificados en tu teléfono; requieren prueba en el dominio publicado y en el dispositivo.

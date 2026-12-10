@@ -1,54 +1,34 @@
-OFFSHORE ENGLISH ACADEMY — ADD-ON UPDATE (NO COVER CHANGE)
+OFFSHORE ENGLISH ACADEMY — INSTALACIÓN DE PAQUETE COMPLETO
+EDICIÓN DE AUDITORÍA CONSOLIDADA · CACHÉ V27
 
-IMPORTANT
-This is an add-on patch for the current repository, not a replacement copy of the whole app.
-The existing cover image is intentionally untouched. Do NOT replace assets/cover-ship.jpg.
-No course-data1.js through course-data16.js files are changed.
+ESTE PAQUETE ES UNA COPIA COMPLETA DEL PROYECTO
+No es un parche para pegar dentro de index.html. No insertes etiquetas <script> manualmente.
 
-CONTENTS
-- oea-update.js
-- assets/assistant-*.png (9 anime instructor poses/scenes)
-- INSTALACION.txt
+INSTALACIÓN EN GITHUB PAGES
+1. Descarga y descomprime el ZIP.
+2. Abre el repositorio OFFSHORE-ENGLISH-ACADEMY en GitHub.
+3. Conserva una copia de seguridad de los archivos actuales.
+4. Sube el contenido de la carpeta del proyecto a la raíz del repositorio, manteniendo las carpetas assets/ y js/ y la estructura de archivos.
+5. Cuando GitHub pregunte si debe reemplazar archivos existentes, confirma la actualización de los archivos del paquete. No borres archivos ajenos al proyecto.
+6. Confirma el commit y espera a que GitHub Pages termine el despliegue.
+7. Abre la academia en Chrome con conexión y recarga. El Service Worker v27 instalará una caché nueva y retirará las cachés antiguas de OEA.
 
-FEATURES IN THIS PATCH
-- Anime maritime instructor appears in lesson view. Scene changes by lesson keywords (bridge, deck, engine room, offshore platform); radio pose is used for bridge/audio context.
-- Existing word-tap translation is made easier to see with stronger touch styling and a sticky meaning panel. It continues to use the app's existing dictionary/online translation cache.
-- Existing full-section translation is formatted into separate paragraphs after translation.
-- EXIT EXAM button is added to an active exam. It asks for confirmation and clears the unfinished on-screen attempt only; a fresh attempt is required. Previously submitted records, lesson completions and points remain.
-- Module cards are locked sequentially. Module 1 starts open; module N opens after all 8 lessons in module N-1 are manually completed.
-- A single ship-building progress display is added to the home screen. One component is earned per completed module, using existing oea_done records. It does not award a component until all eight lessons in that module are marked complete.
-- Existing cover photo, course content, points, lesson records and reviews are preserved.
-- The yellow notice gets darker readable text.
+IMPORTANTE SOBRE EL PROGRESO
+- No borres los datos del sitio ni localStorage.
+- No uses “Clear site data”, “Borrar almacenamiento” ni desinstales la PWA para actualizar.
+- Se conservan las claves de progreso, puntos, revisiones, respuestas pendientes y piezas del barco.
+- La caché v27 no modifica los datos del alumno.
 
-INSTALLATION (GitHub, phone or computer)
-1. Download and extract this ZIP.
-2. In GitHub, open your repository.
-3. Upload the 9 PNG files into the existing assets/ folder (do not delete or overwrite other assets).
-4. Upload oea-update.js into the repository root.
-5. Open index.html and choose Edit.
-6. Find the final line near the bottom:
-   <script src="assessment-engine.js"></script></body></html>
-7. Insert this script tag immediately BEFORE the assessment-engine.js tag:
-   <script src="oea-update.js"></script>
-   The end should look like:
-   <script src="oea-update.js"></script><script src="assessment-engine.js"></script></body></html>
-8. Commit changes. Wait for GitHub Pages to deploy.
-9. Open the app and refresh. The original cover remains the same.
+COMPROBACIÓN DESPUÉS DEL DESPLIEGUE
+- Abre la página de inicio y comprueba la portada.
+- Entra en los módulos y abre una lección.
+- Comprueba audio, pestañas, traducción y escenas del instructor.
+- En un quiz nuevo, responde todo incorrectamente y califica: no debe gastar la recompensa de puntos. Después responde correctamente y vuelve a calificar: la recompensa se concede una sola vez.
+- Comprueba el examen integral: exige completar las preguntas objetivas, los seis turnos de diálogo, el informe oral y las cinco respuestas escritas. El control de aprobación exige al menos 85% en la parte objetiva.
+- Comprueba que una lección no se completa sin examen aprobado y sin revisiones online de escritura y speaking.
 
-TESTING CHECKLIST
-- Home page: cover photo should be exactly the same; ship progress panel should appear below the training summary.
-- Module list: Module 1 is open. Module 2 remains locked until all 8 Module 1 lessons are manually completed.
-- Open a lesson: anime instructor should appear; tapping an English word should show its Spanish meaning.
-- Translate a section: Spanish should display in separate paragraph blocks.
-- Start an exam and choose EXIT EXAM: confirm; all answers in that unfinished attempt disappear; starting again gives a blank exam.
-- Complete all eight lessons in a module: one ship component should be earned and the next module should unlock.
-
-PROGRESS / DATA
-- Do not clear browser data or localStorage.
-- Existing keys such as oea_done, oea_stats, oea_reviews, oea_pending and translation caches are not reset.
-- Ship components are stored separately in oea_ship_parts_v1 and can be reconstructed from existing completed lessons.
-
-LIMITATIONS TO KNOW
-- This patch enforces module order in the app interface. It is not secure anti-tampering: a technically experienced user can still inspect or alter client-side local storage/source.
-- Current course has eight lessons per module. Module unlocking is based on all eight lessons being manually marked complete. There is no separate module-wide exam in the current source; each lesson has its own comprehensive exam.
-- This patch does not create the final animated cover video and does not modify the existing cover image.
+LIMITACIONES QUE DEBEN CONOCERSE
+- Las revisiones de escritura y del transcript de speaking dependen de LanguageTool y requieren conexión.
+- El reconocimiento de voz del navegador no es análisis fonético ni certifica pronunciación.
+- La traducción automática depende de MyMemory y requiere conexión para la primera traducción de cada sección.
+- La prueba real de micrófono, servicios externos y modo sin conexión debe completarse en el dispositivo y en el dominio publicado.
