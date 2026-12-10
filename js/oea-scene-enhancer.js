@@ -25,7 +25,7 @@
     const phrase = bubble.querySelector("span")?.textContent || "";
     if (!img) return;
 
-    const selected = SCENES.find(item => item.re.test(phrase));
+    const selected = SCENES.find(item => item.re.test(phrase)) || SCENES[6];
     if (!selected) return;
 
     const target = selected.jpg;
