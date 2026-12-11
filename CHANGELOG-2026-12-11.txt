@@ -99,3 +99,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Rebuilt PA and passenger communication dialogues, model announcements, tasks and assessments across all eight lessons.
 - Eight distinct dialogues and model answers; 40 unique comprehension questions; 24 lesson quiz questions; exam reading bank synchronized.
 - Commits: e8b73b9b, 15a4a960, ef571e29, 2754b4b4.
+
+2026-12-11 — MODULE 07 CONTENT REPAIR
+- Rebuilt maritime-emergency dialogues and reports; aligned all eight lessons to approved procedures and Master's authority.
+- Eight unique dialogues/model reports/tasks; 40 unique comprehension questions; 24 unique quiz questions.
+- Commits: 370e6133, 935079a4, 6e539fe9.
