@@ -924,3 +924,17 @@ POINT 7 — INTEGRATION AUDIT STARTED — 2026-12-11 23:11 UTC
 - Began the integration inventory using the same branch state: mapped the lesson renderer to all five generated section tests and confirmed renderLesson() replaces each section's innerHTML before invoking renderOEASectionTests(), so repeated lesson rendering does not accumulate old test cards in those panels.
 - Point 7 is no longer marked “paused”; it is now 5% (initial integration mapping only). Full integration audit remains dependent on closing Points 5 and 6, followed by cross-feature checks and end-to-end regression.
 - These are source/data validations only; no real browser or Android execution is claimed. Production branch and GitHub Pages remain untouched. No final ZIP generated.
+
+POINT 6 — COMPREHENSIVE EXAM SAVE-FAILURE HANDLING — 2026-12-11 23:12 UTC
+- Integration review found that submitComprehensiveExam() ignored the return values from both offline queueReview() calls and both online saveReview() calls. The UI could therefore report the whole exam as saved/reviewed even when one or both records failed to persist.
+- Updated index.html: offline submission now checks both writing and speaking queue writes and displays a clear copy-your-answers warning if either fails. Online completion now checks both review writes before proceeding; its failure path checks whether both answers were successfully queued and otherwise warns the learner that not all answers were saved.
+- Commit index.html: 96a91324d93360a45db78155235e9326919bea17.
+- Bumped Service Worker cache from ...t to oea-course-v4-audit-repair-20261211u and updated README.txt. Commits: sw.js 2c5a0d700fb50ecb03d03acf4b0f3136146dd486; README.txt 4212fd40974f1c20602f2a364b2706768e71319b.
+- Re-fetched index.html, sw.js and README.txt; confirmed both queue outcomes, both online review persistence checks, the accurate failure warning, and matching cache key ...u. This is a source-branch verification, not a browser storage-quota test.
+- Point 6 advanced provisionally from 97% to 98%. Remaining 2% is live regression in browser/device, especially localStorage quota/security and full exam submission.
+
+POINT 7 — CROSS-FEATURE PERSISTENCE INTEGRATION — 2026-12-11 23:12 UTC
+- Added the comprehensive exam save paths to the integration map: offline queue for both written and spoken answers; online LanguageTool checks; local review persistence; pending queue removal; exam score persistence; and the completion gate reading the stored exam score plus section-test and review statuses.
+- Verified source checks for each of the newly hardened persistence branches. The integration audit now advances provisionally from 5% to 8%.
+- Remaining integration scope includes runtime end-to-end lesson flow, state transitions after reload/update, exam/section score interactions, audio/microphone behavior, visual layout, and the device-only tests in Points 5 and 6.
+- Current progress: Point 5 88%; Point 6 98%; Point 7 8%. Production branch and Pages remain untouched; no final ZIP generated.
