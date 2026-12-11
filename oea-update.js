@@ -63,7 +63,7 @@ function addCSS(){
 }
 function shipMarkup(){
  const shapes = [
-  '<path d="M36 132 L58 146 L285 146 L316 132 L302 159 L76 159 Z"/>',
+  '<path d="M240 49 L263 49 L263 54 L240 54 Z"/>',
   '<path d="M57 120 L286 120 L285 145 L58 145 Z"/>',
   '<path d="M82 105 L257 105 L286 120 L57 120 Z"/>',
   '<path d="M220 69 L275 69 L275 105 L220 105 Z"/>',
