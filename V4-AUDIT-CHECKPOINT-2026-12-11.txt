@@ -749,3 +749,10 @@ POINT 5 — LOCAL STORAGE FAILURE HANDLING FOR REVIEWS — 2026-12-11
 - Commits: index.html 60e50ea6dc16ab4c6055241b211bfaf5a8597a91, cc6b834ca899887e68433a7c349a65aa75e8a507, 283fd50536e6df1da99d8adf7850b845531d97ab.
 - Re-fetch verification: all eight persistence/UI checks above passed; all inline application scripts parsed successfully. This is source/static validation; no real Android storage quota test has been run.
 - Point 5 provisional progress: 84%. Remaining: real browser/Android install/update and cold offline launch; real network disconnect/reconnect and LanguageTool service tests; verify progress, reviews and translations persist through actual reload and service-worker update.
+
+POINT 5 — RE-TEST AFTER LOCAL STORAGE SAFEGUARDS — 2026-12-11
+- Re-fetched the latest index.html after all three storage-guard commits. Confirmed the writing and speaking offline branches check the queue write result, both online review handlers refuse to report completion if review persistence fails, and automatic queue sync only removes an item after a successful local review save.
+- Re-ran focused V8 mock checks against the current review persistence functions: normal pending queue write survives; simulated QuotaExceededError returns a safe failure instead of throwing; malformed review-state array is normalized to an empty object. All passed.
+- Current inline application scripts parsed successfully after the changes.
+- Commits verified in branch history: 60e50ea6dc16ab4c6055241b211bfaf5a8597a91; cc6b834ca899887e68433a7c349a65aa75e8a507; 283fd50536e6df1da99d8adf7850b845531d97ab.
+- No real-device test has been performed. Point 5 remains provisional at 84%; Android/Chrome PWA install/update, cold offline launch, real network review sync, and persistence across actual reload/update are still open.
