@@ -74,3 +74,13 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Remaining gaps: per-lesson/per-term unique images, pronunciation hints, cover video, full SMCP PDF/manual cross-check and live Android/PWA regression.
 - Current cache key: oea-course-v4-audit-repair-20261211l.
 - This remains an audit branch and is not approved for production deployment.
+
+
+2026-12-11 — CONTINUED MODULE CONTENT REPAIR
+- Repaired Modules 1–3 in the isolated V4 working branch; no changes to production main.
+- Module 01: objectives/scenarios/dialogues/tasks/writing/speaking/model answers/exam turns, eight readings, 40 comprehension questions and 24 lesson quiz questions rewritten and aligned.
+- Module 02: crew-supervision content rewritten across all eight lessons; 40 comprehension questions and 24 specific quiz questions.
+- Module 03: platform/VHF content rewritten across all eight lessons; 40 comprehension questions and 24 specific quiz questions.
+- Static checks: 24 lessons, 120 comprehension questions, 72 quiz questions; unique lesson dialogues/tasks/model answers/readings per lesson; exam reading questions synchronized with comprehension.
+- Commits: ec772217, b98fa2de, 1719a9a1, 63866dc2, 774e5393, 0e0bf486, 17d134ad, 407c0459.
+- Remaining work includes Modules 4–16 content review and all browser/device/offline/media acceptance tests. This is not a launch-ready release.
