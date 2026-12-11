@@ -1249,3 +1249,10 @@ POINT 7 — EXECUTABLE LOCAL-STORAGE LOGIC TESTS FOR BOTH MASTERY TRACKERS — 2
 - Executed the actual sectionTestStatus() function with controlled course data and stored records. Three cases passed: unresolved weak question blocks a section despite 80% score; mastered weak question permits an 80% pass; a score below 80% still blocks.
 - These are controlled logic/storage tests of the authored functions, not live browser/Android execution or LanguageTool network tests.
 - Point 7 advances provisionally from 41% to 42%. Points 5 and 6 remain 100% source/code audit complete; external Android/Chrome acceptance remains outstanding. Current cache key: oea-course-v4-audit-repair-20261211at. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — STABLE LANGUAGE ERROR CATEGORIES — 2026-12-11 23:50 UTC
+- Improved writing/speaking error aggregation to key LanguageTool categories by stable rule ID when provided, falling back to normalized message text. This prevents the same recurring grammar rule from being split into separate weak topics merely because the sentence context changes.
+- Executed the actual tracker functions with two different messages/contexts sharing one LanguageTool rule ID. The tracker correctly stored one category with two occurrences across two submissions and retained the stable rule ID.
+- Commits: index stable rule grouping e97922da13fca6d8f56ad60bad5fa3d0fa1603d2; Service Worker cache a373347a584fd5f4edfec7b18ca367c6401d6bf0; README cache 96f973d7095752a2f23cbc6a67c460356092fdf6.
+- Current cache key: oea-course-v4-audit-repair-20261211au.
+- Point 7 advances provisionally from 42% to 43%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
