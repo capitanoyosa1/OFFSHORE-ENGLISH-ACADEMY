@@ -205,3 +205,9 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Verified exam question text/options, dialogue prompts and writing prompts render as escaped plain text, without tap-to-translate word targets; explicit audio playback remains available.
 - Verified listening-test prompt audio uses term-audio mode and sw.js / README.txt cache keys match at oea-course-v4-audit-repair-20261211ah.
 - Static source check only; Android/Chrome UI acceptance remains pending. Point 7 advanced provisionally 24% → 26%. Points 5 and 6 remain 100% source/integration audit; production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-11 — POINT 7 EXAM EXIT STATE AND NAVIGATION GUARDS
+- Removed the discard-attempt button after successful online exam submission and reset its insertion guard when a fresh attempt starts; unfinished/offline attempts retain the exit control.
+- Verified exit clears only the active attempt and preserves stored scores/reviews/progress/rewards. Rechecked integer score-record validation and module/lesson prerequisite checks in the delegated navigation event handler.
+- Confirmed sw.js and README.txt cache key aligned at oea-course-v4-audit-repair-20261211aj. Static source verification only; device/browser acceptance tests remain pending. Point 7 advanced provisionally 27% → 30%. Production main/Pages untouched; no final ZIP generated.
