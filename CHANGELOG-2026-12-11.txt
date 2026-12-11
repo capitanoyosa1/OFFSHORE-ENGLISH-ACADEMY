@@ -16,7 +16,7 @@ CHANGES APPLIED
    - Confirmed manifest.webmanifest, index.html dependencies, the 16 course-data files, assessment-engine.js, oea-update.js, scene enhancer, core instructor images, ship cover, app icons and optional scene images exist in the repository.
 
 AUDIT FINDINGS STILL OPEN — DO NOT TREAT AS FIXED
-1. Lesson vocabulary is duplicated: the 5-term sets in lessons 1–4 are repeated in lessons 5–8 within each module. The audit found 160 repeated term instances in each 8-module half.
+1. Lesson vocabulary is duplicated: the 5-term sets in lessons 1–4 are repeated in lessons 5–8 within each module. The audit found 161 repeated term instances in modules 1–8 and 160 in modules 9–16. Module-level glossaries also contain 4 repeated terms in modules 1–8 and 3 in modules 9–16.
 2. Many vocabulary examples use the same sentence template with only the term substituted.
 3. Reading passages are largely module-level boilerplate reused across lessons, with a topic-specific final sentence; they need lesson-specific content and comprehension alignment.
 4. Per-term maritime photographs are not implemented as a complete, verified set.
