@@ -2,7 +2,7 @@
    Cache V4: five-question section mastery assessments and manual completion gate.
    Does not access or clear localStorage (progress, points, reviews or translations). */
 
-const CACHE = "oea-course-v4-modules01-03-content-1";
+const CACHE = "oea-course-v4-modules01-04-content-1";
 
 const MODULES = Array.from({ length: 16 }, (_, i) => "./course-data" + (i + 1) + ".js");
 const CORE = [
