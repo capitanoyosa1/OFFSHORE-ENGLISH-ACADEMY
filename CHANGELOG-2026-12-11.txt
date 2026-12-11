@@ -288,3 +288,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Replaced 297 repeated comprehensive-exam writing prompt entries across Modules 08–16 with lesson-specific prompts. Corrected a repeated first prompt in Module 10 Lessons 1–7 as well.
 - Re-audited 640 writing prompts: zero exact duplicates within either 8-module half or across all 16 modules. Re-audited 768 comprehensive dialogue turns: zero duplicates within either half and no cross-half possible match.
 - Updated course-data8.js–course-data16.js; Service Worker and README cache aligned at oea-course-v4-audit-repair-20261211ax. Static data audit only; human quality review and device testing remain separate. Section 12 complete; point 7 advanced 56% → 59%. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 13: CROSS-MODULE WRITING / SPEAKING UNIQUENESS
+- Audited all 128 lessons for core writing task, speaking prompts, dialogueTask and modelAnswer. No exact duplicate within either 8-module half or across all 16 modules; possible Bloom matches were exact-checked false positives.
+- Scope totals: 128 lesson writing tasks, 640 speaking prompts, 128 dialogue tasks and 128 model answers. Exact-string check only, not a pedagogical quality sign-off. Section 13 complete; point 7 advanced 59% → 61%. Cache key oea-course-v4-audit-repair-20261211ax. Production main/Pages untouched; no final ZIP generated.
