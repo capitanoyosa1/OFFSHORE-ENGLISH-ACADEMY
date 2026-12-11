@@ -76,12 +76,12 @@
       return {q:'Who says: “'+line[1]+'”',options:stableOptions(correct,pool,String(i)+'|'+line[1]),why:'This line belongs to '+correct+'.'};
     }));
   }
-  function makeListening(c,lessonTitle){
+  function makeListening(c,lessonTitle,moduleTitle){
     const lines=c.dialogue||[],speakers=[...new Set(lines.map(x=>String(x[0]||'').trim()).filter(Boolean))];
     const fallback=['Master','Chief Officer','Second Officer','DPO','Chief Engineer','Bosun','Able Seafarer','Platform Control','Shore Base'];
     return normalize(lines.slice(0,5).map((line,i)=>{
       const correct=String(line[0]||'Speaker'),pool=[...speakers,...fallback].filter(x=>x!==correct);
-      return {q:'In “'+String(lessonTitle||'this lesson')+'”, who is speaking in listening item '+(i+1)+'?',options:stableOptions(correct,pool,String(lessonTitle)+'|'+i),listenText:String(line[1]||''),why:'This line is spoken by '+correct+'.'};
+      return {q:'In module “'+String(moduleTitle||'this module')+'”, lesson “'+String(lessonTitle||'this lesson')+'”, who is speaking in listening item '+(i+1)+'?',options:stableOptions(correct,pool,String(lessonTitle)+'|'+i),listenText:String(line[1]||''),why:'This line is spoken by '+correct+'.'};
     }));
   }
   function makeReading(c){
@@ -132,10 +132,10 @@
   };
   window.renderOEASectionTests=function(mi,li){
     const lesson=window.OEA_MODULES?.[mi]?.lessons?.[li];if(!lesson)return;
-    const c=lesson.content||{},key=lessonKey(mi,lesson);
+    const c=lesson.content||{},moduleTitle=window.OEA_MODULES?.[mi]?.title||'module',key=lessonKey(mi,lesson);
     renderQuiz($('#c-vocab'),'vocabTest','Vocabulary',makeVocabulary(c),key);
     renderQuiz($('#c-dialogue'),'dialogueTest','Dialogue',makeDialogue(c),key);
-    renderQuiz($('#c-listening'),'listeningTest','Listening',makeListening(c,lesson.title),key);
+    renderQuiz($('#c-listening'),'listeningTest','Listening',makeListening(c,lesson.title,moduleTitle),key);
     renderQuiz($('#c-reading'),'readingTest','Reading',makeReading(c),key);
     renderQuiz($('#c-grammar'),'grammarTest','Grammar',makeGrammar(c),key);
     if(typeof window.refreshReviewGate==='function')window.refreshReviewGate();
