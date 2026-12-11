@@ -103,3 +103,10 @@ PENDIENTE:
 - Pendiente: revisión técnica final y pruebas en navegador/Android; continuar módulos 03–16.
 
 - Segunda pasada del Módulo 02: se reemplazaron las preguntas genéricas restantes por preguntas específicas para cada lección. Validación posterior: 40/40 preguntas de comprensión únicas y 40/40 preguntas de quiz únicas.
+
+
+11 DEC 2026 — REESCRITURA PEDAGÓGICA MÓDULO 03
+- Se reescribieron las ocho lecciones de Communication with the Platform con vocabulario propio sobre llamadas VHF, aproximación, autorización, carga, demoras, meteorología, standby y cierre de operaciones.
+- Se incorporaron diálogos de ocho intervenciones, lecturas contextualizadas, frases de radio, práctica y preguntas específicas por lección.
+- Verificación estática: 40 términos, 32 frases, 40 preguntas de comprensión y 40 preguntas de quiz sin duplicados literales dentro del módulo.
+- Pendiente: revisión técnica final y pruebas en navegador/Android; continuar módulos 04–16.
