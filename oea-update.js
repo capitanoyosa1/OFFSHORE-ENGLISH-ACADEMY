@@ -111,8 +111,8 @@ function addAssistant(){
  const bubble=document.createElement('aside');bubble.id='oeaSpeakingBubble';bubble.className='oea-speaking-bubble';bubble.innerHTML='<img src="assets/bridge-navigation.jpg" alt="Maritime training scene"><div><b>LISTEN AND REPEAT</b><span></span></div>';document.body.appendChild(bubble);
 }
 window.oeaTermPlayback=false;
-window.oeaShowSpeakingBubble=function(text,termMode){const bubble=$('#oeaSpeakingBubble');if(!bubble)return;bubble.classList.toggle('term-mode',!!termMode);bubble.querySelector('span').textContent=String(text||'').slice(0,420);bubble.classList.add('show');const assistant=$('#oeaAssistant');if(assistant)assistant.classList.toggle('hidden',!!termMode);};
-window.oeaHideSpeakingBubble=function(){const bubble=$('#oeaSpeakingBubble');if(bubble)bubble.classList.remove('show');const assistant=$('#oeaAssistant');if(assistant)assistant.classList.remove('hidden');};
+window.oeaShowSpeakingBubble=function(text,termMode){const bubble=$('#oeaSpeakingBubble');if(!bubble)return;bubble.classList.toggle('term-mode',!!termMode);const image=bubble.querySelector('img');const assistantImage=$('#oeaAssistantImage');if(!termMode&&image&&assistantImage){image.src=assistantImage.src;image.alt='Virtual maritime English instructor';}bubble.querySelector('span').textContent=String(text||'').slice(0,420);bubble.classList.add('show');const assistant=$('#oeaAssistant');if(assistant)assistant.classList.toggle('hidden',!!termMode);};
+window.oeaHideSpeakingBubble=function(){const bubble=$('#oeaSpeakingBubble');if(bubble){bubble.classList.remove('show');bubble.style.backgroundImage='';}const assistant=$('#oeaAssistant');if(assistant)assistant.classList.remove('hidden');};
 function scene(){
  const text=(($('#lessonTitle')?.textContent||'')+' '+($('#lessonModule')?.textContent||'')+' '+($('.tab.active')?.textContent||'')).toLowerCase();
  if(/engine|machinery|pump|generator|valve|maintenance/.test(text))return 'engine';
@@ -141,7 +141,7 @@ function installModuleLocks(){
   $('#moduleGrid').innerHTML=COURSE_MODULES.map((m,i)=>{
    const n=m.lessons.filter(l=>d[i+'-'+l.id]).length,ok=unlocked(i);
    const complete=n===m.lessons.length;
-   return `<button class="card ${ok?'':'oea-locked'}" data-m="${i}" ${ok?'':'disabled'}><b>MODULE ${String(i+1).padStart(2,'0')}</b><strong>${escapeHTML(m.title)}</strong><span class="muted">${n}/8 lessons completed</span><div class="progress"><span style="width:${n/8*100}%"></span></div><span class="oea-module-state">${complete?'✓ MODULE COMPLETE':ok?'UNLOCKED':'🔒 Complete the previous module to unlock'}</span></button>`;
+   return `<button class="card ${ok?'':'oea-locked'}" data-m="${i}" ${ok?'':'disabled'}><img class="module-photo" src="${MODULE_PHOTOS[i]}" alt="${escapeHTML(m.title)}" loading="lazy" decoding="async"><b>MODULE ${String(i+1).padStart(2,'0')}</b><strong>${escapeHTML(m.title)}</strong><span class="muted">${n}/8 lessons completed</span><div class="progress"><span style="width:${n/8*100}%"></span></div><span class="oea-module-state">${complete?'✓ MODULE COMPLETE':ok?'UNLOCKED':'🔒 Complete the previous module to unlock'}</span></button>`;
   }).join('');
  };
  wrapped.__oeaLocked=true;window.modules=wrapped;
