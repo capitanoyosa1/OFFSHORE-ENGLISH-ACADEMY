@@ -9,7 +9,7 @@ COURSE STRUCTURE
 - 128 progressive grammar focuses.
 - Five grammar assessment questions per lesson (640 total).
 - Five reading comprehension questions per lesson (640 total).
-- Six- or seven-line operational dialogues and five speaking prompts per lesson.
+- Six- or seven-line operational dialogues and five unique, lesson-specific speaking prompts per lesson.
 - Lesson writing tasks and a comprehensive examination for every lesson.
 - Final Master interview module focused on offshore command and operations.
 
