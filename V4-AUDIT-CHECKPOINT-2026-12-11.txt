@@ -1292,3 +1292,10 @@ POINT 7 — DUPLICATE SPEAKING PROMPTS REMOVED ACROSS THE COURSE — 2026-12-11 
 - Revalidated all 16 course-data files parse as JSON payloads with eight lessons each. Updated README to state five unique lesson-specific speaking prompts per lesson.
 - Course-data files changed: modules 06–14 where duplicate templates existed (six, seven, eight, nine, ten, eleven, twelve, thirteen and fourteen). Latest targeted content commit for Module 13: 5c056e6923e40a9a5cd11759dd1111eeed5064ab. SW cache and README aligned to oea-course-v4-audit-repair-20261211ax (SW commit 163439dd41ac732f9e4265e5df46cc8dbea97bf5; README 652fcb06ee82eb8b9654f2a6ac072615b01cea11).
 - Point 7 advances provisionally from 44% to 47%. Points 5 and 6 remain 100% source/code audit complete; actual Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 14: READING COMPREHENSION QUESTION UNIQUENESS — 2026-12-12 00:12 UTC
+- Audited all first-five comprehension questions in the 128 lessons (640 questions total), checking exact prompt text within Modules 01–08, within Modules 09–16 and across both halves.
+- No duplicate comprehension question text was found within either half. One cross-half Bloom candidate was exact-checked and was a false positive; no exact duplicate remains across all 640 comprehension questions.
+- All questions had already passed the separate structure check for non-empty question text, distinct answer options and valid correct-answer index.
+- Section 14 complete. Point 7 advances from 61% to 63%. This confirms exact-string uniqueness and answer-key structure, not full pedagogical quality review. Cache key remains oea-course-v4-audit-repair-20261211ax. Production main/Pages untouched; no final ZIP generated.
