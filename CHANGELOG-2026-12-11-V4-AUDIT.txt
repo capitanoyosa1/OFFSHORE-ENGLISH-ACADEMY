@@ -15,7 +15,7 @@ IMPLEMENTED IN THIS AUDIT PASS
 - Added lesson-specific SMCP guidance to all 128 lessons. The notes distinguish standardized maritime communication from ordinary internal English and original teaching examples.
 - Expanded SMCP_REFERENCE_NOTES.txt and linked it from the in-app SMCP section.
 - Added SMCP_REFERENCE_NOTES.txt to the service-worker core cache for offline access.
-- Updated the service-worker cache identifier to oea-course-v4-section-tests-randomized-smcp-3.
+- Updated the service-worker cache identifier to oea-course-v4-section-tests-randomized-smcp-4.
 
 SECOND AUDIT — VERIFIED RESULTS
 - 16 modules and 128 lessons parse successfully.
