@@ -557,3 +557,16 @@ PUNTO 7 — REGRESIÓN CRUZADA: BLOQUEO CRÍTICO DE FINALIZACIÓN CORREGIDO (202
 - Corrección: las dos referencias del control V29 ahora usan la clave existente `oea_exam_v2_<key>`, sin cambiar el formato de los resultados ni la clave usada por el motor principal.
 - Commit: 0be1b75895e8362ace4e3d07db47982f8fc3579f.
 - Verificación pendiente inmediata: volver a descargar ambos archivos y confirmar que motor principal, puerta de finalización y control V29 leen/escriben la misma clave; después validar el flujo en navegador. No modificar main ni Pages.
+
+
+ESTADO CONSOLIDADO DE AUDITORÍA — CHECKPOINT (2026-12-11, última actualización)
+- Punto 1 — Vocabulario y duplicaciones: 100% (auditoría estática cerrada).
+- Punto 2 — Lecturas y comprensión: 100% (auditoría estática cerrada).
+- Punto 3 — 128 lecciones y evaluaciones: 100% (auditoría estructural cerrada).
+- Punto 4 — Audio e instructor: 55% (código revisado; falta imagen individual por término y prueba real de voz/micrófono en Android).
+- Punto 5 — Offline y funcionamiento PWA: 50% (precache y rutas de recursos revisados; falta instalación/actualización/offline real en Android y validar colas al reconectar).
+- Punto 6 — Navegación, progresión y gamificación: 90% (lógica y persistencia revisadas y corregidas; falta prueba interactiva de desbloqueos/piezas/rangos en navegador/Android).
+- Punto 7 — Segunda auditoría general: 15% (inicio de regresión cruzada; se corrigió el bloqueo crítico por clave de examen inconsistente; continuar revisando integraciones y flujos completos).
+- Promedio aritmético estimado: 72.1%. Los porcentajes son avance de auditoría, no porcentaje de funcionamiento certificado; los puntos 4–6 mantienen pruebas físicas pendientes.
+- Última verificación de archivos: index.html blob adc72810cc059ee9df2ba7ab5eb87bf03d1fc90a; oea-update.js blob 1d2b6f5d20782513b104cf708e2bd78b54f2e6e2; assessment-engine.js blob 04fb1b24112f3cefad65aef934f962b4182633d3; checkpoint previo blob 6a206642eabd88817abd2e5f1af4358ef867d61a.
+- Rama única de auditoría: v4-audit-repair-2026-12-11. No modificar main ni publicar GitHub Pages antes del cierre y revisión final.
