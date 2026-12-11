@@ -101,3 +101,5 @@ PENDIENTE:
 - Cada lección contiene cinco preguntas de comprensión y cinco de quiz, además de cinco preguntas en cada banco de gramática y lectura del examen.
 - Verificación estática: 40 términos de vocabulario únicos, 32 frases únicas y 40 preguntas de quiz únicas dentro del módulo; sin errores estructurales detectados.
 - Pendiente: revisión técnica final y pruebas en navegador/Android; continuar módulos 03–16.
+
+- Segunda pasada del Módulo 02: se reemplazaron las preguntas genéricas restantes por preguntas específicas para cada lección. Validación posterior: 40/40 preguntas de comprensión únicas y 40/40 preguntas de quiz únicas.
