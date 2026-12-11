@@ -32,7 +32,7 @@ function addCSS(){
  .section-translation .translated-text{white-space:normal!important;line-height:1.65!important}
  .section-translation .translated-text p{margin:0 0 12px;padding:9px 11px;background:#fff;border-left:3px solid #d29a27;border-radius:6px}
  .oea-assistant{display:flex;gap:12px;align-items:center;background:#102d43;color:white;border:1px solid #42657b;border-radius:12px;padding:9px;margin:10px 0}
- .oea-assistant img{width:112px;height:112px;object-fit:cover;object-position:center top;border-radius:8px;background:#dceaf2}
+ .oea-assistant img{width:112px;height:132px;object-fit:contain;object-position:center bottom;border-radius:8px;background:#102d43}
  .oea-assistant b{display:block;color:#e6b85c;font-size:11px;letter-spacing:.7px}
  .oea-assistant span{display:block;font-weight:800;margin:5px 0}
  .oea-assistant small{display:block;color:#c6d9e4;line-height:1.4}
