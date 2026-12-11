@@ -277,3 +277,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-11 — POINT 7 SECTION 10: MODULE GLOSSARY COVERAGE / DUPLICATES
 - Confirmed all 16 module glossaries contain exactly 15 terms (240 total). No duplicate glossary term within either half or across all modules (cross-half membership check returned no possible duplicates).
 - Scope excludes glossary-to-lesson vocabulary overlap and term imagery. Section 10 complete; point 7 advanced 52% → 54%. Cache key oea-course-v4-audit-repair-20261211as. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 11: RANDOMIZED ANSWER OPTIONS PER ATTEMPT
+- Reconciled tracking: checkpoint had later 40–41% entries while changelog and visible session recorded Sections 9–10 at 54%; kept 54% as baseline.
+- Added a fresh random seed per comprehensive exam attempt. Simulated 30 seeds: 12 distinct option orders; correct answer index stayed accurate in every case. Cache key aligned at oea-course-v4-audit-repair-20261211at. Source-level simulation only. Section 11 complete; point 7 advanced 54% → 56%. Production main/Pages untouched; no final ZIP generated.
