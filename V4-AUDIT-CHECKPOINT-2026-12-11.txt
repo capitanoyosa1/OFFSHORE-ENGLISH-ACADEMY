@@ -1195,3 +1195,12 @@ POINT 7 — SECTION 8: STALE REVIEW RESPONSE / ERROR TRACKER CONSISTENCY FIX —
 - Kept the submission-ID idempotency guard; confirmed current-item check precedes both tracker update and saveReview(). Verified the pending queue still removes only the exact completed item, preserving newer submissions.
 - Bumped Service Worker cache to oea-course-v4-audit-repair-20261211ar and aligned README.txt. Static source ordering checks passed; no live concurrent-network simulation or device test performed.
 - Section 8 complete. Point 7 advances from 47% to 50%. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 9: CROSS-MODULE DUPLICATE SCAN (LESSON TERMS / PHRASES / QUIZ PROMPTS) — 2026-12-11 23:56 UTC
+- Re-scanned all 128 lessons across all 16 course-data files in two halves, then checked cross-half membership using a no-false-negative Bloom prefilter and exact-verified every possible hit.
+- Lesson vocabulary: 640 English terms; no duplicate term within or across modules.
+- Lesson phrases: 512 English phrase prompts; no duplicate phrase within or across modules. Three Bloom-filter candidates were exact-checked and were false positives; no exact duplicate found.
+- Lesson quiz prompts: 384 question prompts; no duplicate prompt within or across modules. The Bloom-filter candidate was exact-checked and was a false positive.
+- This scan is limited to lesson vocabulary, phrase text and the 3-question lesson quiz prompts; it does not claim all answer choices, exam question prompts, module glossary items or image subjects are globally unique.
+- Section 9 complete. Point 7 advances from 50% to 52%. Current cache key remains oea-course-v4-audit-repair-20261211ar. Production main/Pages untouched; no final ZIP generated.
