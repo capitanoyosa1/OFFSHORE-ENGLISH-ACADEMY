@@ -124,3 +124,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Expanded all eight PSV/offshore reading checks to five questions and replaced boilerplate lesson quizzes.
 - 40 unique comprehension questions; 24 unique quiz questions.
 - Commits: 06bf0287, c7db0dae.
+
+2026-12-11 — MODULE 12 CONTENT REPAIR
+- Rebuilt passenger and personnel-transfer dialogues, model announcements and tasks across all eight lessons.
+- Eight unique dialogues, model answers and tasks; 40 unique comprehension questions; 24 unique lesson quiz questions.
+- Commits: 242ea4a5, 2ad7e0db.
