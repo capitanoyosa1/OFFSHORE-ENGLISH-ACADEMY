@@ -183,3 +183,13 @@ READING / COMPREHENSION + OPERATIONAL PHRASEOLOGY REPAIR — MODULE 3 — 2026-1
 - Commit: 4fdb660887c2504c35053eee6f13aeef2f5df0bf.
 - Static re-fetch verification: {"lessons":8,"readingCount":8,"uniqueReadings":8,"phraseCount":32,"uniquePhrases":32,"comprehensionCounts":[3,3,3,3,3,3,3,3],"examReadingCounts":[3,3,3,3,3,3,3,3],"placeholderTranslations":0}.
 - Next batch: continue the same SMCP/natural-language and reading/question alignment review with Module 4, then proceed sequentially through the remaining modules. Do not mark the whole audit complete until all modules and device/offline/media tests pass.
+
+
+DETAILED CONTENT REPAIR — MODULE 4 (WORKSHOPS & TECHNICIANS) — 2026-12-11
+- Rewrote all 8 lesson readings with distinct workshop/maintenance contexts: receiving riding squad, reporting symptoms, engine-room alarm, hydraulic leak/stored pressure, spare-parts specification, repair coordination, acceptance testing and work close-out.
+- Replaced all 32 formulaic lesson-title phrase entries with task-specific operational messages and accurate Spanish equivalents.
+- Rebuilt 24 comprehension questions and synchronized all 24 corresponding exam reading questions to the revised passages.
+- Replaced all 24 integrated grammar examples with context-specific examples for the eight workshop lessons.
+- Re-fetched and parsed course-data4.js after commit. Static checks: {"lessons":8,"uniqueReadings":8,"phrases":32,"uniquePhrases":32,"questions":24,"uniqueQuestions":24,"spanishTitleLeak":0,"readingsOver400":8,"grammarIntegrated":8}.
+- Commit: a6db9d887fab378ef3a2030146534c8d1c0c95dd.
+- Remaining quality work: review dialogue/writing/speaking tasks and grammar explanations for topic alignment and pedagogical depth; validate phraseology against SMCP reference notes; test runtime behavior separately.
