@@ -715,3 +715,9 @@ POINT 5 — COMPLETE APP ASSET REFERENCE CROSS-CHECK — 2026-12-11
 POINT 5 — OFFLINE CACHE SIZE ESTIMATE — 2026-12-11
 - Calculated the current Service Worker cache footprint from actual GitHub tree file sizes. The 49 unique required files (17 fixed CORE paths, 16 module-data files and 16 module-card photos) total approximately 3,060,031 bytes / 2.92 MiB. The 10 optional topic-scene files add approximately 477,558 bytes / 0.46 MiB. Approximate full cache total if every optional scene is fetched: 3.38 MiB, excluding browser overhead.
 - Added this estimate to README.txt. It is a repository-size estimate, not a measurement of actual mobile data transfer or installed storage.
+
+POINT 5 — SERVICE WORKER CACHE RELEASE VERSION — 2026-12-11
+- Bumped the cache identifier from ...n to ...o after correcting the sixteen module-photo cache entries, ensuring the next service-worker installation creates the corrected cache rather than retaining the prior cache generation.
+- Updated README.txt to document the same cache key.
+- Commits: sw.js c87026aa3a3c10819f593da28d2b399947549c54; README.txt 328aae42ccaa98d8d56b4ba9f65f0595d4765112.
+- Re-fetch verification: service worker and README both contain the exact ...o key. Actual service-worker installation/activation still requires a browser/device test.
