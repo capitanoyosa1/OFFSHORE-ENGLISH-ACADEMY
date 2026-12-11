@@ -41,11 +41,10 @@
     panel.querySelectorAll('.section-test[data-test-id="'+id+'"]').forEach(n=>n.remove());
     if(!questions.length)return;
     const box=document.createElement('section');box.className='section-test panel';box.dataset.testId=id;
-    const listeningPassage=questions.find(q=>q.listenText)?.listenText||'';
-    box.innerHTML='<h3>Section test · '+esc(title)+'</h3><p class="muted">Answer all five questions. A score of 80% or higher is required. You may review and retake this test.</p>'+(listeningPassage?'<div class="listening-prompt"><b>Listen to the passage before answering. You may replay it.</b>'+listen(listeningPassage,'Play listening passage')+'</div>':'');
+    box.innerHTML='<h3>Section test · '+esc(title)+'</h3><p class="muted">Answer all five questions. A score of 80% or higher is required. You may review and retake this test.</p>';
     questions.forEach((q,i)=>{
       const item=document.createElement('div');item.className='quizq';
-      item.innerHTML='<b>'+ (i+1)+'. '+esc(q.q)+'</b>'+listen(q.q,'Listen to question');
+      item.innerHTML='<b>'+ (i+1)+'. '+esc(q.q)+'</b>'+listen(q.q,'Listen to question')+(q.listenText?'<div class="listening-prompt"><b>Listen to this audio item</b>'+listen(q.listenText,'Play audio item')+'</div>':'');
       q.options.forEach((o,j)=>{const row=document.createElement('div'),lab=document.createElement('label');lab.innerHTML='<input type="radio" name="'+id+'_'+i+'" value="'+j+'"> '+esc(o.v);row.appendChild(lab);row.insertAdjacentHTML('beforeend',listen(o.v,'Listen'));item.appendChild(row);});
       const fb=document.createElement('div');fb.className='feedback hidden';fb.id=id+'_fb'+i;item.appendChild(fb);box.appendChild(item);
     });
@@ -77,10 +76,13 @@
       return {q:'Who says: “'+line[1]+'”',options:stableOptions(correct,pool,String(i)+'|'+line[1]),why:'This line belongs to '+correct+'.'};
     }));
   }
-  function makeListening(c){
-    const passage=String(c.reading||'').trim();
-    const source=normalize(c.comprehension||c.exam?.reading_questions||[]).slice(0,5);
-    return source.map(q=>({...q,listenText:passage}));
+  function makeListening(c,lessonTitle){
+    const lines=c.dialogue||[],speakers=[...new Set(lines.map(x=>String(x[0]||'').trim()).filter(Boolean))];
+    const fallback=['Master','Chief Officer','Second Officer','DPO','Chief Engineer','Bosun','Able Seafarer','Platform Control','Shore Base'];
+    return normalize(lines.slice(0,5).map((line,i)=>{
+      const correct=String(line[0]||'Speaker'),pool=[...speakers,...fallback].filter(x=>x!==correct);
+      return {q:'In “'+String(lessonTitle||'this lesson')+'”, who is speaking in listening item '+(i+1)+'?',options:stableOptions(correct,pool,String(lessonTitle)+'|'+i),listenText:String(line[1]||''),why:'This line is spoken by '+correct+'.'};
+    }));
   }
   function makeReading(c){
     const exam=normalize(c.exam?.reading_questions||[]),comp=normalize(c.comprehension||[]);
@@ -133,7 +135,7 @@
     const c=lesson.content||{},key=lessonKey(mi,lesson);
     renderQuiz($('#c-vocab'),'vocabTest','Vocabulary',makeVocabulary(c),key);
     renderQuiz($('#c-dialogue'),'dialogueTest','Dialogue',makeDialogue(c),key);
-    renderQuiz($('#c-listening'),'listeningTest','Listening',makeListening(c),key);
+    renderQuiz($('#c-listening'),'listeningTest','Listening',makeListening(c,lesson.title),key);
     renderQuiz($('#c-reading'),'readingTest','Reading',makeReading(c),key);
     renderQuiz($('#c-grammar'),'grammarTest','Grammar',makeGrammar(c),key);
     if(typeof window.refreshReviewGate==='function')window.refreshReviewGate();
