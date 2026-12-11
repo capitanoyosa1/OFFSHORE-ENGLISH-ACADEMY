@@ -250,3 +250,12 @@ DETAILED CONTENT REPAIR — MODULE 10 (BRIDGE WATCH & NAVIGATION) — 2026-12-11
 - Re-fetched and parsed course-data10.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
 - Commit: d83e0a44e9caf25364fd48158580daf585c08459.
 - Module 10 requires SMCP/official COLREGs and vessel procedure cross-check plus full runtime assessment.
+
+
+DETAILED CONTENT REPAIR — MODULE 11 (OFFSHORE SUPPLY VESSEL OPERATIONS) — 2026-12-11
+- Rewrote eight lessons for cargo planning, platform approach/clearance, standby, cargo transfer/rate monitoring, backload identification/segregation, deck/lift coordination, client progress/delay reporting and operational close-out/reconciliation.
+- Replaced 32 generic phrases with task-specific vessel/platform communications and Spanish equivalents.
+- Rebuilt 24 distinct comprehension questions (three per lesson), aligned exam reading questions and updated grammar integration examples.
+- Re-fetched and parsed course-data11.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
+- Commit: 7cccc9ad7d748ee1f8c44f35738104ed97a612c7.
+- Module 11 remains subject to review against the company's cargo/transfer procedures, SMCP phraseology and runtime behavior.
