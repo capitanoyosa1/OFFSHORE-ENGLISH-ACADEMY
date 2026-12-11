@@ -678,8 +678,7 @@ document.head.appendChild(oeaFullBubbleStyle);
       if (!Number.isFinite(savedAt) || savedAt < startedAt) return returned;
       const result = evaluateAndSaveExam(keyBeforeSubmit);
       if (result) {
-        const reviews=typeof reviewState==='function'?(reviewState()[keyBeforeSubmit]||{}):{};
-        const reviewsDone=reviews.writing?.status==='done'&&reviews.speaking?.status==='done';
+        const reviewsDone=typeof reviewIsDone==='function'&&reviewIsDone(keyBeforeSubmit,'writing')&&reviewIsDone(keyBeforeSubmit,'speaking');
         const message = result.passed && reviewsDone
           ? `EXAMEN APROBADO: ${result.percent}% (mínimo ${PASS_MARK}%).`
           : result.passed
