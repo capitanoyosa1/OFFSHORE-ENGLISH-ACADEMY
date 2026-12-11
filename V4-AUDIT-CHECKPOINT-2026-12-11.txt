@@ -787,3 +787,10 @@ POINT 5 — COURSE DATA SHAPE CHECK — 2026-12-11
 - Re-executed all sixteen course-data scripts together with the expected global module array, then validated the runtime result. Found exactly 16 modules and 128 lessons; every module has an eight-lesson array, and every lesson has an id, title and content object. Zero schema-shape defects were detected.
 - Combined with the earlier Service Worker path and synchronous script-order checks, this confirms the course data files are present, parse, initialize in sequence and expose the expected lesson structure in a controlled runtime.
 - This remains a controlled source/runtime test, not a live offline browser launch.
+
+POINT 5 — PWA CACHE GENERATION AFTER LATEST APP CHANGES — 2026-12-11
+- Important update-cache safeguard: after the latest index.html offline review and translation storage changes, bumped the Service Worker cache key from ...o to ...p so installed clients receive the revised app shell instead of continuing to serve the previous cached index.html.
+- Updated README.txt to the same cache generation.
+- Commits: sw.js f8b3d61a0b45fcb828ca7b44a1f80229bf12c1a3; README.txt 881cb579ac5b64f6899bc2ab31e28e820acf25b5.
+- Re-fetch verification: sw.js and README both contain the exact ...p key; sw.js parses successfully.
+- This cache-key change still requires real browser/device activation and reload verification.
