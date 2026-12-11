@@ -421,3 +421,10 @@ DETAILED CONTENT REPAIR — MODULE 10 (NAVIGATION AND WATCHKEEPING) — 2026-12-
 - Duplicate checks found repeated questions about sensor mismatches and helm-order response; both were corrected. Final checks: 40 unique comprehension questions, 24 unique quiz questions and 8 unique model reports.
 - Commits: 0737bcb3b4247b432adbb497ae2ce7cdb6fef8cd; b159bde747c4afc51ea1bbdb3cab9613cd683336.
 - Continue Module 11. No production main or GitHub Pages changes.
+
+DETAILED CONTENT REPAIR — MODULE 11 (PSV AND OFFSHORE OPERATIONS) — 2026-12-11
+- Added two content-specific comprehension questions to each of the eight existing readings, synchronized the exam reading bank and replaced the generic lesson quiz templates.
+- A duplicate-check caught a repeated crane-signal question; it was rewritten as a question about stopping and clarifying an unclear signal.
+- Final checks: 40 unique comprehension questions, 24 unique quiz questions and exam reading bank matches lesson comprehension.
+- Commits: 06bf0287630c6ecda10135c779364685416a8610; c7db0dae353ab57196f033ca34d22e61f298752b.
+- Existing dialogue/model content remains subject to the next full semantic review. Continue Module 12. No production main or GitHub Pages changes.
