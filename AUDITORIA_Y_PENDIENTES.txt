@@ -1,54 +1,57 @@
 OFFSHORE ENGLISH ACADEMY — AUDITORÍA CONSOLIDADA
-Fecha: 10 de diciembre de 2026
-Paquete base: OFFSHORE-ENGLISH-ACADEMY-main (6).zip
+Fecha: 11 de diciembre de 2026
+Rama: v4-audit-repair-2026-12-11
+Estado: reparación de contenido y auditoría estática en curso; NO es una versión de producción.
 
-ESTRUCTURA VERIFICADA
-- 16 módulos, 8 lecciones por módulo: 128 lecciones.
-- 384 preguntas de quiz de lección.
-- 397 preguntas de gramática y 384 preguntas de lectura en exámenes integrales.
-- 768 turnos de diálogo y 640 respuestas escritas solicitadas.
-- 16 archivos course-data presentes y parseables como JavaScript.
-- Manifest JSON válido; iconos y portada presentes.
+ESTRUCTURA Y CONTENIDO VERIFICADOS
+- 16 módulos y 128 lecciones.
+- 640 términos de vocabulario de lección: 640 únicos tras normalización; cinco por lección.
+- 512 frases operativas: 512 cadenas únicas.
+- 128 lecturas diferentes y 128 diálogos diferentes.
+- 128 objetivos y 128 escenarios diferentes; no quedan duplicados exactos.
+- 640 preguntas de gramática: cinco por lección.
+- 384 preguntas de comprensión: tres por lección.
+- Las preguntas de comprensión y las preguntas de lectura del examen coinciden en las 128 lecciones.
+- No faltan los campos esenciales revisados (objetivo, escenario, lectura, gramática, escritura, speaking, respuesta modelo, tarea de diálogo y examen).
 
-CORRECCIONES APLICADAS EN ESTA EDICIÓN
-- similarity() ahora tokeniza por espacios y compara términos únicos, evitando inflar el porcentaje por palabras repetidas.
-- Las nuevas entregas de speaking requieren revisión LanguageTool exitosa; si no hay conexión o falla el servicio, esa entrega queda pendiente. Los registros previos no se borran ni se invalidan.
-- Un primer intento de quiz con cero aciertos ya no marca la recompensa como utilizada. Los intentos posteriores pueden obtener puntos; una recompensa concedida sigue siendo única por lección.
-- Las lecciones 1 y 8 del módulo 14 tenían inserciones gramaticales defectuosas (“about at the mess room”, “during speaking naturally”); se corrigieron las frases derivadas conservando los títulos.
-- Se corrigieron signos de puntuación duplicados en ejemplos y respuestas modelo (18 casos con “?.”) y aperturas de respuestas modelo que separaban incorrectamente el contexto y la frase con una coma.
-- Los ejemplos automáticos del glosario de módulo que producían “status status”, “available status”, “usually status” y combinaciones similares se corrigieron con frases de uso apropiadas.
-- Service Worker actualizado a oea-course-v28-speaking-review. La activación elimina cachés antiguas con prefijo oea-course-; no toca localStorage.
-- Se retiró js/oea-instructor.js, una implementación duplicada sin referencia desde index.html ni desde el Service Worker. El instructor activo permanece en oea-update.js.
-- Se reescribieron instrucciones de instalación contradictorias: ahora indican despliegue del paquete completo y prohíben insertar scripts duplicados.
+CORRECCIONES RECIENTES
+- Módulos 5–16: reconstrucción de lecturas, frases y comprensión para contextos específicos.
+- Módulos 9–13: corrección posterior de las 160 traducciones españolas de frases que inicialmente habían quedado en inglés.
+- Se eliminaron duplicados exactos de términos, objetivos, escenarios, frases, lecturas y diálogos.
+- Se sustituyeron preguntas de gramática genéricas por cinco preguntas vinculadas a la regla, ejemplos, errores comunes y ejemplos marítimos de cada lección.
+- Se reescribieron las consignas de escritura de conversación natural y entrevista Master.
+- assessment-engine.js ya no cuenta dos veces las mismas preguntas de lectura y utiliza las cinco preguntas específicas de gramática.
+- Se corrigió el mapeo de las 16 imágenes de tarjetas de módulo y se comprobó que las 16 rutas existen y son distintas.
+- Se incorporó el elemento de burbuja que utiliza el scene enhancer; el audio muestra la burbuja y STOP/fin de audio la ocultan.
+- La reproducción de términos oculta el retrato del instructor y muestra una imagen de escena marítima por categoría; no existe todavía una imagen única por cada término.
+- Se ajustó el retrato del instructor para usar contain y reducir recortes.
+- Se incrementó la caché del Service Worker a oea-course-v4-audit-repair-20261211l.
 
-REGLAS FUNCIONALES CONFIRMADAS POR INSPECCIÓN
-- El control de aprobación del examen integral exige 85% de aciertos en preguntas objetivas de vocabulario, gramática y lectura.
-- El examen requiere completar todos los turnos de diálogo, el informe oral final y las cinco respuestas escritas.
-- La finalización de lección requiere examen aprobado y revisiones online de writing y speaking completadas.
-- Las revisiones de writing y del transcript de speaking dependen de LanguageTool y conectividad; la traducción depende de MyMemory.
-- Speech-to-text no es evaluación fonética.
+PRUEBAS ESTÁTICAS REALIZADAS
+- Se recuperaron y parsearon los 16 archivos course-data*.js como estructura window.OEA_MODULES.push(...).
+- Recuento global de términos, frases, lecturas, diálogos y preguntas; cero duplicados exactos en los campos comprobados.
+- Verificación de que cada lección contiene cinco preguntas de gramática y tres de lectura.
+- Verificación de correspondencia entre comprensión y preguntas de lectura del examen.
+- Verificación de que los 16 archivos de imagen de tarjeta de módulo existen y son distintos.
+- Verificación estática de rutas dinámicas de módulos en el Service Worker y de los hooks de audio/burbuja/STOP.
+- Verificación del estado de la rama de trabajo y de que no se ha solicitado ni realizado la integración a producción.
 
-ARCHIVOS QUE SE CONSERVAN
-- index.html, oea-update.js, assessment-engine.js, js/oea-scene-enhancer.js.
-- course-data1.js a course-data16.js.
-- assets, portada original, iconos, manifest y documentos de referencia.
-- No se borran ni reinician claves de localStorage: oea_done, oea_stats, oea_reviews, oea_pending, oea_ship_parts_v1, claves de traducción, examen y recompensa.
+PENDIENTES REALES
+1. Ejecutar node --check o equivalente sobre todos los JavaScript y los bloques inline; esta prueba no se ha ejecutado en esta sesión.
+2. Probar la aplicación en Chrome Android: audio, TTS, micrófono, permisos, burbuja, reproducción de términos y salida del examen.
+3. Instalar la PWA desde GitHub Pages y probar desconexión real, caché, progreso, traducciones y revisiones pendientes.
+4. Completar fotografías exactas y no repetidas para cada lección y término.
+5. Crear el video/animación de portada realista de buque y olas; actualmente la portada es estática.
+6. Añadir o verificar ayudas de pronunciación para los términos; 619 de los 640 campos de pronunciación siguen vacíos. No se inventaron transcripciones fonéticas.
+7. Revisar línea por línea el vocabulario y las frases contra el manual SMCP original y las reglas aplicables; SMCP_REFERENCE_NOTES.txt es un resumen y el PDF completo no está incluido en el árbol actual del repositorio.
+8. Comprobar calidad pedagógica, distractores, puntuación, traducciones y comportamiento de cada una de las 128 lecciones en dispositivo.
+9. Ejecutar regresión final, actualizar changelog y producir el ZIP final con solo archivos necesarios.
+10. Mantener esta rama separada de main hasta completar pruebas y aprobación.
 
-PRUEBAS AUTOMÁTICAS EJECUTADAS EN ESTA ENTREGA
-- node --check de cada archivo JavaScript y del JavaScript inline extraído de index.html.
-- Parseo de los 16 módulos y comprobación de cantidades, índices de respuestas y campos requeridos.
-- Verificación de referencias locales de scripts, imágenes, iconos y manifest.
-- Verificación de las 44 rutas declaradas por el Service Worker: 34 recursos CORE y 10 escenas opcionales; 0 ausentes.
-- Verificación del identificador de caché v28 y de la ausencia de operaciones de borrado de localStorage en sw.js.
-- Comprobaciones de regresión para el cálculo de similitud, la recompensa única de quiz y la revisión online de speaking.
+REGLAS DE SEGURIDAD Y DATOS
+- No borrar ni reiniciar localStorage: oea_done, oea_stats, oea_reviews, oea_pending, oea_ship_parts_v1, claves de traducción, examen y recompensas.
+- La evaluación de voz por reconocimiento de navegador es transcripción, no análisis fonético.
+- LanguageTool/MyMemory y las revisiones de escritura/speaking dependen de internet.
+- La aplicación enseña inglés marítimo; no reemplaza SMS, órdenes del Capitán, procedimientos, manuales de equipos ni planes de emergencia.
 
-LÍMITES REALES
-La validación automática no equivale a una prueba completa en Chrome Android. No se certifican aquí el micrófono físico, los permisos del dispositivo, LanguageTool en vivo, MyMemory en vivo, instalación PWA ni el funcionamiento offline real después de publicar. Esas pruebas deben ejecutarse en el dominio final.
-
-OBSERVACIONES NO BLOQUEANTES
-- assessment-engine.js está cargado y expone renderOEASectionTests, pero la interfaz principal no invoca esa función; no se activa en esta entrega para evitar duplicar tests y alterar el flujo de estudio.
-- El control 85% se aplica a la parte objetiva. Las respuestas abiertas se validan por presencia y revisión gramatical online, no reciben puntuación semántica automática.
-- No se implementa ceremonia de graduación ni migración/normalización de datos de FASE 3.
-
-INSTALACIÓN
-Subir el paquete completo a la raíz del repositorio, conservando assets/ y js/. No insertar scripts manualmente ni borrar datos del sitio. Consultar INSTALACION.txt.
+Conclusión: el contenido tiene mejoras estáticas importantes, pero la auditoría global y la validación en dispositivo siguen abiertas. No declarar V4 comercialmente lista ni publicar a producción todavía.
