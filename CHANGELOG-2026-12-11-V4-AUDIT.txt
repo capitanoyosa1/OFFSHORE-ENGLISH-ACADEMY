@@ -2,35 +2,44 @@ OFFSHORE ENGLISH ACADEMY — V4 QUALITY AUDIT
 Date: 2026-12-11
 Branch: OEA-V4-UPDATE
 
-AUDIT STATUS
-This document records verified findings. It does not claim that the issues listed below have been fixed.
+IMPLEMENTED IN THIS AUDIT PASS
+- Corrected the assessment engine so answer options are shuffled deterministically while the correct answer and explanation remain attached to the option.
+- Versioned section-test storage to oea_section_tests_v2 so old scores cannot silently satisfy the refreshed assessments.
+- Kept four section gates: Vocabulary, Dialogue, Reading and Grammar. Each lesson generates five questions per section and requires at least 80% in each.
+- Preserved the comprehensive exam gate at 85%, the online Writing and Speaking review requirements, and the manual lesson-completion confirmation.
+- Replaced repeated lesson vocabulary entries so all 640 lesson terms are unique across the 128 lessons.
+- Replaced repeated module glossary terms so all 240 module glossary terms are unique and do not duplicate lesson terms.
+- Rewrote repeated vocabulary examples and practical phrases. The 640 lesson examples and 512 English phrases are now unique in the audited data.
+- Reworked the repeated dialogue content into lesson-specific operational conversations, including a dedicated Master-interview dialogue sequence. All 848 dialogue lines are unique in the current audit.
+- Corrected repeated reading and grammar question wording.
+- Added lesson-specific SMCP guidance to all 128 lessons. The notes distinguish standardized maritime communication from ordinary internal English and original teaching examples.
+- Expanded SMCP_REFERENCE_NOTES.txt and linked it from the in-app SMCP section.
+- Added SMCP_REFERENCE_NOTES.txt to the service-worker core cache for offline access.
+- Updated the service-worker cache identifier to oea-course-v4-section-tests-randomized-smcp-3.
 
-VERIFIED STRUCTURE
-- 16 course-data files are present.
-- 16 modules and 128 lessons were parsed successfully.
-- The lesson renderer calls window.renderOEASectionTests(mi,li).
-- The section assessment engine defines Vocabulary, Dialogue, Reading and Grammar tests.
-- Each section is designed for five questions and an 80% pass mark.
-- The lesson completion handler requires all four section tests, completed online Writing and Speaking reviews, and explicit user confirmation.
-- The comprehensive exam approval gate requires 85%.
-- The exam exit control discards the current unfinished attempt and returns to lesson material.
+SECOND AUDIT — VERIFIED RESULTS
+- 16 modules and 128 lessons parse successfully.
+- Lesson vocabulary: 640 entries, 640 unique English terms and 640 unique Spanish meanings.
+- Lesson vocabulary examples: 640 entries, no exact duplicates.
+- Module glossary: 240 entries, no repeated terms and no overlap with lesson vocabulary.
+- Practical phrases: 512 entries, no exact duplicates.
+- Dialogue: 848 lines, no exact duplicates.
+- Reading question bank: 464 questions, no repeated question wording.
+- Grammar question bank: 477 questions, no repeated question wording.
+- SMCP notes: 128 notes, 128 distinct texts, none missing.
+- Assessment simulation: all 128 lessons produce five questions in each of the four section tests; no malformed questions or missing correct-answer keys were found.
+- Correct-answer positions are distributed across the available options rather than always appearing first.
+- JavaScript syntax compilation passed for all 16 course-data files, index inline scripts, assessment-engine.js, oea-update.js and sw.js.
+- The in-app SMCP reference link and offline cache entry are present.
 
-CONTENT QUALITY FINDINGS
-- 640 vocabulary entries were found, representing 411 distinct English terms; 219 terms recur in more than one lesson.
-- Repeated dialogue lines, phrases and vocabulary examples were found across lessons.
-- 128 SMCP notes exist, but only six distinct note texts were found; the note repeated across many lessons is generic and is not a sufficient lesson-specific SMCP reference.
-- The source reading and grammar question banks have the correct answer in the first option throughout the audited set. This creates a predictable answer-position pattern.
-- The audit identified repeated question wording and generic dialogue content.
+REMAINING RELEASE VALIDATION
+This audit verifies source structure, duplicate checks, assessment generation and JavaScript syntax. It is not a full browser/device acceptance test. Before calling V4 release-ready, still perform:
+1. Open and complete representative lessons from every module on desktop and Android, including all four section tests and the comprehensive exam.
+2. Test the exam exit/reset, progress persistence, module unlocking, rewards and manual completion after refresh and offline/online transitions.
+3. Test actual audio playback, icon-only speaker controls, microphone permission, speech recognition and online Writing/Speaking review services.
+4. Inspect all instructor scenes, images and term-to-image matching on a real device; verify no missing assets, broken paths or repeated/mismatched photos.
+5. Review the pedagogical accuracy and distractor quality of all reading and grammar questions against each lesson's actual reading and grammar focus. Automated structural checks cannot certify every answer's instructional validity.
+6. Verify the deployed GitHub Pages build after the final merge/deployment.
 
-REQUIRED CORRECTIONS BEFORE V4 RELEASE
-1. Randomize answer positions deterministically per question while preserving answer keys and explanations. Add tests proving the correct answer is not always option one.
-2. Build five valid, lesson-specific questions per section. Distractors must be plausible and unambiguous; reading questions must be answerable from the supplied reading; dialogue questions must use actual roles and lines; grammar questions must test the stated rule in context.
-3. Remove cross-lesson repetition where it is not pedagogically intentional. Keep essential standard phrases where repetition is appropriate for mastery, but label and contextualize them.
-4. Replace generic SMCP notes with accurate, lesson-specific guidance. Clearly distinguish official IMO SMCP wording from original teaching examples. Never invent a phrase and label it official SMCP.
-5. Review lesson objective, reading, dialogue, vocabulary, grammar, speaking and writing alignment for all 128 lessons.
-6. Audit media mapping, audio controls, translation display, instructor behavior, offline handling, final-exam exit/reset, progression, score persistence and ship-part rewards.
-7. Increment the service-worker cache version after code changes.
-8. Run syntax checks and functional regression tests on the final branch; verify the published PWA loads the intended version.
-
-RELEASE RULE
-Do not describe V4 as complete and do not create a final release ZIP until all corrections are committed to OEA-V4-UPDATE, the full audit has been repeated successfully, and the ZIP contains only the necessary changed/new files.
+RELEASE STATUS
+The changes are committed to OEA-V4-UPDATE. The main branch has not been intentionally modified. This is an improved audited working branch, not yet a certified launch-ready release. Do not create or publish the final ZIP until the remaining acceptance tests pass and the exact release file set has been verified.
