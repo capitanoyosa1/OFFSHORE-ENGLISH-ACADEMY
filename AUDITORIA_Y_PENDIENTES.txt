@@ -52,3 +52,20 @@ OBSERVACIONES NO BLOQUEANTES
 
 INSTALACIÓN
 Subir el paquete completo a la raíz del repositorio, conservando assets/ y js/. No insertar scripts manualmente ni borrar datos del sitio. Consultar INSTALACION.txt.
+
+
+V4 FOLLOW-UP — 11 DECEMBER 2026
+CHANGES VERIFIED IN REPOSITORY
+- assessment-engine.js is now invoked from renderLesson() for every lesson.
+- Four independent section tests are rendered: Vocabulary, Dialogue, Reading and Grammar; each contains five questions.
+- Each section requires at least 80%; results are saved under oea_section_tests_v1 and may be retaken.
+- Manual completion is blocked until all four section tests pass and writing/speaking reviews are marked done.
+- The review gate reports live status; Service Worker cache was bumped to oea-course-v4-assessment-mastery-1.
+- Confirmed on branch OEA-V4-UPDATE. No changes were made to main.
+
+REMAINING AUDIT WORK — NOT YET CERTIFIED
+- Remove unnecessary repeated vocabulary and expressions across the 128 lessons while retaining deliberate safety-critical SMCP revision.
+- Review all 128 lesson examples, dialogues, translations, image associations and grammar explanations for accuracy and depth.
+- Verify every audio control and instructor state on a real Android browser.
+- Verify the cover contrast, full lesson/term imagery, PWA install/update and offline flows.
+- Run JavaScript syntax checks and full browser regression tests after the remaining edits. Automated repository inspection is not a substitute for device testing.
