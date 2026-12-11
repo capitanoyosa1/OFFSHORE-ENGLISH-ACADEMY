@@ -245,3 +245,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Verified Listen/Repeat control routing, English TTS voice selection, chunking, cancel/stop/end/error status, and instructor bubble show/hide wiring.
 - Confirmed term-audio mode is flagged and hides the static instructor card. Remaining gap: term playback bubble still shows generic/instructor imagery; repo does not contain per-term image assets. Kept this item open rather than claiming completion.
 - Section 4 partial; point 7 advanced 40% → 41%. Source-only; Android TTS/microphone not device-tested. Cache key remains oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-11 — POINT 7 SECTION 5: CORE ASSET / CACHE COVERAGE
+- Scanned core runtime asset references (index.html, oea-update.js, assessment-engine.js, scene enhancer) against Git tree and Service Worker precache. 38 unique assets: zero missing files, zero uncached references.
+- This does not cover individual per-term imagery (still absent) or device decoding/offline acceptance. Section 5 complete for core assets; point 7 advanced 41% → 43%. Cache key oea-course-v4-audit-repair-20261211ap. Production main/Pages untouched; no final ZIP generated.
