@@ -833,3 +833,11 @@ POINT 6 — RANK ECONOMY FEASIBILITY CHECK — 2026-12-11 23:02 UTC
 - Calculated maximum configured points: 128 manual lesson completions × 20 = 2,560; 384 quiz answers × 6 = 2,304; total maximum = 4,864.
 - The 21 configured career ranks require 21 × 200 = 4,200 points. Therefore, all 21 ranks are mathematically reachable if the learner completes the course and earns at least 1,640 quiz points (about 71.2% of the 2,304 available quiz points); the rank ladder is not capped below its final level.
 - This is a course-data and points-formula feasibility calculation, not evidence that every rank is earned in a real user session.
+
+
+POINT 5 — CACHE RELEASE AFTER POINT 6 SOURCE FIXES — 2026-12-11 23:03 UTC
+- Because index.html and oea-update.js changed during Point 6 storage hardening, the Service Worker cache generation was advanced from ...p to oea-course-v4-audit-repair-20261211q. This is required so installed clients request the revised app shell and progression logic.
+- Updated README.txt to the exact same cache identifier.
+- Re-fetched sw.js, README.txt, index.html and oea-update.js. Confirmed Service Worker and README cache keys match exactly and the changed JavaScript sources parse successfully.
+- Commits: sw.js 9c14c6c7723a1a518b6feda1715b0dd56da18388; README.txt 70d84ff55d51bd4c1cea3262cbb685768910c64e.
+- This is release-source verification only; browser update activation and reload still require Chrome/Android.
