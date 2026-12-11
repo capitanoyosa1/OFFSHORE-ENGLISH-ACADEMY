@@ -1,110 +1,65 @@
 OFFSHORE ENGLISH ACADEMY
+V4 AUDIT REPAIR — WORKING BRANCH
 
-SMCP / PROGRESSIVE MARITIME ENGLISH
+COURSE STRUCTURE
+- 16 progressive modules and 128 lessons.
+- 640 distinct lesson vocabulary terms (five per lesson).
+- 512 lesson-specific operational phrases with Spanish support.
+- 128 distinct reading passages and 128 lesson dialogues.
+- 128 progressive grammar focuses.
+- Five grammar assessment questions per lesson (640 total).
+- Three reading comprehension questions per lesson (384 total).
+- Six-turn operational dialogues and five speaking prompts per lesson.
+- Lesson writing tasks and a comprehensive examination for every lesson.
+- Final Master interview module focused on offshore command and operations.
 
-TRAIN. COMMUNICATE. LEAD. BE READY.
+LEARNING METHOD
+English is the primary learning language. Spanish support is optional by section and individual word. The course develops practical maritime English, not seamanship or a substitute for operational training.
+The supplied SMCP reference notes guide standard communication practice. Lesson-specific phrases and examples are original teaching material unless explicitly identified as SMCP wording.
 
-COURSE CONTENTS
+ASSESSMENT
+Five section tests are active in each lesson:
+1. Vocabulary — five questions.
+2. Listening — five questions with audio.
+3. Dialogue — up to six speaker-identification questions.
+4. Reading — three comprehension questions.
+5. Grammar — five lesson-specific questions.
 
-- 16 progressive training modules.
-- 128 practical maritime and offshore lessons.
-- 315 distinct lesson vocabulary terms.
-- Five new vocabulary terms per lesson.
-- 128 different practical grammar focuses.
-- Six-turn operational dialogues.
-- Vocabulary, grammar, reading, speaking and writing practice.
-- Comprehensive examinations for every lesson.
-- Final Master interview assessment focused on offshore operations in Saudi Arabia.
+Each section requires at least 80%. The comprehensive examination also requires all dialogue turns, a final spoken report and five written responses. The objective score is checked against an 85% pass mark. Writing and speaking transcript reviews depend on an online language service; speech recognition is not phonetic pronunciation scoring. The learner manually marks a lesson complete only after the required gates are satisfied.
 
-TEACHING METHOD
+AUDIO AND INSTRUCTOR
+- English text-to-speech is available for lesson text and phrases.
+- STOP cancels playback and hides the speaking bubble.
+- The virtual instructor changes pose during normal phrase playback.
+- Vocabulary-term playback hides the instructor portrait and shows a topic-matched maritime scene. This is category-level imagery, not a unique photograph for every term.
+- Microphone recognition requires a supported browser, permission and internet connection.
 
-Training follows the IMO Standard Marine Communication Phrases (SMCP) as a communication reference.
+IMAGES
+- The 16 module cards use 16 distinct existing image assets selected to match module subjects.
+- Topic scene images are available for bridge, radio, engine, DP, deck, safety, platform, listening and technical content.
+- Unique photographs for every lesson and every vocabulary term are not yet complete.
+- The cover remains a static ship image; the requested looping vessel-and-waves video is still pending.
 
-Priority is given to practical onboard English:
+OFFLINE / PWA
+- The service worker caches the app shell, 16 course-data files, assessment engine, update script, instructor resources, module-card images, icons and manifest.
+- Offline study and locally saved progress are intended to remain available after a successful online installation.
+- Writing/speaking reviews and speech recognition require internet. Offline submissions remain pending until reviewed online.
+- TTS offline availability depends on the English voice installed in the device's Android Text-to-speech engine.
+- Cache key: oea-course-v4-audit-repair-20261211l.
 
-- Bridge and watchkeeping communication.
-- Chief Officer and Master responsibilities.
-- Offshore platform and PSV operations.
-- DP operations and communications.
-- Cargo handling, loading and securing.
-- Safety, firefighting and emergency response.
-- Engine Department coordination.
-- VHF, VTS and operational reporting.
-
-Grammar is introduced progressively and selected according to its practical value in maritime communication.
-
-LANGUAGE SUPPORT
-
-- English is the primary learning language.
-- Optional Spanish translation is available by section.
-- Individual English words can display Spanish meanings.
-- Available translations are cached for offline consultation.
-
-AUDIO AND SPEAKING
-
-- English text-to-speech playback.
-- Microphone practice using browser speech recognition.
-- Spoken transcript comparison with target phrases.
-- Speaking and writing responses can be reviewed online.
-
-Important: Speech recognition is not phonetic pronunciation analysis. It cannot certify accent quality or identify every incorrectly pronounced sound.
-
-WRITING AND GRAMMAR REVIEW
-
-Writing responses and new speaking submissions are checked online through LanguageTool.
-
-The review provides grammar and spelling feedback, suggestions and explanations. A failed or unavailable online review remains pending and does not unlock lesson completion.
-
-When offline, submissions are saved as pending. Online review is required before lesson completion.
-
-COMPREHENSIVE EXAMINATIONS
-
-Each lesson includes an integrated assessment covering:
-
-1. Vocabulary.
-2. Grammar.
-3. Operational dialogue.
-4. Reading comprehension.
-5. Speaking.
-6. Writing.
-
-The final lesson includes a cumulative Master interview assessment.
-
-PROGRESS AND COMPLETION
-
-Opening a lesson does not automatically mark it complete.
-
-The student must:
-
-- Complete the required online writing and speaking reviews.
-- Submit the required examination.
-- Confirm understanding.
-- Manually mark the lesson as completed.
-
-Existing local progress and points are preserved.
+IMPORTANT LIMITS
+This is an audit-repair branch, not a production release or a claim of commercial launch readiness. No full Android/browser end-to-end test has been completed in this turn. Exact per-lesson/per-term imagery, the cover video, pronunciation guidance for most terms, live offline behavior and final SMCP/manual cross-check remain open.
 
 TECHNICAL FILES
+- index.html — application interface and lesson rendering.
+- assessment-engine.js — active section-test generator.
+- oea-update.js — instructor, progression, ship rewards and exam-exit support.
+- js/oea-scene-enhancer.js — topic scene selection for the speaking bubble.
+- sw.js — PWA service worker and offline cache.
+- course-data1.js through course-data16.js — course content.
+- manifest.webmanifest — installable PWA configuration.
+- SMCP_REFERENCE_NOTES.txt — notes summarising the reference manual used in course design.
+- V4-AUDIT-CHECKPOINT-2026-12-11.txt — detailed recovery log and pending work.
 
-- "index.html": Main application and learning interface.
-- "assessment-engine.js": Additional assessment helper file; not currently confirmed as integrated into the active lesson assessment workflow.
-- "sw.js": Service worker and offline application cache.
-- "manifest.webmanifest": Installable PWA configuration.
-- "course-data1.js" through "course-data16.js": Training content.
-- "assets/": Images and application resources.
-- "SMCP_REFERENCE_NOTES.txt": SMCP reference notes.
-- "CHANGELOG-2026-12-09.txt": Update history.
-
-INSTALLATION AND UPDATE
-
-1. Open the GitHub Pages application using Chrome.
-2. Allow the application to finish loading.
-3. Refresh after a new deployment.
-4. Do not clear browser site data if you want to preserve progress, saved reviews and translations.
-
-OPERATIONAL DISCLAIMER
-
-This is an English-language training application.
-
-SMCP phrases do not replace the vessel Safety Management System (SMS), Master's orders, company procedures, equipment manuals, emergency plans, COLREGs, ITU radio procedures or applicable regulations.
-
-Never use a language exercise as an operational instruction.
+INSTALLATION
+Deploy the complete package to the configured GitHub Pages branch only after final approval and testing. Do not insert duplicate scripts manually. Do not clear site data if existing progress, points, reviews or translations must be preserved.
