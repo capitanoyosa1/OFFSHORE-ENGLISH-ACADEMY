@@ -816,3 +816,13 @@ POINT 6 — PROGRESSION / ACHIEVEMENT STORAGE HARDENING — 2026-12-11 23:00 UTC
 - Controlled tests using the exact extracted ship-part storage functions passed: valid entries [0,1,1,-1,16,"2",null] normalize to [0,1]; setParts normalizes duplicates/out-of-range values to [2,3]; malformed JSON returns []; quota/security write failure returns false without throwing.
 - Recompiled the two inline index.html scripts and current oea-update.js, sw.js, assessment-engine.js and js/oea-scene-enhancer.js with V8 syntax checks: all passed.
 - Point 6 provisional progress raised from 90% to 92%. Remaining: test on a real browser/Android the complete lesson gate, exam exit/reset, duplicate-completion prevention, points persistence, rank display, ship-part display, module locks and recovery under actual device storage failure/corruption. Point 7 remains paused until points 4–6 are closed. No production main or GitHub Pages changes; no ZIP generated.
+
+
+POINT 6 — QUIZ REWARD LEDGER / DUPLICATE-AWARD FIX — 2026-12-11 23:01 UTC
+- Further review of the points economy found quiz rewards were saved in a separate oea_quiz_awarded_v1 key after the points write. If that second write failed, a learner could repeat the quiz and receive duplicate points; if the points write failed, the UI could still proceed as though the reward was saved.
+- Updated gradeQuiz() to store the quiz award ledger in the same oea_stats record as the points total (quizAwards array), so points and the anti-duplicate marker are committed together in one localStorage write. Existing oea_quiz_awarded_v1 records remain checked for backward compatibility; writing that legacy key is best-effort only.
+- If the points/ledger write fails, the quiz reports that points were not saved and does not record an award, allowing a later retry without falsely claiming success.
+- Commit: d24b52fdf48a375e784df9dbc89531e5a6a72cf3.
+- Re-fetched all changed sources and re-ran V8 syntax checks: both index.html inline scripts, oea-update.js, sw.js, assessment-engine.js and js/oea-scene-enhancer.js all passed.
+- Executed the exact extracted reward block in a controlled storage harness: first reward changed points 10→28 and recorded lesson key 0-1; second execution for the same lesson left points at 28; simulated failed stats persistence did not add the lesson to quizAwards or increase points. All checks passed.
+- Point 6 provisional progress raised from 92% to 93%. Remaining: real browser/Android tests of lesson completion, exam exit/reset, duplicate quiz and completion rewards, rank/ship display, sequential locks, and actual localStorage corruption/quota behavior. Point 5 still awaits live Android/Chrome checks; Point 7 remains paused. Production main/Pages untouched; no ZIP generated.
