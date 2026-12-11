@@ -1229,3 +1229,8 @@ POINT 7 — LESSON INSTRUCTOR VISIBILITY RESTORED — 2026-12-11 23:46 UTC
 - Updated README to describe the persistent lesson instructor panel. Commits: oea-update.js 62e46a40e0fca21566adca5aa428795e1019a8c8; SW cache 681f91c67fd935736f4738ead3028d75b97debec; README cache alignment 668c8fd2f92c74619ec43e19c1099d02b56709a5; instructor documentation 7dfd8a80401cb0ca3d6c0ac7c1f6af3d10267f82.
 - Current cache key: oea-course-v4-audit-repair-20261211at.
 - Point 7 advances provisionally from 39% to 40%. Points 5 and 6 remain 100% source/code audit complete; actual Android/Chrome visual and audio acceptance remains external. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — FINAL COURSE-DATA / DOCUMENTATION CROSS-CHECK — 2026-12-11 23:48 UTC
+- Recounted all 128 lesson records directly from the 16 course-data files: 640 vocabulary terms, 512 operational phrases, 128 reading passages, 640 comprehension questions, 640 grammar questions and 640 speaking prompts. Lesson dialogue data contains 771 lines; three Module 1 lessons contain seven lines while the remaining lessons contain six. Comprehensive exam dialogue_turns remain six per lesson.
+- Updated README to accurately describe six- or seven-line lesson dialogues instead of claiming every lesson dialogue has exactly six lines. The active Dialogue assessment still generates five audio-sequence questions per lesson from the first five transitions; all 128 lessons passed that generation check.
+- Point 7 advances provisionally from 40% to 41%. Points 5 and 6 remain 100% source/code audit complete; actual Android/Chrome acceptance remains external. Current cache key remains oea-course-v4-audit-repair-20261211at. Production main/Pages untouched; no final ZIP generated.
