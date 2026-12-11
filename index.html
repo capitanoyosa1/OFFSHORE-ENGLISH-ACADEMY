@@ -88,7 +88,7 @@ function spanishHelpHTML(){
     return '<h3>Ayuda para el diálogo</h3><p>Para ver la traducción completa al español, utiliza el botón “Ver traducción de esta sección”. También puedes tocar una palabra individual en inglés para consultar su significado. Después practica el diálogo sin mirar la traducción.</p>';
   }
   if(active==='listening'){
-    return '<h3>Comprensión auditiva</h3><p>Escucha el pasaje completo antes de responder. No leas la traducción mientras haces la prueba. Concéntrate en nombres, números, ubicaciones, estado actual y acción requerida. Puedes reproducir el audio nuevamente y después revisar la explicación de cada respuesta.</p>';
+    return '<h3>Comprensión auditiva</h3><p>Escucha cada intervención antes de responder. Identifica quién habla y reconoce el propósito de la comunicación. Puedes reproducir el audio nuevamente y después revisar la explicación de cada respuesta.</p>';
   }
   if(active==='reading'){
     return '<h3>Comprensión de lectura · explicación en español</h3><p>Durante '+safeTopic+', el primer oficial mantiene una comunicación breve, objetiva y profesional. Identifica el estado actual, informa cualquier limitación, confirma quién es responsable y repite la información crítica cuando sea necesario. Si algún dato no está confirmado, lo comunica en lugar de adivinar. Todas las acciones deben ajustarse al SMS del buque, las órdenes del capitán y los procedimientos de la compañía.</p><p>Al responder, identifica quién recibe el informe, qué hacer cuando una información no está clara y qué procedimientos deben cumplirse.</p>';
@@ -228,7 +228,7 @@ function startComprehensiveExam(){
  const listening=dialogueLines.slice(0,5).map((line,i)=>{
   const correct=String(line[0]||'Speaker');
   const options=[...new Set([correct,...speakers,...fallback].filter(x=>x!==correct))].slice(0,3);
-  return shuffleExamQuestion({q:'Listen to the dialogue line. Who is speaking?',listenText:String(line[1]||''),opts:[correct,...options],a:0,why:'This line is spoken by '+correct+'.'},seed+300+i);
+  return shuffleExamQuestion({q:'In “'+COURSE_MODULES[mi].lessons[li].title+'”, who is speaking in listening item '+(i+1)+'?',listenText:String(line[1]||''),opts:[correct,...options],a:0,why:'This line is spoken by '+correct+'.'},seed+300+i);
  });
  window.currentExamData={vocab,grammar,listening,reading};
  examMode=true;
@@ -243,7 +243,7 @@ function startComprehensiveExam(){
  const html=`<div class="exam-mode-note"><b>Exam active:</b> study tabs and lesson notes are hidden. Complete all seven sections. The objective sections require at least 85% to pass.</div>
  <section class="exam-section"><h4>1 · Vocabulary</h4>${vocab.map((q,i)=>examQuestionHTML(q,'ev'+i,i)).join('')}</section>
  <section class="exam-section"><h4>2 · Grammar</h4>${grammar.map((q,i)=>examQuestionHTML(q,'eg'+i,i)).join('')}</section>
- <section class="exam-section"><h4>3 · Listening comprehension</h4><p>Listen to each dialogue line and identify the speaker. You may replay the audio before answering.</p>${listening.map((q,i)=>examQuestionHTML(q,'el'+i,i)).join('')}</section>
+ <section class="exam-section"><h4>3 · Listening · Identify the speaker</h4><p>Listen to each dialogue item and identify the speaker. You may replay the audio before answering.</p>${listening.map((q,i)=>examQuestionHTML(q,'el'+i,i)).join('')}</section>
  <section class="exam-section"><h4>4 · Dialogue · Respond as Chief Officer / Master</h4><p>Speak at least five times. Each answer should be a complete, operationally useful response. Use the microphone or type the transcript.</p>${(exam.dialogue_turns||[]).map((q,i)=>`<div class="exam-turn"><b>Turn ${i+1}:</b> ${tapWords(q)}<textarea class="exam-input" id="examSpeak${i}" placeholder="Your spoken response in English..."></textarea><button class="action" type="button" data-exam-mic="${i}">🎙 Speak this response</button><span class="practice-note" id="examMicNote${i}"></span></div>`).join('')}</section>
  <section class="exam-section"><h4>5 · Reading comprehension</h4>${reading.map((q,i)=>examQuestionHTML(q,'er'+i,i)).join('')}</section>
  <section class="exam-section"><h4>6 · Speaking / operational response</h4><p>Give one final 30–60 second report to the Master. Include the facts, action taken, current status and next step.</p><textarea id="examFinalSpeaking" class="exam-input" placeholder="Final spoken report transcript..."></textarea><button class="action" type="button" id="examFinalMic">🎙 Record final report</button><span class="practice-note" id="examFinalMicNote"></span></section>
