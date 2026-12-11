@@ -250,3 +250,9 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-11 — POINT 7 SECTION 5: CORE ASSET / CACHE COVERAGE
 - Scanned core runtime asset references (index.html, oea-update.js, assessment-engine.js, scene enhancer) against Git tree and Service Worker precache. 38 unique assets: zero missing files, zero uncached references.
 - This does not cover individual per-term imagery (still absent) or device decoding/offline acceptance. Section 5 complete for core assets; point 7 advanced 41% → 43%. Cache key oea-course-v4-audit-repair-20261211ap. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-11 — POINT 7 SECTION 6: SECTION-TEST GENERATION / MASTERY TRACKING
+- Verified five generated tests per lesson (Vocabulary, Listening, Dialogue, Reading, Grammar) and lesson-scoped storage/gate keys. All 128 lessons have five vocabulary terms, >=6 dialogue lines and >=5 comprehension questions.
+- Validated all 128 lessons' dialogue row structures and comprehension answer keys: no malformed rows/options/indices. 25 generated section questions per lesson / 3,200 total.
+- Verified weak-item mastery requires two consecutive correct retest answers after an error; failed saves do not refresh the gate as passed. Source/data checks only; no UI/device retest performed. Per-term imagery remains open. Section 6 complete; point 7 advanced 43% → 45%. Cache key oea-course-v4-audit-repair-20261211ap. Production main/Pages untouched; no final ZIP generated.
