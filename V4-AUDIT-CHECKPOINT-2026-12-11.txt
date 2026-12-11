@@ -1028,3 +1028,12 @@ POINT 7 — EXIT EXAM / DISCARD ATTEMPT INTEGRATION CHECK — 2026-12-11 23:28 U
 - Source-level checks passed for insertion trigger, button ID, delegated click route, confirmation, in-progress answer clearing, navigation restoration, and preservation of persistent records (no localStorage remove/clear call in exitExam()).
 - This is static source integration only; actual click/confirmation behavior still requires Chrome Android/browser acceptance testing.
 - Point 7 advances provisionally from 22% to 24%. Point 5 remains 100% source/code audit complete; Point 6 remains 100% source/integration audit complete. Their external Android/Chrome tests remain outstanding. Production main and GitHub Pages remain untouched; no final ZIP generated.
+
+POINT 7 — COMPREHENSIVE EXAM ANTI-TRANSLATION / ATTEMPT RESET — 2026-12-11 23:31 UTC
+- Found a bypass in the final exam: question text, answer options and dialogue prompts were rendered with tapWords(), allowing inline English-to-Spanish word translation while the exam was active. This contradicted the agreed no-cheating exam behavior.
+- Replaced tapWords() with escapeHTML() in the comprehensive exam renderer for objective questions, answer options and dialogue prompts. Audio playback remains available; study tabs and translation tools remain hidden. Writing prompts were already rendered as escaped plain text.
+- Confirmed the exam exit control clears the active exam DOM, resets currentExamData, exits exam mode and returns to lesson study without deleting previously saved scores or completed progress.
+- Seven source checks passed: exam question/option escaping, no tapWords in exam renderer, dialogue prompt escaping, exit reset, hidden study tabs/completion panel, term-audio class on listening controls, and cache alignment. Updated index inline scripts and supporting JS sources compile successfully.
+- Commits: index exam translation lock 3035a036c2c5055a57079279f7d050cc19618d99; SW cache 7fe099ec6fd8741184721cd2436c09a2f47e4a3b; README fb9849ee9817fe43badf8b2e16588c6b4ccfc2b3.
+- Current cache key: oea-course-v4-audit-repair-20261211ah.
+- Point 7 advances provisionally from 24% to 26%. Points 5 and 6 remain 100% source/code audit complete; actual Android/Chrome acceptance remains outstanding. Production main/Pages untouched; no final ZIP generated.
