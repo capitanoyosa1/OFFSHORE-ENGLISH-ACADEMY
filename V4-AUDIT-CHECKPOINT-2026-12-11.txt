@@ -222,3 +222,12 @@ DETAILED CONTENT REPAIR — MODULE 7 (EMERGENCY COMMUNICATION) — 2026-12-11
 - Re-fetched and parsed course-data7.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"examReadingAligned":true}.
 - Commit: 34e2b30041a18996bd60671656099f9a4cc81dde.
 - Continue with Module 8. Module 7 dialogues, writing/speaking tasks, grammar depth and device/runtime behavior remain in the broader audit.
+
+
+DETAILED CONTENT REPAIR — MODULE 8 (DECK, CARGO & WORKSITE CONTROL) — 2026-12-11
+- Rewrote all eight readings for deck inspection/LSA checks, cargo manifest reconciliation, crane defects, rigging gear, lift planning, cargo securing, permit-to-work/hot-work control and deck defect reporting.
+- Replaced all 32 formulaic phrase entries with task-specific operational messages and Spanish translations.
+- Rebuilt 24 comprehension questions and synchronized the corresponding exam reading questions.
+- Re-fetched and parsed course-data8.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"examReadingAligned":true}.
+- Commit: b8777a1672a89027948873e76c17de8ac85e55cd.
+- Module 8 remains subject to dialogue/writing/speaking and grammar review, SMCP/manual cross-check, and runtime/device tests.
