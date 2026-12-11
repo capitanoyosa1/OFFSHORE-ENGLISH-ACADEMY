@@ -1215,3 +1215,10 @@ POINT 7 — WRITING/SPEAKING LANGUAGE ERROR HISTORY AND CLEAN-REVIEW MASTERY —
 - Commits: language tracker/index integration d3983f7e3a92db887fab1cdee3e8f90c84c6851f; offline sync a01326a0fc6e55374114f49dca396a17b759d667; summary markup 061dc0c6fe4b9c41773c094c55b9ec660c733c38; stable attempt IDs 8a4bb2ed869f0233ec332fb3f0acd95cf18d827d; queue ID propagation 4dc7a4810261fd8ae082a24fce6247e7a6fc325a; exam/instructor copy c4f8f120815a94d0c00ee409f45aeeacf9ea0461 / 327c8ab66ad5bfcff2c77d5ed0c126cb42e39446; README policy 8946908b2934bace4947a2458f1627e2def96d52; cache bump 40a673dccb0774698701fe361024b43c8d2fd428; pluralization copy 76d8dddfa47839de34676322bcb6d5dc0279661e / c82da63323f3fc75ed390ec08b5c81990033a88; final cache bump 067ec3ae20a4050f2c6d2c80be3fa5aff7a6c827.
 - Current cache key: oea-course-v4-audit-repair-20261211as.
 - Point 7 advances provisionally from 36% to 39%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 10: MODULE GLOSSARY COVERAGE / DUPLICATE CHECK — 2026-12-11 23:58 UTC
+- Parsed all 16 course-data module files and checked the module-level glossary arrays.
+- Every module contains exactly 15 glossary terms: 240 total. No duplicate glossary term was found within Modules 01–08 or Modules 09–16; cross-half Bloom membership check found no possible duplicate.
+- Scope is module-level glossary English terms only. This does not claim glossary-to-lesson vocabulary separation or image-per-term coverage; the latter remains an open media requirement.
+- Section 10 complete. Point 7 advances from 52% to 54%. Current cache key remains oea-course-v4-audit-repair-20261211as. Production main/Pages untouched; no final ZIP generated.
