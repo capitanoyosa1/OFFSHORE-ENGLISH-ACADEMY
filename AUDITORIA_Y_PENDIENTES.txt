@@ -94,3 +94,10 @@ PENDIENTE:
 - Se reforzó la aplicación de la gramática y la precisión de reportes de puente; los ejemplos didácticos se distinguen de las expresiones SMCP.
 - Verificación estática: 8/8 lecciones, 40/40 vocablos únicos, 32/32 frases únicas, 40/40 preguntas de quiz únicas; sin errores estructurales detectados en los bancos de preguntas revisados.
 - Pendiente: revisión experta final del contenido marítimo y pruebas en navegador/Android; continuar la reescritura de los módulos 02–16.
+
+
+11 DEC 2026 — REESCRITURA PEDAGÓGICA MÓDULO 02
+- Se reescribieron las ocho lecciones de Communication with the Crew con vocabulario específico, frases, diálogos, lecturas y práctica adaptada a asignación de tareas, EPP, supervisión, corrección de errores, toolbox talks, prohibiciones, operaciones simultáneas y confirmación de instrucciones.
+- Cada lección contiene cinco preguntas de comprensión y cinco de quiz, además de cinco preguntas en cada banco de gramática y lectura del examen.
+- Verificación estática: 40 términos de vocabulario únicos, 32 frases únicas y 40 preguntas de quiz únicas dentro del módulo; sin errores estructurales detectados.
+- Pendiente: revisión técnica final y pruebas en navegador/Android; continuar módulos 03–16.
