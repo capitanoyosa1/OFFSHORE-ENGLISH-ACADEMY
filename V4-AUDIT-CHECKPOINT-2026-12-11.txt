@@ -193,3 +193,13 @@ DETAILED CONTENT REPAIR — MODULE 4 (WORKSHOPS & TECHNICIANS) — 2026-12-11
 - Re-fetched and parsed course-data4.js after commit. Static checks: {"lessons":8,"uniqueReadings":8,"phrases":32,"uniquePhrases":32,"questions":24,"uniqueQuestions":24,"spanishTitleLeak":0,"readingsOver400":8,"grammarIntegrated":8}.
 - Commit: a6db9d887fab378ef3a2030146534c8d1c0c95dd.
 - Remaining quality work: review dialogue/writing/speaking tasks and grammar explanations for topic alignment and pedagogical depth; validate phraseology against SMCP reference notes; test runtime behavior separately.
+
+
+DETAILED CONTENT REPAIR — MODULE 5 (SHORE COMMUNICATION & LOGISTICS) — 2026-12-11
+- Rewrote all 8 lesson readings for operational ship/shore communication, noon reports, technical material requests, delay reporting, port-call logistics, meetings/action logs, professional email quality and follow-up/escalation.
+- Replaced all 32 generic phrase entries with specific operational messages and Spanish translations.
+- Rebuilt 24 comprehension questions and synchronized the matching exam reading questions.
+- Replaced the three grammar practice examples in each lesson with topic-relevant sentences.
+- Re-fetched and parsed course-data5.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"spanishTitleLeak":0,"examReadingAligned":true}.
+- Commit: d47a607b60b9714aa418fbf3031e44a21c2c0cf5.
+- Module 5 remains subject to dialogue/writing/speaking quality review, SMCP cross-check and runtime testing.
