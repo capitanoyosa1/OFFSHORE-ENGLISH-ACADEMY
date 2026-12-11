@@ -41,7 +41,8 @@
     panel.querySelectorAll('.section-test[data-test-id="'+id+'"]').forEach(n=>n.remove());
     if(!questions.length)return;
     const box=document.createElement('section');box.className='section-test panel';box.dataset.testId=id;
-    const listeningPassage=questions.find(q=>q.listenText)?.listenText||'';\n    box.innerHTML='<h3>Section test · '+esc(title)+'</h3><p class="muted">Answer all five questions. A score of 80% or higher is required. You may review and retake this test.</p>'+(listeningPassage?'<div class="listening-prompt"><b>Listen to the passage before answering. You may replay it.</b>'+listen(listeningPassage,'Play listening passage')+'</div>':'');
+    const listeningPassage=questions.find(q=>q.listenText)?.listenText||'';
+    box.innerHTML='<h3>Section test · '+esc(title)+'</h3><p class="muted">Answer all five questions. A score of 80% or higher is required. You may review and retake this test.</p>'+(listeningPassage?'<div class="listening-prompt"><b>Listen to the passage before answering. You may replay it.</b>'+listen(listeningPassage,'Play listening passage')+'</div>':'');
     questions.forEach((q,i)=>{
       const item=document.createElement('div');item.className='quizq';
       item.innerHTML='<b>'+ (i+1)+'. '+esc(q.q)+'</b>'+listen(q.q,'Listen to question');
