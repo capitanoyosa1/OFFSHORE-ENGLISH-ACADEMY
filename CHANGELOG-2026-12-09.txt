@@ -94,3 +94,9 @@ V4 UPDATE — 11 DECEMBER 2026
 - Reescritura de las ocho lecciones de Communication with the Platform, incluyendo llamadas VHF, aproximación, autorización, coordinación de carga, demoras, meteorología, mensajes de standby y cierre de operaciones.
 - Preguntas de comprensión y quiz contextualizadas y sin duplicados literales entre las lecciones.
 - Caché del Service Worker actualizada para publicar los módulos 01–03 revisados.
+
+
+11 DEC 2026 — MÓDULO 04 REESCRITO
+- Reescritura de las ocho lecciones de Workshops and Technicians, con lenguaje técnico de mantenimiento y coordinación con ingenieros y técnicos.
+- Evaluaciones específicas con cinco preguntas por lección; se eliminaron los duplicados literales dentro del módulo.
+- Caché del Service Worker actualizada para publicar los módulos 01–04 revisados.
