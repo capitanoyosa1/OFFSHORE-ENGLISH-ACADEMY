@@ -1169,3 +1169,12 @@ POINT 7 — SECTION 5: CORE VISUAL ASSET EXISTENCE AND OFFLINE CACHE COVERAGE �
 - Found 38 unique referenced image/media assets in those core runtime files. All 38 exist in the repository and all 38 are included in the current Service Worker cache lists; zero missing files and zero uncached references in this scan.
 - This covers core runtime assets only, not the still-missing individual maritime-term imagery requirement. It also confirms asset URL existence/cache inclusion, not successful image decoding or real offline display on Android.
 - Section 5 complete for core runtime assets. Point 7 advances from 41% to 43%. Current cache key: oea-course-v4-audit-repair-20261211ap. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 6: FIVE-SECTION TEST GENERATION AND MASTERY TRACKING — 2026-12-11 23:50 UTC
+- Audited assessment-engine.js generation paths: Vocabulary, Listening, Dialogue, Reading and Grammar tests are inserted into their intended lesson panels; each uses the same lesson-scoped storage key read by the completion gate.
+- Rechecked all 128 lessons' source data: each has five vocabulary terms, at least six dialogue lines and at least five comprehension questions, enabling five generated questions for each of the five sections (25 per lesson / 3,200 generated section questions across the course).
+- Scanned all 128 lessons' dialogue rows and first five comprehension questions: all dialogue entries have speaker/text pairs; all comprehension questions have valid question text, distinct options and a valid correct-answer index. No malformed entries found.
+- Verified mastery tracking records incorrect responses, resets streak on another error, and marks a previously weak item mastered only after two consecutive correct retest answers. The test displays unresolved weak points and refreshes the review gate only after successful score persistence.
+- Source/data validation only; no browser-driven retest UI or accessibility test performed. Per-term image playback remains open from Section 4.
+- Section 6 complete. Point 7 advances from 43% to 45%. Current cache key: oea-course-v4-audit-repair-20261211ap. Production main/Pages untouched; no final ZIP generated.
