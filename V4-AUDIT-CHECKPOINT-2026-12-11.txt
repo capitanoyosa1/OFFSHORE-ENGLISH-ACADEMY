@@ -699,3 +699,9 @@ POINT 5 — RETRY OF SUBMISSIONS ARRIVING DURING SYNC — 2026-12-11
 - Added a bounded follow-up pass only when the queue contains a record that was not part of the just-finished snapshot. Failed records from the original pass are not immediately looped, avoiding an endless retry loop; newly arrived records receive one processing pass.
 - Commit: index.html 662797145f226fffdced6579f07657bb70bb32c4.
 - Verification pending: re-fetch and check the follow-up condition and all prior concurrency guards. This remains static source verification only.
+
+POINT 5 — SOURCE SYNTAX AND CACHE PATH VERIFICATION — 2026-12-11
+- Re-fetched and parsed the current JavaScript sources in a V8 syntax-only check: index.html inline application script, sw.js, assessment-engine.js, oea-update.js, js/oea-scene-enhancer.js and course-data1.js through course-data16.js. All 21 sources parsed successfully with no syntax errors.
+- Separately compared the Service Worker paths with the recursive Git tree: all 16 module photo paths are present and unique; all 16 course-data files exist; all 10 optional scene paths exist; all fixed literal CORE asset paths exist.
+- This confirms source syntax and repository path integrity only. It does not prove successful installation, browser execution, API availability, offline caching, or Android behavior.
+- Point 5 provisional progress raised to 70%. Remaining: install/update PWA in a real browser/Android; cold offline launch; check all 16 modules and assets actually load offline; verify queued writing/speaking retry under success, failure and interruption; confirm progress/reviews/translations survive reload and service-worker update.
