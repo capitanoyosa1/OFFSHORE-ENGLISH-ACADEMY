@@ -428,3 +428,11 @@ DETAILED CONTENT REPAIR — MODULE 11 (PSV AND OFFSHORE OPERATIONS) — 2026-12-
 - Final checks: 40 unique comprehension questions, 24 unique quiz questions and exam reading bank matches lesson comprehension.
 - Commits: 06bf0287630c6ecda10135c779364685416a8610; c7db0dae353ab57196f033ca34d22e61f298752b.
 - Existing dialogue/model content remains subject to the next full semantic review. Continue Module 12. No production main or GitHub Pages changes.
+
+DETAILED CONTENT REPAIR — MODULE 12 (FAST CREW BOAT AND PERSONNEL TRANSPORT) — 2026-12-11
+- Rewrote all eight passenger/crew-transfer dialogues, dialogue tasks, model announcements and writing tasks for briefing, embarkation, disembarkation, accountability, crew transfer, weather limits, passenger directions and arrival close-out.
+- Replaced the repeated generic dialogue/model-answer pattern: 8 unique dialogues, 48 unique dialogue lines, 8 unique model answers and 8 unique tasks.
+- Expanded each lesson to five comprehension questions using the lesson reading, synchronized the exam reading bank and replaced generic quiz templates.
+- Static checks: 40 unique comprehension questions, 24 unique quiz questions; exam reading bank aligned.
+- Commits: 242ea4a5d93e7270cf50efe531aa0d907e6203f4; 2ad7e0db0524543cf05046bb6e9a3943d089d0e9.
+- Continue Module 13. No production main or GitHub Pages changes.
