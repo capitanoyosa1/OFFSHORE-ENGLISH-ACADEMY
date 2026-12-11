@@ -773,3 +773,12 @@ POINT 5 — FULL COURSE DATA RUNTIME LOAD CHECK — 2026-12-11
 - Executed course-data1.js through course-data16.js sequentially in a V8 runtime with the expected window.OEA_MODULES array initialized. All sixteen scripts initialized successfully and populated 16 module objects with exactly eight lessons each (128 lessons total).
 - Confirmed index.html includes the 16 course-data scripts in numeric order before the main application script, with no async/defer attributes, preserving initialization order.
 - This verifies data-script initialization and loading order in a controlled JS runtime; it does not prove the browser's network/cache delivery on an Android device.
+
+POINT 5 — SPANISH TRANSLATION CACHE RESILIENCE — 2026-12-11
+- Hardened the section-translation cache reader to reject malformed/non-object JSON and made its writer return an explicit success flag.
+- A section translation is now displayed even if localStorage cannot save it; the status explicitly warns that it will not be available offline. Previously, storage failure could be silent while the UI implied it had been saved.
+- Hardened the individual-word translation cache reader similarly. A newly fetched word translation is shown even when storage fails, with a clear notice that it was not saved for offline use.
+- Commit: index.html 42d218b7c089fb2e1f54fe788a024e3fc26dc995.
+- Re-fetched current source, parsed both inline script blocks, and passed controlled tests for malformed cache normalization, successful cache writes and simulated QuotaExceededError handling.
+- This improves local translation persistence feedback; real-device storage behavior and offline reload tests remain pending.
+- Point 5 provisional progress: 86%.
