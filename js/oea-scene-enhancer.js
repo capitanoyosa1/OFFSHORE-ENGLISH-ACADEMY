@@ -20,7 +20,6 @@
   let lastPhrase = '';
   let lastSrc = '';
   let lastMode = '';
-  let advance = 0;
   let pendingClick = false;
 
   function getLessonText() {
@@ -48,13 +47,10 @@
   }
   function chooseScene(lesson, phrase) {
     const phraseMatch = SCENES.find(scene => scene.re.test(phrase));
+    if (phraseMatch) return phraseMatch.src;
     const lessonMatch = SCENES.find(scene => scene.re.test(lesson));
-    const preferred = phraseMatch || lessonMatch;
-    const ordered = preferred ? [preferred, ...SCENES.filter(scene => scene !== preferred)] : SCENES;
-    const candidate = ordered[advance % ordered.length];
-    advance++;
-    if (candidate.src === lastSrc && ordered.length > 1) return ordered[advance++ % ordered.length].src;
-    return candidate.src;
+    if (lessonMatch) return lessonMatch.src;
+    return 'assets/technical-explanation.jpg';
   }
   function applyScene() {
     addDisplayRules();
