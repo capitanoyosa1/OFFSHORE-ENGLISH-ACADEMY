@@ -527,3 +527,10 @@ PUNTO 6 — PROGRESIÓN, DESBLOQUEOS, RANGOS Y CONSTRUCCIÓN DEL BARCO — REVIS
 - Corrección guardada en index.html: el bono del quiz cambió de 5 a 6 puntos por respuesta correcta (incluida la cifra mostrada al usuario). Se mantienen los 200 puntos por rango y las claves de almacenamiento existentes. Con 80% medio en los quizzes, el total proyectado es 4,403.2 puntos; máximo teórico 4,864, por encima del umbral total de 4,200.
 - Commit de corrección: deb1b54809d18d56bd8cc7fef52ce7980d3f2d85. Verificación posterior: dos expresiones correct*6 presentes, cero expresiones correct*5 restantes; index.html y oea-update.js pasan compilación sintáctica de sus scripts.
 - Límite de esta revisión: la compilación sintáctica y el análisis estático no sustituyen una prueba interactiva real en navegador/Android. Falta verificar visualmente el desbloqueo módulo a módulo, el otorgamiento de piezas, la sincronización de rangos y el comportamiento con datos locales reales. Producción main y GitHub Pages no se modificaron.
+
+
+PUNTO 6 — SEGUNDA REVISIÓN DE LAS 16 PIEZAS DEL BARCO (2026-12-11)
+- Se revisó la lista de formas SVG en shipMarkup() de oea-update.js. Se encontró que la pieza 01 (casco) y la pieza 16 (acabado final) usaban exactamente la misma forma geométrica; al completar el último módulo el barco no recibía una pieza visual nueva, sino que repetía el casco.
+- Corrección: la pieza 16 ahora representa un conjunto de ventanas/acabado del puente (forma SVG distinta), manteniendo 16 piezas y los mismos índices/clave de progreso. No se cambió la lógica de desbloqueo ni el almacenamiento.
+- Commit: 83095c85f33ca4bf46d4290b88d1045918d21518. Verificación posterior: quedó una sola forma original de casco (la pieza 01), una forma nueva para el acabado del puente y oea-update.js pasa compilación sintáctica.
+- Pendiente: comprobar en navegador que las 16 piezas aparecen progresivamente y que el SVG final se ve equilibrado en móvil; esta corrección es estática y no reemplaza la prueba visual.
