@@ -213,3 +213,12 @@ DETAILED CONTENT REPAIR — MODULE 6 (PA, PASSENGER & DRILL COMMUNICATION) — 2
 - Re-fetched and parsed course-data6.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"spanishTitleLeak":0,"examReadingAligned":true}.
 - Commit: 790b3409f0fb5618fcb64f40c2f394c615503906.
 - Module 6 remains subject to dialogue/writing/speaking review, SMCP/manual cross-check and runtime tests.
+
+
+DETAILED CONTENT REPAIR — MODULE 7 (EMERGENCY COMMUNICATION) — 2026-12-11
+- Rewrote all eight lesson readings and phrase sets for fire alarm, man overboard, abandon-ship preparation, flooding, collision/contact, medical emergency, oil pollution and emergency situation reports.
+- Replaced all 32 template phrases with factual, concise operational messages and Spanish equivalents. Emergency actions remain subordinate to the vessel's approved SMS, emergency plans and Master's authority.
+- Rebuilt 24 comprehension questions and synchronized the exam reading questions.
+- Re-fetched and parsed course-data7.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"examReadingAligned":true}.
+- Commit: 34e2b30041a18996bd60671656099f9a4cc81dde.
+- Continue with Module 8. Module 7 dialogues, writing/speaking tasks, grammar depth and device/runtime behavior remain in the broader audit.
