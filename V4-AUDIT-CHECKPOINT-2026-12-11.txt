@@ -1222,3 +1222,10 @@ POINT 7 — SECTION 10: MODULE GLOSSARY COVERAGE / DUPLICATE CHECK — 2026-12-1
 - Every module contains exactly 15 glossary terms: 240 total. No duplicate glossary term was found within Modules 01–08 or Modules 09–16; cross-half Bloom membership check found no possible duplicate.
 - Scope is module-level glossary English terms only. This does not claim glossary-to-lesson vocabulary separation or image-per-term coverage; the latter remains an open media requirement.
 - Section 10 complete. Point 7 advances from 52% to 54%. Current cache key remains oea-course-v4-audit-repair-20261211as. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — LESSON INSTRUCTOR VISIBILITY RESTORED — 2026-12-11 23:46 UTC
+- Traced the instructor panel from addAssistant() and found a later CSS rule in oea-update.js forced .oea-assistant to display:none!important, so the persistent lesson instructor card was hidden even though it was created and updated.
+- Changed the rule to keep the instructor panel visible in lesson view and hide it only when the .hidden state is explicitly applied for term playback. Existing object-fit:contain and full-body scene assets remain in use; normal phrase playback still changes pose and uses the speaking bubble, while term mode can hide the portrait and show the topic scene.
+- Updated README to describe the persistent lesson instructor panel. Commits: oea-update.js 62e46a40e0fca21566adca5aa428795e1019a8c8; SW cache 681f91c67fd935736f4738ead3028d75b97debec; README cache alignment 668c8fd2f92c74619ec43e19c1099d02b56709a5; instructor documentation 7dfd8a80401cb0ca3d6c0ac7c1f6af3d10267f82.
+- Current cache key: oea-course-v4-audit-repair-20261211at.
+- Point 7 advances provisionally from 39% to 40%. Points 5 and 6 remain 100% source/code audit complete; actual Android/Chrome visual and audio acceptance remains external. Production main/Pages untouched; no final ZIP generated.
