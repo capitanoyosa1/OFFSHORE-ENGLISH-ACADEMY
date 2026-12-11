@@ -841,3 +841,14 @@ POINT 5 — CACHE RELEASE AFTER POINT 6 SOURCE FIXES — 2026-12-11 23:03 UTC
 - Re-fetched sw.js, README.txt, index.html and oea-update.js. Confirmed Service Worker and README cache keys match exactly and the changed JavaScript sources parse successfully.
 - Commits: sw.js 9c14c6c7723a1a518b6feda1715b0dd56da18388; README.txt 70d84ff55d51bd4c1cea3262cbb685768910c64e.
 - This is release-source verification only; browser update activation and reload still require Chrome/Android.
+
+
+POINT 6 — SECTION TEST RESULT PERSISTENCE HARDENING — 2026-12-11 23:04 UTC
+- Source review found assessment-engine.js wrote section-test results to localStorage without catching malformed state or quota/security failures. A failed write could throw from the CHECK button and leave the learner without clear feedback.
+- Hardened readScores() to accept only a plain object and normalize malformed/array JSON to an empty result map. Hardened writeScore() to return true/false instead of throwing. The test UI now explicitly tells the learner when a result could not be saved and does not refresh the completion gate as though the test were recorded.
+- Commit: dd f250a0031c3cdc366e0b8e6c3ca1192e1f03ff.
+- Controlled tests using the exact extracted persistence functions passed: array JSON normalizes to {}; valid result saves; malformed JSON normalizes safely; simulated quota failure returns false without throwing.
+- Recompiled current inline scripts and assessment-engine.js, sw.js and oea-update.js: all passed.
+- Bumped the Service Worker cache from ...q to oea-course-v4-audit-repair-20261211r and aligned README.txt so installed clients can receive the assessment fix. Commits: sw.js 785f93e74217d0a88c0225804b00fbf5670836f1; README.txt 8c79b6f0a5f81aa0e332de6e4db55041d58fd5a0.
+- Re-fetched and verified the exact ...r cache key matches in sw.js and README.txt.
+- Point 6 provisional progress raised from 93% to 94%. Remaining: real browser/Android tests of lesson completion, exam exit/reset, quiz reward repeat prevention, rank/ship display, sequential locks, and actual storage quota/corruption recovery. Point 5 still awaits live Chrome/Android checks; Point 7 remains paused. Production main/Pages untouched; no ZIP generated.
