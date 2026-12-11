@@ -678,9 +678,13 @@ document.head.appendChild(oeaFullBubbleStyle);
       if (!Number.isFinite(savedAt) || savedAt < startedAt) return returned;
       const result = evaluateAndSaveExam(keyBeforeSubmit);
       if (result) {
-        const message = result.passed
+        const reviews=typeof reviewState==='function'?(reviewState()[keyBeforeSubmit]||{}):{};
+        const reviewsDone=reviews.writing?.status==='done'&&reviews.speaking?.status==='done';
+        const message = result.passed && reviewsDone
           ? `EXAMEN APROBADO: ${result.percent}% (mínimo ${PASS_MARK}%).`
-          : `EXAMEN NO APROBADO: ${result.percent}%. Necesitas al menos ${PASS_MARK}%. Puedes repetirlo.`;
+          : result.passed
+            ? `CALIFICACIÓN OBJETIVA: ${result.percent}% (mínimo ${PASS_MARK}%). Tus revisiones de escritura y speaking siguen pendientes; la lección permanece bloqueada.`
+            : `EXAMEN NO APROBADO: ${result.percent}%. Necesitas al menos ${PASS_MARK}%. Puedes repetirlo.`;
         window.alert(message);
       }
       return returned;
