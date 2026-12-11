@@ -241,3 +241,12 @@ DETAILED CONTENT REPAIR — MODULE 9 (DYNAMIC POSITIONING) — 2026-12-11
 - Re-fetched and parsed course-data9.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
 - Latest content commits: 2755b7d4795985800ba236a8c750ee959a7d1e6c; 7b3e56203924a19d59e42139bad0728bdfa7307a.
 - Module 9 still requires terminology cross-check against the vessel's DP manuals/IMCA guidance, deeper dialogue/writing/speaking assessment review and runtime testing.
+
+
+DETAILED CONTENT REPAIR — MODULE 10 (BRIDGE WATCH & NAVIGATION) — 2026-12-11
+- Rewrote all eight readings for lookout/bridge watch, berth-to-berth passage planning, COLREGs/collision avoidance, radar-ARPA-ECDIS cross-checking, restricted visibility, weather assessment, bridge team/handover and port approach/helm orders.
+- Replaced 32 generic phrases with topic-specific bridge communications and Spanish translations.
+- Rebuilt 24 distinct comprehension questions (three per lesson), synchronized exam reading checks and replaced generic grammar integration examples.
+- Re-fetched and parsed course-data10.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
+- Commit: d83e0a44e9caf25364fd48158580daf585c08459.
+- Module 10 requires SMCP/official COLREGs and vessel procedure cross-check plus full runtime assessment.
