@@ -124,7 +124,7 @@ function awardParts(){
  COURSE_MODULES.forEach((m,i)=>{
   if(unlocked(i)&&m.lessons.every(l=>d[i+'-'+l.id]===true)&&!parts.includes(i)){parts.push(i);changed=true;}
  });
- if(changed&&!setParts(parts)){const warning=$('#storageWarning');if(warning)warning.textContent='Lesson completion is saved, but the ship component could not be saved. Free device storage and reopen the home screen to retry.';}
+ if(changed&&!setParts(parts)){window.showStorageWarning?.('Lesson completion is saved, but the ship component could not be saved. Free device storage and reopen the home screen to retry.');}
  updateShip();
 }
 function addAssistant(){
