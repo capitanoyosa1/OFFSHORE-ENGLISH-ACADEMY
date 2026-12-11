@@ -1112,3 +1112,13 @@ POINT 7 — STORAGE FAILURE VISIBILITY FOR PROGRESSION REWARDS — 2026-12-11 23
 - Commits: index UI/helper 0962813d6639df027bd337d371104beb193c98a5; oea-update ship warning a0af5df9c6c3601ab9af9d925476fcdc5a6fee15; sw cache c9b82aaaf7236b77e286a5a4e4cc48e35a4a11d3; README cache 0e6c6a9171128331628b3b090fc955a30d485172.
 - Current cache key: oea-course-v4-audit-repair-20261211an.
 - Point 7 advances provisionally from 32% to 33%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 1: RANKS, POINTS AND SHIP COMPONENT PERSISTENCE — 2026-12-11 23:40 UTC
+- Reconciled progress records: the checkpoint file's older final entry said 32%, while the latest changelog and the user-visible recovery status said 34%. Kept 34% as the working baseline to avoid rolling back the already reported work.
+- Rechecked the active stats() sanitizer: malformed/non-object storage returns a safe zero-point object; NaN/Infinity/negative values cannot count; fractional points are floored. saveStats() displays a visible warning through window.showStorageWarning() if storage writes fail.
+- Verified the warning target actually exists in index.html (#storageWarning), has role=status and aria-live=polite, and is revealed by the helper. Verified ship-piece storage failure uses the same helper; awardParts() reconstructs earned pieces from completed lesson records and avoids duplicate module indexes.
+- Verified completion reward ordering: the 20-point award is persisted before marking a lesson complete; if point persistence fails, completion is blocked. If completion persistence fails after points save, completionAwards prevents paying the same 20 points twice on retry. Quiz awards similarly persist the lesson-key award record in stats before attempting the legacy duplicate guard.
+- Verified ship reward refresh runs after the completion click and on app initialization/storage updates. Rank path remains 21 levels × 200 points = 4,200; 16 distinct module indexes represent the ship parts.
+- Source-level checks and deterministic logic review only; no actual device quota/full-storage test was run.
+- Section 1 complete. Point 7 advances from 34% to 36%. Cache key aligned at oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
