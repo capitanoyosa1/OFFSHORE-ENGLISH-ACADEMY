@@ -664,3 +664,14 @@ POINTS 4 AND 6 — STATUS AFTER THIS PASS — 2026-12-11
 - Point 6 remains 90%: sequential module locking, lesson completion gate, rank thresholds, point economy and 16-part ship awarding logic have been source-reviewed and previous static fixes recorded. Remaining: real interaction test of sequential unlocks, point awards, rank progression, part rendering, corrupt/missing localStorage recovery and exam-exit reset on browser/Android.
 - Work order updated per user: pause Point 7 until Points 4, 5 and 6 are individually closed. Do not mix final regression audit into these point-specific closures.
 - Production main and GitHub Pages remain untouched. No ZIP generated.
+
+
+POINT 5 — OFFLINE REVIEW QUEUE CONCURRENCY HARDENING — 2026-12-11
+- Follow-up static review found a race condition in the automatic retry added earlier: a new offline submission created while an older queue was syncing could be overwritten when the older sync saved its remaining items.
+- Hardened pendingReviews() to accept only a valid array of review records with string key/type/value fields, avoiding malformed local data breaking queue processing.
+- Changed flushPendingReviews() to track exact successfully reviewed records and merge removals against the latest queue after network work completes. Newer submissions, including a replacement submission for the same lesson/task, are retained; failed requests remain pending for the next retry.
+- Updated README offline/PWA description and corrected the documented cache identifier to match sw.js (oea-course-v4-audit-repair-20261211n).
+- Commit: index.html 1e3c20f2203c5ff487c842aca4c7ce544843d7c0; README update commit recorded separately in GitHub.
+- Pending verification: re-fetch changed files and confirm the race-safe merge, queue validation, README/cache consistency, and current branch state. No browser, LanguageTool live request, Android or cold-offline test has been run.
+- Point 5 provisional progress: 68% (from 65%). Remaining before closure: browser/Android PWA install and update; cold offline launch; verify all 16 module data files and required assets offline; queue writing/speaking offline and reconnect; test failure retention and concurrent/new submissions; verify progress/reviews/translations survive reload and update.
+- Point 7 remains paused by user instruction. Point 4 is reported by the user as 100%; this is a user-reported status and is not represented here as independently device-tested. Point 6 remains 90%. Production main and GitHub Pages remain untouched; no ZIP generated.
