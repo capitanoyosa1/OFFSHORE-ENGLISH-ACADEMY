@@ -826,3 +826,10 @@ POINT 6 — QUIZ REWARD LEDGER / DUPLICATE-AWARD FIX — 2026-12-11 23:01 UTC
 - Re-fetched all changed sources and re-ran V8 syntax checks: both index.html inline scripts, oea-update.js, sw.js, assessment-engine.js and js/oea-scene-enhancer.js all passed.
 - Executed the exact extracted reward block in a controlled storage harness: first reward changed points 10→28 and recorded lesson key 0-1; second execution for the same lesson left points at 28; simulated failed stats persistence did not add the lesson to quizAwards or increase points. All checks passed.
 - Point 6 provisional progress raised from 92% to 93%. Remaining: real browser/Android tests of lesson completion, exam exit/reset, duplicate quiz and completion rewards, rank/ship display, sequential locks, and actual localStorage corruption/quota behavior. Point 5 still awaits live Android/Chrome checks; Point 7 remains paused. Production main/Pages untouched; no ZIP generated.
+
+
+POINT 6 — RANK ECONOMY FEASIBILITY CHECK — 2026-12-11 23:02 UTC
+- Re-executed course-data1.js through course-data16.js in a controlled V8 runtime. Confirmed 16 modules / 128 lessons and exactly three quiz questions in each lesson (384 total).
+- Calculated maximum configured points: 128 manual lesson completions × 20 = 2,560; 384 quiz answers × 6 = 2,304; total maximum = 4,864.
+- The 21 configured career ranks require 21 × 200 = 4,200 points. Therefore, all 21 ranks are mathematically reachable if the learner completes the course and earns at least 1,640 quiz points (about 71.2% of the 2,304 available quiz points); the rank ladder is not capped below its final level.
+- This is a course-data and points-formula feasibility calculation, not evidence that every rank is earned in a real user session.
