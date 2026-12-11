@@ -19,6 +19,7 @@
   ];
   let lastPhrase = '';
   let lastSrc = '';
+  let lastMode = '';
   let advance = 0;
   let pendingClick = false;
 
@@ -63,14 +64,17 @@
     if (!img) return;
     const phrase = getPhrase(bubble);
     if (!phrase) return;
-    if (phrase !== lastPhrase || pendingClick) {
+    const mode = bubble.classList.contains('term-mode') ? 'term' : 'instructor';
+    const modeChanged = mode !== lastMode;
+    if (phrase !== lastPhrase || pendingClick || modeChanged) {
       const lesson = getLessonText();
       const src = chooseScene(lesson, phrase);
       lastPhrase = phrase;
+      lastMode = mode;
       pendingClick = false;
-      if (src !== lastSrc) {
+      if (src !== lastSrc || modeChanged) {
         lastSrc = src;
-        if (bubble.classList.contains('term-mode')) {
+        if (mode === 'term') {
           img.onerror = () => { img.onerror = null; img.style.visibility = 'hidden'; };
           img.onload = () => { img.style.visibility = 'visible'; };
           img.src = src;
