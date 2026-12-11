@@ -139,3 +139,15 @@ REMAINING BEFORE V4 CAN BE DECLARED COMPLETE
 4. Verify offline install, service-worker update/cache, saved progress, reviews and retry behavior with real online/offline transitions.
 5. Verify images are present, non-repeating and semantically matched for modules, lessons and terms; verify instructor animation and requested realistic looping ship cover video.
 6. Run final regression and only then mirror to TEST repo, verify deployment, build and inspect the final ZIP. Keep production main and Pages unchanged until user approval.
+
+
+GRAMMAR DEPTH PASS — 2026-12-11
+- Expanded the grammar explanation in every lesson with a second teaching layer: grammatical form, operational use and common errors. The UI reads the full explanation and provides an audio Listen control.
+- 128/128 grammar explanations now contain 276–436 characters (latest static audit); 384 integrated grammar examples remain present (three per lesson).
+- Added focused notes for tense selection, auxiliaries, imperatives, modals, conditionals, passive voice, question word order, prepositions, time/UTC, SMCP message markers, quantities, interview STAR structure and other lesson-specific grammar patterns.
+- Limited cumulative review to five recent structures, while preserving the current lesson's new focus.
+- Removed Markdown-style emphasis markers from the explanation string because the app renders these strings as text rather than Markdown.
+- Latest content audit after grammar expansion: 128 lessons, 640 normalized-unique vocabulary terms, 512 unique phrases, 128 unique readings, 128 unique dialogues, zero mechanical vocabulary examples, zero missing task fields, 384 integrated grammar examples and maximum cumulative list length of five.
+- Service worker cache key is now oea-course-v4-audit-repair-20261211h.
+- Remaining written pronunciation hints are incomplete; TTS Listen controls exist for vocabulary, but actual voice output must be tested on Android.
+- No live browser/Android end-to-end test has been performed in this pass. Continue with SMCP phrase-by-phrase validation, full UI/audio/media/offline regression and final ZIP/test deployment only after those tests.
