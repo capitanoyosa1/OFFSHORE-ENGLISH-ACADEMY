@@ -3,7 +3,7 @@
   'use strict';
   const $ = (s, root=document) => root.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const storeKey = 'oea_section_tests_v1';
+  const storeKey = 'oea_section_tests_v2';
   const listen = (value,label='Listen') => { const encoded=encodeURIComponent(String(value??'')); return `<span class="audio-unit"><button type="button" class="action" data-speak="${esc(encoded)}">🔊 ${label}</button><button type="button" class="action" data-practice="${esc(encoded)}">🎙 Repeat</button><span class="practice-note"></span></span>`; };
   function readScores(){ try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(_){return {}} }
   function writeScore(key,score,total){const all=readScores();all[key]={score,total,at:new Date().toISOString()};localStorage.setItem(storeKey,JSON.stringify(all));}
