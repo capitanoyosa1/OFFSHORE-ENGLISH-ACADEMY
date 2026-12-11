@@ -16,7 +16,7 @@ const setParts = a => { try { const clean=Array.isArray(a)?[...new Set(a.filter(
 const allLessonsDone = idx => {
   const d = typeof done === 'function' ? done() : {};
   const mod = COURSE_MODULES[idx];
-  return !!mod && mod.lessons.every(l => !!d[idx+'-'+l.id]);
+  return !!mod && mod.lessons.every(l => d[idx+'-'+l.id] === true);
 };
 const unlocked = idx => idx===0 || Array.from({length:idx},(_,i)=>i).every(allLessonsDone);
 const partNames = ['Keel','Hull','Main deck','Superstructure','Bridge','Mast','Navigation array','VHF antennas','Cargo deck','Crane','Deck equipment','Thrusters','Safety systems','Offshore equipment','Final fittings','Completed vessel'];
@@ -122,7 +122,7 @@ function updateShip(){
 function awardParts(){
  const d=done(),parts=getParts();let changed=false;
  COURSE_MODULES.forEach((m,i)=>{
-  if(m.lessons.every(l=>!!d[i+'-'+l.id])&&!parts.includes(i)){parts.push(i);changed=true;}
+  if(unlocked(i)&&m.lessons.every(l=>d[i+'-'+l.id]===true)&&!parts.includes(i)){parts.push(i);changed=true;}
  });
  if(changed)setParts(parts);
  updateShip();
@@ -163,7 +163,7 @@ function installModuleLocks(){
  const wrapped=function(){
   const d=done();
   $('#moduleGrid').innerHTML=COURSE_MODULES.map((m,i)=>{
-   const n=m.lessons.filter(l=>d[i+'-'+l.id]).length,ok=unlocked(i);
+   const n=m.lessons.filter(l=>d[i+'-'+l.id]===true).length,ok=unlocked(i);
    const complete=n===m.lessons.length;
    return `<button class="card ${ok?'':'oea-locked'}" data-m="${i}" ${ok?'':'disabled'}><img class="module-photo" src="${MODULE_PHOTOS[i]}" alt="${escapeHTML(m.title)}" loading="lazy" decoding="async"><b>MODULE ${String(i+1).padStart(2,'0')}</b><strong>${escapeHTML(m.title)}</strong><span class="muted">${n}/8 lessons completed</span><div class="progress"><span style="width:${n/8*100}%"></span></div><span class="oea-module-state">${complete?'✓ MODULE COMPLETE':ok?'UNLOCKED':'🔒 Complete the previous module to unlock'}</span></button>`;
   }).join('');
