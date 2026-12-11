@@ -134,3 +134,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Rebuilt inspection and safety dialogues, model reports, tasks and writing practice across all eight lessons.
 - Eight unique dialogues, model reports and tasks; 40 unique comprehension questions; 24 unique lesson quiz questions.
 - Commits: 787ac82b, 483ce493.
+
+2026-12-11 — MODULE 14 CONTENT REPAIR
+- Rebuilt everyday conversation dialogues, model answers, tasks and writing practice across all eight lessons.
+- Eight unique dialogues, model answers and tasks; 40 unique comprehension questions; 24 unique lesson quiz questions.
+- Commits: b6375a19, fb1c41ae.
