@@ -989,3 +989,10 @@ FINAL SCOPE STATUS
 - Point 7 remains at 15% and is the only active development/audit point from here onward.
 - Latest cache key: oea-course-v4-audit-repair-20261211ac.
 - Production main / GitHub Pages untouched. No final ZIP generated. Do not represent the outstanding device tests as passed.
+
+POINT 7 — AUTHENTIC AUDIO INPUT FOR LISTENING AND DIALOGUE TESTS — 2026-12-11 23:24 UTC
+- Repaired the section assessment design: previously, the listening prompt exposed the exact English term in visible question text, and the dialogue test asked who spoke a visible line. Those formats could be answered by reading and did not genuinely require listening.
+- Updated assessment-engine.js so listening questions now show only a neutral instruction and play the target maritime term through the audio control; the learner selects its meaning. Dialogue questions play the previous line in the exchange and ask which line follows; answer options are the dialogue lines, with the correct next line keyed from the lesson sequence.
+- Verified all 128 lessons from course-data1.js–course-data16.js. Every lesson generates exactly five listening questions and five dialogue-sequence questions; all 1,280 generated questions have audio source text, four unique answer choices, and exactly one correct answer. No lesson failed the controlled data check.
+- Syntax-compiled updated assessment-engine.js successfully. Updated README to describe these as audio-comprehension checks, not phonetic pronunciation certification. Cache bumped and aligned: oea-course-v4-audit-repair-20261211ad.
+- Point 7 provisional progress advances from 15% to 18%. Points 5 and 6 remain 100% for source/code audit; actual Android/Chrome acceptance tests remain external and unclaimed. Production main/Pages untouched; no final ZIP generated.
