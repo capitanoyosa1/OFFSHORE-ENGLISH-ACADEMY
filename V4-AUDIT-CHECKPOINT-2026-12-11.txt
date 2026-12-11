@@ -92,3 +92,13 @@ CONTENT QUALITY CORRECTIONS — MODULES 13, 15 AND 16
 - Updated files committed: course-data13.js c708164fa774f0276a4ebc5045036f8b2142fd44; course-data15.js 4f94da58a3fe2e4062a711fef31c2d18ba843b5f; course-data16.js 36be60451400b9dfe28dca094bba21914ffd9b61.
 - Exact duplicate vocabulary scan after these changes: no exact duplicates found among the 640 lesson vocabulary entries. Semantic duplicates still require review.
 - These changes improve selected vocabulary only; the generic objectives, scenarios, phrases, readings and grammar blocks remain outstanding.
+
+FOLLOW-UP STRUCTURAL AUDIT — ALL 128 LESSONS
+- Confirmed 128 lessons, 640 vocabulary entries and 512 phrase entries.
+- Exact duplicate phrase strings: 0 across the 512 phrase entries; exact duplicate reading passages: 0 across 128 readings. This does not mean they are high quality or semantically distinct.
+- 394/640 vocabulary entries still have blank pronunciation fields.
+- 329 vocabulary examples still match mechanical “was checked during/in …” templates.
+- 127/128 objectives still use the generic “Communicate confidently and accurately about…” formula.
+- 128/128 scenarios still use the same generic Chief Officer / current situation formula.
+- 64/128 reading passages still match repeated generic reporting / Master update / team check structures.
+- These counts establish the next priority: lesson-by-lesson instructional rewrite rather than further superficial word substitution. Do not mark the course complete based on zero exact phrase duplicates.
