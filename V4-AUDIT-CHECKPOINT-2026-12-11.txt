@@ -869,3 +869,10 @@ ASSET INVENTORY SPOT-CHECK — 2026-12-11 23:05 UTC
 - Confirmed index.html contains two static image elements (cover and dynamically rendered module-card image template) and no video element. The cover currently uses assets/cover-ship.jpg. The requested moving ship/waves cover video is therefore not implemented as an HTML video component in this branch.
 - This is a repository inventory/source inspection, not a visual inspection of the image files or an Android/browser rendering test. Do not claim that the 16 module images are semantically correct until visually checked against their module titles. Do not mark the requested per-term matching images or moving cover video complete.
 - This finding is recorded for the pending visual/media integration review. Point 5 remains at 86% provisional and Point 6 remains at 95% provisional; real Chrome/Android testing is still unavailable in this source-only pass. Point 7 remains paused until points 5 and 6 are closed.
+
+POINT 5 — MODULE IMAGE / OFFLINE CACHE PATH CONSISTENCY — 2026-12-11 23:06 UTC
+- Re-fetched index.html, sw.js and README.txt from the current branch.
+- Confirmed index.html defines exactly 16 distinct module-card image paths; every path is represented in the Service Worker install cache lists (CORE or OPTIONAL_SCENES). No module-card image path was missing from the cache declarations.
+- Confirmed the Service Worker declares all 16 numbered assets/module-photos images in CORE, and its cache key matches README.txt exactly: oea-course-v4-audit-repair-20261211r.
+- This is a static path/cache-declaration consistency check. It does not prove successful downloads, actual CacheStorage contents, image rendering, semantic match to each module, or cold offline behavior on Android.
+- Point 5 remains provisional at 86%; real Chrome/Android install, update, offline launch, and live review-sync checks remain open. No source changes were needed for this consistency check.
