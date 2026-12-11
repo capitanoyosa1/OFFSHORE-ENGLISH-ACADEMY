@@ -41,10 +41,10 @@
     panel.querySelectorAll('.section-test[data-test-id="'+id+'"]').forEach(n=>n.remove());
     if(!questions.length)return;
     const box=document.createElement('section');box.className='section-test panel';box.dataset.testId=id;
-    box.innerHTML='<h3>Section test · '+esc(title)+'</h3><p class="muted">Answer all five questions. A score of 80% or higher is required. You may review and retake this test.</p>';
+    const listeningPassage=questions.find(q=>q.listenText)?.listenText||'';\n    box.innerHTML='<h3>Section test · '+esc(title)+'</h3><p class="muted">Answer all five questions. A score of 80% or higher is required. You may review and retake this test.</p>'+(listeningPassage?'<div class="listening-prompt"><b>Listen to the passage before answering. You may replay it.</b>'+listen(listeningPassage,'Play listening passage')+'</div>':'');
     questions.forEach((q,i)=>{
       const item=document.createElement('div');item.className='quizq';
-      item.innerHTML='<b>'+ (i+1)+'. '+esc(q.q)+'</b>'+listen(q.q,'Listen to question')+(q.listenText?'<div class="listening-prompt"><b>Listening passage</b>'+listen(q.listenText,'Play passage')+'</div>':'');
+      item.innerHTML='<b>'+ (i+1)+'. '+esc(q.q)+'</b>'+listen(q.q,'Listen to question');
       q.options.forEach((o,j)=>{const row=document.createElement('div'),lab=document.createElement('label');lab.innerHTML='<input type="radio" name="'+id+'_'+i+'" value="'+j+'"> '+esc(o.v);row.appendChild(lab);row.insertAdjacentHTML('beforeend',listen(o.v,'Listen'));item.appendChild(row);});
       const fb=document.createElement('div');fb.className='feedback hidden';fb.id=id+'_fb'+i;item.appendChild(fb);box.appendChild(item);
     });
