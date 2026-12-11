@@ -648,3 +648,19 @@ POINT 7 — INTEGRATION AUDIT RESUMED — 2026-12-11
   6. No live browser/Android, online/offline transition or real microphone/TTS test has been performed in this audit.
 - No production files were changed in this pass. Production main / GitHub Pages remain untouched. No ZIP was generated.
 - Point 7 remains IN PROGRESS. Next: repair the assessment-to-completion contract so listening, dialogue, writing and speaking gates reflect actual learner performance (without claiming phonetic or seamanship certification); add assessment versioning after content freeze; test progression, points, ship parts, reset and offline-pending flows. Re-run static checks and save a new checkpoint after each verified batch.
+
+
+POINT 5 — OFFLINE REVIEW QUEUE REPAIR — 2026-12-11
+- Identified a usability gap: offline writing/speaking submissions were safely stored in localStorage under oea_pending, but reconnecting only displayed instructions to manually reopen and resubmit each task.
+- Implemented automatic retry of queued LanguageTool writing/speaking text reviews when the app detects the online event and when the app starts while online. Successful checks save the review result under the original lesson key and remove only successfully processed items; failed items remain queued. The lesson review gate is refreshed after sync.
+- The retry deliberately describes speaking as transcript/language review only; it does not claim pronunciation or operational accuracy certification. Pending items remain local to the device; no cloud account sync was added.
+- Bumped Service Worker cache identifier from oea-course-v4-audit-repair-20261211m to ...n so the updated app shell can be installed.
+- Commits: index.html 5236440ec7c2659394c0fc1daea054df0bb349a9, 301806a99d1b8a7cf54065d294be529c651701e0, d5cb77af205e7b3aa135f016726de19fcea9c020; sw.js 1fce23f27025f400a54aa9805bfa67ca80bd4930.
+- Re-fetched both updated files after commits. Static source check confirms online-event and startup retry hooks, queue retention on request failure, review persistence, and cache version bump.
+- Point 5 provisional audit progress: 65% (increased from 50%). Still required before 100%: run the site in an actual browser/Android, install/update the PWA, test cold offline launch and all 16 lesson assets, disconnect/reconnect with queued writing and speaking reviews, verify successful retry and preservation of failed items, and check progress survives reload/update. No such live-device test has been performed here.
+
+POINTS 4 AND 6 — STATUS AFTER THIS PASS — 2026-12-11
+- Point 4 remains 55%: SpeechSynthesis and SpeechRecognition code paths, delegated audio buttons, stop/cancel behavior, instructor bubble lifecycle and category scene selection have been source-reviewed. Remaining: unique exact image mapping for vocabulary terms, pronunciation data completeness review, and real Android audio/microphone/voice testing. Do not mark complete based on source inspection alone.
+- Point 6 remains 90%: sequential module locking, lesson completion gate, rank thresholds, point economy and 16-part ship awarding logic have been source-reviewed and previous static fixes recorded. Remaining: real interaction test of sequential unlocks, point awards, rank progression, part rendering, corrupt/missing localStorage recovery and exam-exit reset on browser/Android.
+- Work order updated per user: pause Point 7 until Points 4, 5 and 6 are individually closed. Do not mix final regression audit into these point-specific closures.
+- Production main and GitHub Pages remain untouched. No ZIP generated.
