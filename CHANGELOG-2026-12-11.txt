@@ -149,3 +149,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Rebuilt lessons 3–8 with six distinct maritime scenarios and unique dialogues, tasks, model reports and assessment prompts.
 - 36 unique reading questions and 24 lesson quiz checks; exam reading bank synchronized.
 - Commit: 76181a9a7ad8b94ffaa739db3e1d8db1b1169976.
+
+2026-12-11 — GLOBAL DUPLICATION AUDIT
+- Audited all 128 lessons: 640 vocabulary headwords, 640 examples, 512 phrases and 128 reading passages have no exact cross-lesson duplicates.
+- Rebuilt repeated dialogues in Modules 9, 10 and 11 (24 unique lesson dialogues; 144 unique dialogue lines).
+- Follow-up cleanup flagged one repeated comprehension question (lessons 2.6/3.6) and two repeated generic quiz prompts in Module 16 lessons 1/2.
