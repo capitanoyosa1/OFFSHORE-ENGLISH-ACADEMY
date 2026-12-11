@@ -188,8 +188,9 @@ function installTranslationParagraphs(){
  wrapped.__oeaParagraphs=true;window.translateSection=wrapped;
 }
 function installCompletionMessage(){
+ if(typeof window.refreshReviewGate==='function'){window.refreshReviewGate();return;}
  const gate=$('#reviewGate');
- if(gate)gate.textContent='Complete the lesson practice and online writing and speaking reviews. Then pass the comprehensive exam with at least 85% on its objective questions before marking this lesson as completed.';
+ if(gate)gate.textContent='Complete the Vocabulary, Dialogue, Reading and Grammar section tests with at least 80%, then finish the online writing and speaking reviews. Lesson completion remains a manual action.';
 }
 function checkAndRefresh(){
  addCSS();renderShip();awardParts();addAssistant();updateAssistant();installModuleLocks();installLessonLock();installTranslationParagraphs();installExamExit();installCompletionMessage();
