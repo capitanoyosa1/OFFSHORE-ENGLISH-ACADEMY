@@ -1052,3 +1052,11 @@ POINT 7 — README / ACTIVE ASSESSMENT SPECIFICATION ALIGNMENT — 2026-12-11 23
 - Updated README course totals and assessment section descriptions to match the current implementation. Added the comprehensive-exam translation lock and exit/discard behavior to the documented assessment rules.
 - Documentation update commit: 36c43d623f3010246589e83dfff6d5a95de89f4b. No runtime files changed; Service Worker cache remains oea-course-v4-audit-repair-20261211ah.
 - Point 7 advances provisionally from 26% to 27%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — STRICT INTEGER SCORE RECORDS AND NAVIGATION EVENT GUARDS — 2026-12-11 23:34 UTC
+- Tightened section and comprehensive score validation to require integer score/total pairs as well as valid bounds. Fractional, negative, over-total, zero-total and nonnumeric records cannot satisfy completion gates or be retained as best scores.
+- Added a second enforcement layer to the main navigation click handler: even if a locked card/lesson button is manipulated or a click is dispatched programmatically, the handler checks moduleUnlocked()/lessonUnlocked() before changing mi/li or rendering content. Native disabled controls remain the normal UI behavior.
+- Verified the available data-show routes are only home/modules/lessons; no hidden direct lesson route bypass exists through those controls.
+- Commits: index score integer validation 6fa937ea5c488e64e4706455fd276dab4f36eea2; V29 integer validation a5f509b9b0679b0bf3d4df5ef35af4dad274ef2e; index navigation guard f6b70740b6d60cc6d28081516033f00fa3391a7f; sw cache a54a0ba6b3fc847bdba6ac947476f98f012a7a4e; README cache 09892d377e3d19cb26c942379d0f9520eae91f61.
+- Current cache key: oea-course-v4-audit-repair-20261211aj.
+- Point 7 advances provisionally from 27% to 29%. Points 5 and 6 remain 100% source/code audit complete; external Android/Chrome acceptance tests remain outstanding. Production main/Pages untouched; no final ZIP generated.
