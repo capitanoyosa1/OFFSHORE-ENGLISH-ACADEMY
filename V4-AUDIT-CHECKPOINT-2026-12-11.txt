@@ -1133,3 +1133,13 @@ POINT 7 — SECTION 2: SEQUENTIAL MODULE / LESSON UNLOCKS AND MANUAL COMPLETION 
 - Deterministic navigation boundary review: initially only Module 01 / Lesson 01 is available; after completing all 8 lessons in a module the next module opens; a later module remains locked; lesson n+1 remains locked until lesson n is complete; invalid/negative/fractional indexes are rejected.
 - Source-level and data-shape audit only; no Android/browser UI acceptance test claimed.
 - Section 2 complete. Point 7 advances from 36% to 38%. Current cache key remains oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 3: QUESTION BANK / ANSWER KEY / EXAM SHAPE VALIDATION — 2026-12-11 23:44 UTC
+- Parsed all 16 course-data files as structured JSON payloads and audited every one of the 128 lessons.
+- All 128 lesson quizzes contain exactly 3 questions (384 total). Every question has a valid integer correct-answer index, at least two options, and no duplicate option text.
+- All 128 comprehensive exams contain exactly 5 grammar questions, 5 reading questions, 6 dialogue turns and 5 writing prompts: 640 grammar questions, 640 reading questions, 768 dialogue turns and 640 writing prompts overall.
+- All 1,280 comprehensive multiple-choice items (grammar + reading) have valid correct-answer indexes, at least two options and no duplicate option text. No malformed question/answer structures were found in the full 128-lesson scan.
+- Cross-checked assessment-engine.js: incomplete section tests cannot receive a score; writeScore() validates integer score/total bounds and retains a better prior result; completion gate reads the same five section-test IDs and enforces 80% per section. Comprehensive exam score validation enforces integer bounds and 85% threshold.
+- Source/data validation only; this does not replace browser interaction testing or human review of every answer's pedagogical correctness.
+- Section 3 complete. Point 7 advances from 38% to 40%. Cache key remains oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
