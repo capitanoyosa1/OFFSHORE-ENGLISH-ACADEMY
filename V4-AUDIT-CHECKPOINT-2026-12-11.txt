@@ -1037,3 +1037,12 @@ POINT 7 — COMPREHENSIVE EXAM ANTI-TRANSLATION / ATTEMPT RESET — 2026-12-11 2
 - Commits: index exam translation lock 3035a036c2c5055a57079279f7d050cc19618d99; SW cache 7fe099ec6fd8741184721cd2436c09a2f47e4a3b; README fb9849ee9817fe43badf8b2e16588c6b4ccfc2b3.
 - Current cache key: oea-course-v4-audit-repair-20261211ah.
 - Point 7 advances provisionally from 24% to 26%. Points 5 and 6 remain 100% source/code audit complete; actual Android/Chrome acceptance remains outstanding. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — COMPREHENSIVE EXAM TRANSLATION ISOLATION — 2026-12-11 23:29 UTC
+- Reviewed the follow-up fix in index.html that prevents tap-to-translate overlays from exposing Spanish hints during the comprehensive exam.
+- Verified examQuestionHTML() renders question text and answer options through escapeHTML rather than tapWords(); the six dialogue prompts and five writing prompts are also rendered as escaped plain text. Thus exam content does not receive data-word click targets, while explicit audio controls remain available.
+- Verified listening-test audio helper marks only listening prompt audio with the term-audio class; answer-option audio and dialogue playback retain their separate playback modes. This aligns term-context imagery with the intended audio target without claiming individual imagery for every term.
+- Verified sw.js and README.txt both carry the current cache key oea-course-v4-audit-repair-20261211ah after the latest exam-translation change. The branch remains isolated from main/Pages.
+- Source-level checks only; visual/interactive confirmation in Chrome Android remains outstanding.
+- Point 7 advances provisionally from 24% to 26%. Points 5 and 6 remain 100% for source/integration audit only; device acceptance tests remain pending. No final ZIP generated.
