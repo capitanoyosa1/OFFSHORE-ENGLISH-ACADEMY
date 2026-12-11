@@ -20,6 +20,8 @@ const allLessonsDone = idx => {
 };
 const unlocked = idx => idx===0 || Array.from({length:idx},(_,i)=>i).every(allLessonsDone);
 const partNames = ['Keel','Hull','Main deck','Superstructure','Bridge','Mast','Navigation array','VHF antennas','Cargo deck','Crane','Deck equipment','Thrusters','Safety systems','Offshore equipment','Final fittings','Completed vessel'];
+const rankLevels = ['Third Officer Deck · Level 1','Third Officer Deck · Level 2','Third Officer Deck · Level 3','Second Officer Deck · Level 1','Second Officer Deck · Level 2','Second Officer Deck · Level 3','Chief Officer Deck · Level 1','Chief Officer Deck · Level 2','Chief Officer Deck · Level 3','Master · Level 1','Master · Level 2','Master · Level 3','DP Operator · Level 1','DP Operator · Level 2','DP Operator · Level 3','Senior DP · Level 1','Senior DP · Level 2','Senior DP · Level 3','Master DP · Level 1','Master DP · Level 2','Master DP · Level 3'];
+const RANK_POINTS = 200;
 
 function addCSS(){
  if($('#oeaPatchStyles')) return;
@@ -80,11 +82,32 @@ function shipMarkup(){
  ];
  return `<svg class="oea-ship-svg" viewBox="0 0 350 180" role="img" aria-label="Barco que se construye con 16 piezas">${shapes.map((s,i)=>s.replace('<path','<path id="oeaPart'+i+'" class="oea-part"')).join('')}<path d="M20 169 Q75 160 120 169 T220 169 T330 169" fill="none" stroke="#6bb6d0" stroke-width="3"/><path d="M25 176 Q80 168 135 176 T245 176 T330 176" fill="none" stroke="#6bb6d0" stroke-width="2" opacity=".55"/></svg>`;
 }
+function rankState(){
+ const points=Math.max(0,Number(stats().points)||0);
+ const unlockedCount=Math.min(rankLevels.length,Math.floor(points/RANK_POINTS));
+ const currentIndex=Math.max(0,unlockedCount-1);
+ const current=rankLevels[currentIndex];
+ const next=rankLevels[unlockedCount]||null;
+ const progress=unlockedCount>=rankLevels.length?100:Math.min(100,(points-unlockedCount*RANK_POINTS)/RANK_POINTS*100);
+ return {points,unlockedCount,current,next,progress};
+}
+function rankMarkup(){
+ const r=rankState();
+ return `<div class="oea-rank-panel" id="oeaRankPanel"><h3>CAREER RANK & ACHIEVEMENTS</h3><span class="muted">Ranks are earned through study points; course modules still unlock only in sequence.</span><span class="oea-rank-current">${r.current}</span><div class="oea-ship-progress"><i id="oeaRankProgress" style="width:${r.progress}%"></i></div><b id="oeaRankPoints">${r.points} / ${r.unlockedCount>=rankLevels.length?'MAX':(r.unlockedCount+1)*RANK_POINTS} points</b><p class="muted" id="oeaNextRank">${r.next?'Next achievement: '+r.next:'All career ranks unlocked.'}</p><div class="oea-rank-badges">${rankLevels.map((name,i)=>i<r.unlockedCount?`<span class="oea-rank-badge">${name}</span>`:`<span class="oea-rank-locked">${name}</span>`).join('')}</div></div>`;
+}
+function updateRank(){
+ const panel=$('#oeaRankPanel');if(!panel)return;const r=rankState();
+ panel.querySelector('.oea-rank-current').textContent=r.current;
+ const bar=$('#oeaRankProgress');if(bar)bar.style.width=r.progress+'%';
+ const points=$('#oeaRankPoints');if(points)points.textContent=r.points+' / '+(r.unlockedCount>=rankLevels.length?'MAX':(r.unlockedCount+1)*RANK_POINTS)+' points';
+ const next=$('#oeaNextRank');if(next)next.textContent=r.next?'Next achievement: '+r.next:'All career ranks unlocked.';
+ panel.querySelectorAll('.oea-rank-badge,.oea-rank-locked').forEach((el,i)=>{const on=i<r.unlockedCount;el.className=on?'oea-rank-badge':'oea-rank-locked';});
+}
 function renderShip(){
  const home=$('#home'); if(!home||$('#oeaShipPanel')) return;
  const parts=getParts();
  const panel=document.createElement('section');panel.id='oeaShipPanel';panel.className='oea-ship-panel';
- panel.innerHTML=`<h3>BUILD YOUR OFFSHORE VESSEL</h3><p class="muted">Complete each module to earn one ship component. English learning comes first.</p>${shipMarkup()}<div class="oea-ship-progress"><i style="width:${parts.length/16*100}%"></i></div><b>${parts.length}/16 components earned</b><p class="muted">${parts.length===16?'Your vessel is complete. All 16 modules finished!':parts.length?`Next component: ${partNames[parts.length]}`:'Start Module 01 to begin building your vessel.'}</p>`;
+ panel.innerHTML=`<h3>BUILD YOUR OFFSHORE VESSEL</h3><p class="muted">Complete each module to earn one ship component. English learning comes first.</p>${shipMarkup()}<div class="oea-ship-progress"><i style="width:${parts.length/16*100}%"></i></div><b>${parts.length}/16 components earned</b>${rankMarkup()}<p class="muted">${parts.length===16?'Your vessel is complete. All 16 modules finished!':parts.length?`Next component: ${partNames[parts.length]}`:'Start Module 01 to begin building your vessel.'}</p>`;
  const training=home.querySelector('h2'); if(training) training.parentNode.insertBefore(panel,training);
 }
 function updateShip(){
@@ -93,7 +116,7 @@ function updateShip(){
  panel.querySelectorAll('.oea-part').forEach((p,i)=>p.classList.toggle('on',parts.includes(i)));
  const bar=panel.querySelector('.oea-ship-progress i');if(bar)bar.style.width=(n/16*100)+'%';
  const b=panel.querySelector('b');if(b)b.textContent=n+'/16 components earned';
- const p=panel.querySelectorAll('p')[1];if(p)p.textContent=n===16?'Your vessel is complete. All 16 modules finished!':n?`Next component: ${partNames[n]}`:'Start Module 01 to begin building your vessel.';
+ updateRank();\n const p=panel.querySelectorAll('p')[1];if(p)p.textContent=n===16?'Your vessel is complete. All 16 modules finished!':n?`Next component: ${partNames[n]}`:'Start Module 01 to begin building your vessel.';
 }
 function awardParts(){
  const d=done(),parts=getParts();let changed=false;
