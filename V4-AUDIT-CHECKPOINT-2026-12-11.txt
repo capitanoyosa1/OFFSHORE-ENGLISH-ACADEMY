@@ -1265,3 +1265,14 @@ POINT 7 — VERSIONED QUESTION DENOMINATORS FOR SECTION AND FINAL EXAMS — 2026
 - Commits: index gate/score denominator 01f2d64a6347e6ae11c7c0f597f80e4eb0127c59; assessment engine 4e419d1f61bfe36cd9f7b727306da34f85bd2f6e; V29 evaluator 4b13f86c4a060b2a219f8a498774461649126874; README 6a04d12699650393b203bddde62ff0f968eb674c; SW cache 7439326e4c1675094b55189dfaafcb17fcd854de; README cache 7f1a4bcfe3dc20d79acafc7e72acc2f079f69dcf.
 - Current cache key: oea-course-v4-audit-repair-20261211av.
 - Point 7 advances provisionally from 43% to 44%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 12: GLOBAL COMPREHENSIVE-EXAM WRITING PROMPT REPAIR — 2026-12-12 00:06 UTC
+- Re-audited all 640 comprehensive-exam writing prompts across 128 lessons. Found repeated boilerplate concentrated in Modules 08–16, including repeated four-prompt blocks in Modules 08–14, five repeated prompts in Module 15 and repeated prompts in Module 16 Lessons 3–8.
+- Replaced 297 repeated prompt entries with lesson-specific Spanish instructions requiring English responses, covering deck inspection/cargo/cranes/rigging/lifting/permits; DP status/references/alarms/thruster failure/drift-off/drive-off/loss of position; navigation/COLREGs/radar/weather/bridge team; PSV supply/platform/backload/client reports; passenger embarkation/transfer/announcements; safety inspections/LSA/defect/risk reports; everyday onboard conversations; Master interview competencies; and communication under pressure.
+- Also found and corrected a repeated first writing prompt in Module 10 Lessons 1–7. Kept already unique prompts where appropriate.
+- Re-scanned all 640 writing prompts: 320 in Modules 01–08 and 320 in Modules 09–16; no duplicate within either half. Cross-half Bloom membership candidates were exact-checked and were false positives; no exact duplicate remains across the 640 prompts.
+- Re-scanned all 768 comprehensive-exam dialogue turns: 384 per half, no duplicate within either half and no cross-half possible match.
+- Updated course-data8.js through course-data16.js. Commits: M08 b9e7e9bf4f8327c23f9ff70bccf2b058aa2f2374; M09 3045e0ff63e2eaaa4545d646e9b62dcc1dd509e1; M10 75258f59be5c3e6cc0241d46cefc390eb1e25eda and 2d43e2b6eeeeaca90cba69737f83291415044dd0; M11 f086ec41d3a4f0d73d5cb7296849d581ceb3c2e6; M12 5a79bd65297ae90fac84e1d436880ce7ac26d066; M13 5491ad7d1af36068473d6383a7123fef75ef2f62; M14 10b82162fe88f932733e268fb37fb479a443cea0; M15 6e74ebbb867a013ec8aafcb2351ea16e94195bdf; M16 0993027d84233fd6587c6262562130056eb150bf.
+- Refreshed Service Worker cache and README to oea-course-v4-audit-repair-20261211ax. No production main/Pages changes.
+- Section 12 complete. Point 7 advances from 56% to 59%. This is a source/data duplicate audit, not a human review of every prompt's pedagogical quality or a device test. No final ZIP generated.
