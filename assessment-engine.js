@@ -41,8 +41,8 @@
     }));
   }
   function makeReading(c){
-    const source=[...(c.comprehension||[]),...((c.exam&&c.exam.reading_questions)||[])];
-    return source.slice(0,6).map(q=>{
+    const source=(c.comprehension||[]);
+    return source.slice(0,5).map(q=>{
       const options=q.opts||q.options||[];
       const correctIndex=Number.isInteger(q.a)?q.a:options.findIndex(x=>x===q.answer);
       const correct=options[correctIndex];
@@ -54,7 +54,7 @@
     }).filter(q=>q.q&&q.options.some(x=>x.correct));
   }
   function makeGrammar(c){
-    const source=[...((c.exam&&c.exam.grammar_questions)||[]),...(c.quiz||[])];
+    const source=(c.exam&&c.exam.grammar_questions)||[];
     return source.slice(0,6).map(q=>{
       const options=q.opts||q.options||[];
       const correctIndex=Number.isInteger(q.a)?q.a:options.findIndex(x=>x===q.answer);
