@@ -1006,3 +1006,10 @@ POINT 7 — ASSESSMENT SCORE INTEGRITY AND FULL-COURSE TEST MATRIX — 2026-12-1
 - Commits: index score range validation 83379401a755d3601dada43f83a5c231a74af46a; assessment-engine validation 25a5a70fc14a5272a53a9350650900c8ec7f18bd; V29 exam validation 93e00c9f828356a948a6a267a0bac75101b80879; sw cache b835eb0cb58fdbc67191a75cb61c2c650db3673d; README 961b1a404bed8c08490543d23e8e7434e911cb71.
 - Current cache key: oea-course-v4-audit-repair-20261211ae.
 - Point 7 advances provisionally from 18% to 20%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance tests remain external. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — EXAM SCORE VALIDATION AND RANDOMIZED ANSWER MAPPING — 2026-12-11 23:27 UTC
+- Added scoreMeetsThreshold() to validate every section and comprehensive-exam result before it can satisfy a lesson gate. It rejects non-finite, negative, over-total and zero-total records while preserving the required 80% section / 85% comprehensive thresholds.
+- assessment-engine.js now rejects invalid score writes and only compares against a previous best result if that previous result is also valid. The V29 evaluator rejects objective scores outside 0..total. saveBestComprehensiveExam() rejects invalid new scores and ignores invalid prior scores.
+- Verified the comprehensive exam's randomized objective-answer mapping across all 128 lessons: 1,920 objective questions (5 vocabulary generated from each lesson's terms + 5 grammar + 5 reading) were shuffled using the production algorithm; all correct answer indexes remained valid after shuffling. All 128 lessons also contain six dialogue turns, five writing prompts, five grammar questions and five reading questions.
+- Controlled boundary tests passed for section and exam thresholds and malformed score records. Cache key aligned to oea-course-v4-audit-repair-20261211ae.
+- Point 7 provisional progress advances from 20% to 22%. Points 5 and 6 remain 100% source/code audit complete; external Android/Chrome acceptance remains unclaimed. Production main/Pages untouched; no final ZIP generated.
