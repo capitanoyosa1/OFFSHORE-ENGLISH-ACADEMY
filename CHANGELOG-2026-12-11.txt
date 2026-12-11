@@ -4,6 +4,10 @@ Base: V29 commit 82acfe092efc867113e3fa846b1df7940c21d249
 Working branch: v4-audit-repair-2026-12-11
 
 CHANGES APPLIED
+4. index.html + assessment-engine.js
+   - Wired the five section tests into lesson rendering; they were previously implemented but never invoked by the lesson view.
+   - Added a mastery gate requiring at least 80% in vocabulary, listening, dialogue, reading and grammar, plus completed writing and speaking reviews.
+   - The mastery status refreshes immediately after a section test is graded.
 1. assessment-engine.js
    - Expanded dialogue checks to use up to six authored dialogue turns.
    - Expanded reading checks to use the lesson comprehension questions and the additional authored reading questions (up to six).
