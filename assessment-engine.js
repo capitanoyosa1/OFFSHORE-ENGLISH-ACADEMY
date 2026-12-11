@@ -6,7 +6,7 @@
   const storeKey = 'oea_section_tests_v2';
   const listen = (value,label='Listen') => { const encoded=encodeURIComponent(String(value??'')); return `<span class="audio-unit"><button type="button" class="action" data-speak="${esc(encoded)}">🔊 ${label}</button><button type="button" class="action" data-practice="${esc(encoded)}">🎙 Repeat</button><span class="practice-note"></span></span>`; };
   function readScores(){ try{const value=JSON.parse(localStorage.getItem(storeKey)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch(_){return {}} }
-  function writeScore(key,score,total){try{const all=readScores();all[key]={score,total,at:new Date().toISOString()};localStorage.setItem(storeKey,JSON.stringify(all));return true}catch(_){return false}}
+  function writeScore(key,score,total){try{const all=readScores(),previous=all[key];const oldScore=Number(previous?.score),oldTotal=Number(previous?.total);if(Number.isFinite(oldScore)&&Number.isFinite(oldTotal)&&oldTotal>0&&total>0&&oldScore/oldTotal>score/total)return true;all[key]={score,total,at:new Date().toISOString()};localStorage.setItem(storeKey,JSON.stringify(all));return true}catch(_){return false}}
   function stableOptions(correct, pool){const values=[...new Set([correct,...pool])].slice(0,4);let seed=[...String(correct)].reduce((n,ch)=>n+ch.charCodeAt(0),0);for(let i=values.length-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=seed%(i+1);[values[i],values[j]]=[values[j],values[i]];}return values.map(v=>({v,correct:v===correct}));}
   function renderQuiz(panel, id, title, questions, lessonKey){
     if(!panel || !questions.length)return;
