@@ -55,3 +55,17 @@ C. Review and improve modules 1–16 lesson-by-lesson; avoid broad mechanical su
 D. Review assessment engine/index/service worker/UI/audio/images/offline end-to-end.
 E. Update this checkpoint after each meaningful batch with commit hashes, findings, tests and unresolved issues.
 F. Only after full validation, mirror to OFFSHORE-ENGLISH-ACADEMY-TEST, verify test Pages, generate ZIP and validate ZIP contents. Keep production main untouched.
+
+
+AUDIT PASS — 2026-12-11 20:03 UTC (ALL 16 MODULE FILES)
+- Re-fetched course-data1.js through course-data16.js from the working branch and parsed all 16 module objects successfully.
+- Confirmed 8 lessons per module (128 total), 40 vocabulary entries per module (640 total), 32 phrase entries per module (512 total), and 8 reading passages per module (128 total).
+- Exact duplicate English vocabulary within an individual module: none detected in this pass (40 unique terms per module). This is NOT yet a cross-module or semantic duplicate clearance; global duplication remains to be checked.
+- Critical quality defect confirmed across all modules: all 128 lesson objectives use a generic “Communicate confidently and accurately about…” pattern; almost all scenarios use the same Chief Officer template regardless of lesson topic.
+- Vocabulary/example defect confirmed across all modules: 25 of 40 terms per module have blank pronunciation fields (400 blank pronunciations overall). Many vocabulary examples are mechanically templated (“was checked during [lesson title] and the result was entered in the report”), not genuine usage examples. The audit counted 20–25 such examples per module.
+- Phrase defect confirmed: many of the 512 phrase entries use formulaic and semantically awkward “INFORMATION / REQUEST” constructions that force a vocabulary term into “check” and repeat a lesson title. Spanish translations are frequently generic rather than faithful translations of the English sentence.
+- Reading defect confirmed: reading passages repeatedly reuse generic safety/reporting/handover language and mechanically insert lesson titles and terms; not enough authentic variety or targeted communicative practice.
+- Module 14 contains at least five malformed “during at the mess room” occurrences. Example: “The watch rotation was checked during at the mess room…” This is ungrammatical and must be corrected.
+- Grammar blocks contain cumulative-focus lists copied forward across lessons; lesson-level grammar explanations/examples are short and do not yet meet approved depth requirement.
+- Current conclusion: the first-pass edits to modules 1–12 are not pedagogically complete; modules 13–16 are also affected by systematic template content. No module should be marked fully audited or V4 complete yet.
+- Next work: replace mechanical templates with lesson-specific, natural maritime English; correct module 14 malformed constructions; build cross-module exact/semantic term audit; improve grammar teaching and Spanish translations; add pronunciation data where appropriate. Keep production main untouched.
