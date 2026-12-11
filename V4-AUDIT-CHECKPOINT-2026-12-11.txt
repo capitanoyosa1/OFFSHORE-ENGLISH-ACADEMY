@@ -852,3 +852,12 @@ POINT 6 — SECTION TEST RESULT PERSISTENCE HARDENING — 2026-12-11 23:04 UTC
 - Bumped the Service Worker cache from ...q to oea-course-v4-audit-repair-20261211r and aligned README.txt so installed clients can receive the assessment fix. Commits: sw.js 785f93e74217d0a88c0225804b00fbf5670836f1; README.txt 8c79b6f0a5f81aa0e332de6e4db55041d58fd5a0.
 - Re-fetched and verified the exact ...r cache key matches in sw.js and README.txt.
 - Point 6 provisional progress raised from 93% to 94%. Remaining: real browser/Android tests of lesson completion, exam exit/reset, quiz reward repeat prevention, rank/ship display, sequential locks, and actual storage quota/corruption recovery. Point 5 still awaits live Chrome/Android checks; Point 7 remains paused. Production main/Pages untouched; no ZIP generated.
+
+
+POINT 6 — FULL LESSON ASSESSMENT CONTENT COUNTS — 2026-12-11 23:05 UTC
+- Executed all 16 course-data scripts again in a controlled V8 runtime and checked the assessment source data for all 128 lessons.
+- Every lesson contains exactly 5 lesson-vocabulary entries, at least 6 dialogue lines (range 6–7), exactly 5 reading-comprehension questions, and exactly 5 grammar exam questions. No lesson falls below the approved five-question minimum for these assessment areas.
+- The assessment engine creates 5 vocabulary questions, 5 listening-labelled questions, up to 6 dialogue-speaker questions, 5 reading questions and 5 grammar questions from these source fields.
+- Known assessment-quality limitation remains: the Listening-labelled test currently asks for the meaning of a term while audio controls are available; its score does not prove that the learner actually listened or understood spoken audio. Dialogue currently checks speaker identification, not the learner's own response. These limitations remain assigned to Point 7's assessment-contract review and must not be described as verified listening/speaking proficiency.
+- Exit-exam source path was rechecked: confirmation precedes clearing the active exam DOM, current exam data is nulled, exam mode is exited, lesson tabs and vocabulary view are restored, and audio is stopped. Previously saved lesson progress is not deleted.
+- Point 6 provisional progress raised from 94% to 95%. Remaining device-level regression tests still required. No production main/Pages changes; no ZIP generated.
