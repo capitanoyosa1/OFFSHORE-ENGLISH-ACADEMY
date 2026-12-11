@@ -151,3 +151,15 @@ GRAMMAR DEPTH PASS — 2026-12-11
 - Service worker cache key is now oea-course-v4-audit-repair-20261211h.
 - Remaining written pronunciation hints are incomplete; TTS Listen controls exist for vocabulary, but actual voice output must be tested on Android.
 - No live browser/Android end-to-end test has been performed in this pass. Continue with SMCP phrase-by-phrase validation, full UI/audio/media/offline regression and final ZIP/test deployment only after those tests.
+
+
+SMCP TARGETED COMPLIANCE PASS — 2026-12-11
+- Rechecked the SMCP reference notes stored in the repository and corrected several lesson-specific mismatches.
+- Module 1 Lesson 2 (Watch handover): added the exact watch-transfer exchange “You have the watch now” / “I have the watch now”; rewrote the reading, dialogue, writing, speaking, comprehension and exam prompts around transfer of responsibility.
+- Module 7 Lesson 8 (Emergency reports): replaced misplaced fire-equipment terms with report-specific vocabulary: initial incident report, casualty status, initial notification, situation update and assistance request. Rewrote its passage, dialogue, tasks and assessments to match.
+- Module 10 Lesson 8 (Port approach): added standard helm/engine order practice, including “Port ten”, “Steady as she goes” and “Stop the engines”, with exact read-back and achieved-status reporting.
+- Module 16 Lesson 1: explicitly distinguished MAYDAY (distress), PAN-PAN (urgency) and SECURITE (safety information); rewrote reading, tasks and assessments to prevent category confusion.
+- Module 16 Lesson 2: rewrote the lesson around unclear radio messages, “Say again, please”, “Mistake … Correction”, phonetic alphabet, “No information” and “Stand by”; replaced the unrelated emergency-response reading/dialogue and aligned all assessments.
+- Added one ADVICE message-marker example; corrected PA practice marker to INFORMATION earlier. The examples are teaching material based on SMCP principles, not claims of official IMO wording.
+- Latest static quick audit after these corrections: 128 lessons; 640 normalized-unique vocabulary entries; 512 unique phrases; 128 unique readings and dialogues; zero mechanical vocabulary examples; zero missing task fields; grammar explanations minimum length 276 characters; one explicit ADVICE marker example; service-worker cache key oea-course-v4-audit-repair-20261211i.
+- Full line-by-line verification of every phrase against the complete user-supplied manual, and operational radio/regulatory review, remains pending.
