@@ -344,3 +344,28 @@ MEDIA / AUDIO / OFFLINE STATIC PASS — 2026-12-11
 - Commits: index image/audio hooks 4fd4c5309586175226acb3cad566462c6f54c707 and image map 6bde1cef12e82e44a1b5e389b345d7887fa47ad9; sw mapping/cache 1f6088206d46afd4eb41f950b13de3caf1c822ef; instructor crop 5bfeab691af030082f223f80ddf25d30112f6914; speaking bubble/term mode 8bcfe0aa6b7abf16e0a3e6191423b62ef02dc98b; scene image sizing 4b20a10f0132ff8687283d68e85a03a631cf0a3c; safety scene priority fefb47f32bd7ae96762ec3ec2604cc8ae8f51bf2.
 - Latest global content scan before the objective-only corrections: 16 modules / 128 lessons / 640 lesson terms; 640 normalized-unique terms, 512 unique phrase strings, 128 unique readings and 128 unique dialogues; no generic objectives/scenarios; five grammar assessment questions per lesson (640 total); three reading questions per lesson; 619 vocabulary pronunciation fields remain blank (TTS is available, but no invented phonetic hints were added).
 - End-to-end Android/browser audio, image loading, offline install/cache and term-scene selection still require live device testing. Unique per-lesson and exact per-term images remain incomplete; cover is still a static image, not the requested looping ship/waves video.
+
+
+CONTINUED AUDIT REPAIR — MODULES 1–3 — 2026-12-11
+- Re-audited the actual working-branch files rather than relying only on earlier checkpoint statements. Found that several previous “content rewrite” claims were incomplete in the current branch: Module 1 lessons 3–8 still reused a generic handover reading/dialogue/task pattern; Module 2 reused one dialogue, one model answer and one generic reading across all eight lessons; Module 3 reused one generic platform VHF dialogue and dialogue task across all eight lessons.
+- Module 1 repaired and committed:
+  - Rewrote all eight lesson objectives, scenarios, dialogues, dialogue tasks, writing tasks, model answers, speaking prompts, exam dialogue turns and Spanish writing prompts.
+  - Rewrote all eight reading passages and supplied five distinct comprehension questions per lesson (40 total); synchronized comprehensive-exam reading questions.
+  - Replaced the repeated generic quiz questions with 24 lesson-specific questions.
+  - Repaired incomplete/truncated common-error guidance in the eight grammar assessment blocks.
+  - Commits: ec77221703f70362210a4a1546817a6a93bafb79 (objectives/dialogues/tasks); b98fa2de1d9e4f5f365e98460e5f8c3ded3daae0 (quiz/common-error fixes); 1719a9a1cd376457e593b2227b63658cc525e2ed (readings and 40 aligned comprehension questions); 63866dc2f50ccdeb0439f5576dd0a97cf72ef68b (restored all eight distinct dialogue task prompts).
+- Module 2 repaired and committed:
+  - Rewrote all eight objectives, scenarios, six-line dialogues, dialogue tasks, model answers, writing tasks, speaking prompts, exam dialogue turns and Spanish writing prompts for crew task allocation, PPE instructions, supervision, correction of mistakes, toolbox talks, unsafe conditions, team coordination and checking understanding.
+  - Rewrote all eight reading passages and supplied five distinct comprehension questions per lesson (40 total); synchronized exam reading questions.
+  - Replaced all 24 lesson quiz questions with specific grammar/reading checks and complete authored grammar examples.
+  - Commits: 774e5393cac766e4ad2afc479ec8d46bd7ef5077; 0e0bf486fb4d47a462f052f63cdc871bb1692114.
+- Module 3 repaired and committed:
+  - Rewrote all eight objectives, scenarios, dialogues, dialogue tasks, model answers, writing tasks, speaking prompts, exam dialogue turns and Spanish writing prompts for initial VHF contact, approach, permission/clearance, cargo coordination, delay reports, weather, standby and operation close-out.
+  - Expanded each lesson to five content-based reading questions (40 total), synchronized exam reading questions, and replaced generic quiz templates.
+  - Commits: 17d134ad41e33548a91882ffb4e868b8808f5f5e; 407c0459d36473d9e304864a0ed26c0dd83c6465.
+- Static verification after these repairs:
+  - Modules 1–3 each contain 8 lessons, 40 reading questions, 24 lesson quiz questions, 8 unique lesson dialogues, 8 unique dialogue tasks, 8 unique model answers and 8 unique reading passages.
+  - Module 1 has 51 distinct dialogue lines; Modules 2 and 3 have 48 distinct dialogue lines each.
+  - Each lesson's reading comprehension set matches its exam reading-question set.
+  - All writes target only v4-audit-repair-2026-12-11. Production main and GitHub Pages have not been changed.
+- NEXT: continue the same detailed repair from Module 4 onward. The global audit still shows repeated dialogue lines in Modules 4, 7, 8, 13 and 16; repeated model answers in Modules 4, 5, 9, 10, 14 and 15; and boilerplate quiz questions across the remaining modules. Continue re-auditing the current branch after each batch; do not declare V4 complete until all modules, images, audio, browser, Android and offline flows are verified.
