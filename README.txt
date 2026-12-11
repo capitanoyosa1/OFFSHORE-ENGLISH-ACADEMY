@@ -43,9 +43,9 @@ IMAGES
 OFFLINE / PWA
 - The service worker caches the app shell, 16 course-data files, assessment engine, update script, instructor resources, module-card images, icons and manifest.
 - Offline study and locally saved progress are intended to remain available after a successful online installation.
-- Writing/speaking reviews and speech recognition require internet. Offline submissions remain pending until reviewed online.
+- Writing/speaking reviews and speech recognition require internet. Offline submissions remain pending until reviewed online; queued text reviews retry automatically on reconnect or app startup while online. Failed requests remain queued.
 - TTS offline availability depends on the English voice installed in the device's Android Text-to-speech engine.
-- Cache key: oea-course-v4-audit-repair-20261211l.
+- Cache key: oea-course-v4-audit-repair-20261211n.
 
 IMPORTANT LIMITS
 This is an audit-repair branch, not a production release or a claim of commercial launch readiness. No full Android/browser end-to-end test has been completed in this turn. Exact per-lesson/per-term imagery, the cover video, pronunciation guidance for most terms, live offline behavior and final SMCP/manual cross-check remain open.
