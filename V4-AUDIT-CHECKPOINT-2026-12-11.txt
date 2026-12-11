@@ -693,3 +693,9 @@ POINT 5 — STALE REVIEW RESPONSE GUARD — 2026-12-11
 - Commit: index.html c235745b762763f4765e8e2c9261558d6296df1e.
 - Verification pending: re-fetch index.html and confirm guard, queue merge, and record validation remain present. No browser/API/Android test performed.
 - Point 5 provisional progress remains 69% until this latest patch is re-fetched and verified; actual device tests are still required.
+
+POINT 5 — RETRY OF SUBMISSIONS ARRIVING DURING SYNC — 2026-12-11
+- Closed another reconnect edge case: when a new pending submission arrived while an automatic sync pass was already running, its online event could be ignored by the single-flight guard. The new item would then wait until another reconnect or app restart.
+- Added a bounded follow-up pass only when the queue contains a record that was not part of the just-finished snapshot. Failed records from the original pass are not immediately looped, avoiding an endless retry loop; newly arrived records receive one processing pass.
+- Commit: index.html 662797145f226fffdced6579f07657bb70bb32c4.
+- Verification pending: re-fetch and check the follow-up condition and all prior concurrency guards. This remains static source verification only.
