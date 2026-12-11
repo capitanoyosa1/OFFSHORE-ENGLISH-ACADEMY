@@ -221,3 +221,9 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-11 — POINT 7 WRITING/SPEAKING REVIEW QUEUE INTEGRATION
 - Verified review key/type consistency across save, queue, sync and completion gate. A review passes only when marked done with no newer pending replacement.
 - Verified stale in-flight network responses cannot certify or delete a newer queued submission; failed items remain pending. Source-level concurrency/persistence check only; real network/device tests remain pending. Point 7 advanced provisionally 32% → 34%. Cache key remains oea-course-v4-audit-repair-20261211aj. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-11 — POINT 7 SECTION 1: RANK / POINT / SHIP PERSISTENCE
+- Reconciled the progress record: checkpoint had an older 32% entry, while latest changelog and user-visible recovery state showed 34%; preserved 34% as working baseline.
+- Rechecked safe stats sanitization, visible storage warning node/helper, ship component recovery and duplicate prevention, completion/quiz reward ordering, and the 21-rank / 16-part totals.
+- Source-level/deterministic review only; no actual Android storage-quota test. Section 1 complete; point 7 advanced 34% → 36%. Cache key aligned: oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
