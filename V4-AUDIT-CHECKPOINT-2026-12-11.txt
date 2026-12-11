@@ -268,3 +268,12 @@ DETAILED CONTENT REPAIR — MODULE 12 (PASSENGER & PERSONNEL TRANSFERS) — 2026
 - Re-fetched and parsed course-data12.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
 - Commit: e888400c4f368a2ae908cf05546bd44ebd21bdc4.
 - Module 12 remains subject to company passenger-transfer procedure review, language-level review and runtime tests.
+
+
+DETAILED CONTENT REPAIR — MODULE 13 (SAFETY OFFICER & INSPECTION MANAGEMENT) — 2026-12-11
+- Rewrote all eight lessons for safety rounds/hazard observations, firefighting equipment, LSA inspections, defect reporting/corrective action, maintenance traceability, risk assessment, toolbox talks and inspection reporting/close-out.
+- Replaced 32 generic phrases with specific inspection and safety-management communications and Spanish translations.
+- Rebuilt 24 distinct comprehension questions (three per lesson), synchronized exam reading checks and updated grammar integration examples.
+- Re-fetched and parsed course-data13.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
+- Commit: 95f4d2c34e3ad55fc4f6465ec09ab70a248d6ac2.
+- Module 13 remains subject to company SMS, SOLAS/LSA/FFA maintenance requirements and maker-instruction cross-check; this training content does not replace approved checklists or competent inspection.
