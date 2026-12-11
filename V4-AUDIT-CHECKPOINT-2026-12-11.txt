@@ -588,3 +588,16 @@ PUNTO 7 — VALIDACIÓN DE RESPUESTAS, OPCIONES Y CAMPOS DE CONTENIDO (2026-12-1
 - Resultado: cero anomalías estructurales en estas categorías. Esto no certifica la exactitud pedagógica de cada respuesta ni el comportamiento visual en navegador.
 - Punto 7 actualizado de 30% a 40%.
 - Corrección aritmética del promedio: la tabla anterior (100,100,100,55,50,90,30) suma 525, por lo que su promedio correcto era 75.0%, no 74.3%. La tabla actual (100,100,100,55,50,90,40) suma 535; promedio correcto 76.4%.
+
+
+PUNTO 7 — CONSISTENCIA DE CLAVES Y PUERTAS DE EVALUACIÓN (2026-12-11, CONTINUACIÓN)
+- Se volvieron a descargar index.html, oea-update.js y assessment-engine.js desde la rama de auditoría.
+- Tests por sección: el motor guarda en oea_section_tests_v2 con claves m{n}_l{id}_{testId}; sectionTestStatus() en index.html lee la misma clave base y los cinco IDs requeridos (vocabTest, listeningTest, dialogueTest, readingTest, grammarTest). Coincidencia confirmada.
+- Umbrales: los cinco tests requieren >=80%; examen integral requiere >=85%; writing y speaking requieren estado done. El botón de completar vuelve a comprobar todas esas condiciones antes de conceder los 20 puntos y marcar la lección.
+- Examen integral: se confirmó que el envío guarda oea_exam_v2_{mi-id}; el gate V29 lee esa misma clave, calcula percent y passed y bloquea la finalización si no existe aprobación explícita (passed=true y passMark=85). La corrección del checkpoint anterior está presente en los archivos descargados.
+- Salida del examen: el control EXIT confirma, elimina el contenido activo del intento y regresa a las secciones de estudio; no se encontró persistencia de respuestas individuales del intento.
+- Revisión offline: escritura/speaking quedan en cola y no desbloquean la lección; al reconectar el aviso indica que deben reenviarse manualmente. No se presenta como sincronización automática.
+- Observación pendiente/no corregida: el resultado de writing/speaking se marca done tras la revisión LanguageTool de gramática/ortografía, pero no hay evaluación semántica de exactitud marítima ni medición fonética. La interfaz ya aclara que no certifica pronunciación; el usuario debe interpretar estas revisiones como apoyo lingüístico, no como aprobación profesional de contenido operacional.
+- Observación técnica menor: writeScore() de assessment-engine.js no captura errores de cuota/denegación de localStorage; en ese caso el navegador podría no guardar el resultado y el gate permanecería pendiente. No se alteró sin prueba de fallo real para evitar cambiar la persistencia sin necesidad.
+- Resultado: consistencia estática de claves y condiciones confirmada; falta todavía prueba interactiva real en navegador/Android con datos nuevos, reintentos, rechazo, aprobación y almacenamiento lleno/dañado.
+- No se modificó código en esta tanda. Punto 7 permanece en 40% hasta completar pruebas funcionales adicionales; promedio permanece 76.4%. Rama main y GitHub Pages siguen intactas.
