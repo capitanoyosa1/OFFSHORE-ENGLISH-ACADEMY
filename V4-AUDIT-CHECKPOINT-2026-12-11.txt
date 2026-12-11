@@ -313,3 +313,13 @@ DETAILED CONTENT REPAIR — MODULE 16 (SMCP RADIO COMMUNICATION & FINAL ASSESSME
 - Re-fetched and parsed course-data16.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
 - Commit: 400901fcfca6920031947b0b0651c25b6ac6ec82.
 - Module 16 remains subject to authoritative SMCP/ITU radio procedure verification, audio pronunciation checks and runtime/device testing.
+
+
+GLOBAL GRAMMAR-ASSESSMENT REPAIR — 2026-12-11
+- Audited all 128 lesson assessment blocks and found that the prior grammar assessment questions were generic boilerplate, with writing prompts in Modules 14–15 mechanically repeating lesson titles.
+- Rebuilt all 640 grammar assessment questions: five per lesson, drawn from that lesson's grammar rule, examples, common-error explanation and integrated maritime examples. Replaced the first weak generic grammar practice item in every lesson with a lesson-specific example.
+- Rewrote all 16 writing prompts in Modules 14–15 to specify the actual conversational or Master-interview task, removing the title-insertion wording.
+- Updated assessment-engine.js so Reading uses only the three distinct comprehension questions (it previously appended the same three exam questions and counted duplicates twice), and Grammar uses only the five dedicated lesson grammar questions (not the unrelated generic quiz pool).
+- Static re-fetch audit: 128 lessons; exactly five grammar assessment questions per lesson (640 total); three unique reading comprehension questions per lesson; zero mismatched comprehension/exam-reading sets; zero generic writing-title constructions; zero weak generic first grammar quiz items; all 128 grammar blocks retain examples.
+- Commits: modules 1–4 grammar repair (per-module history); modules 5–8 e7fecc55b608e37cce9e62c036a2aaf27f1b9317, c68dcb349b718eaba1f04b0fe02733458eabaee2, 3bab22431825fe80b480138b374cb9648ca47668, 2061863c4300bc5bc6e9e6677ce802e9dc155317; modules 9–12 ad7dc41499d7eddefedffb1c5c7c19a95990b335, 060a21278f084e941834097d53afa41dec32f6ec, a054856b3c5e7574685d597a66a4e83906270389, 1fbe941dd6f3a9d97b1f597d1bd3d831c36da3de; modules 13–16 809b906074ef4fc4242a99ed3b400c442524be10, 58b3f657ac3a43c17068f9ef8a4b7fe4e2878d, 1550172ccc546ef570a130628e0a9261d15f992b, 08251054ad0d8cebf406a20c5aa2ae8812fe4f08; assessment engine d482389c0da1f027210f729bfef0be608f21b55e and 41da05878fbd9d477d5e7a188272b8ad69c1a0cd.
+- This is a static content/logic check. Browser/Android testing remains required.
