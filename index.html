@@ -178,6 +178,10 @@ async function flushPendingReviews(){
     const issues=(data.matches||[]).slice(0,12).map(m=>({message:m.message,context:m.context?.text||'',replacements:(m.replacements||[]).slice(0,3).map(x=>x.value)}));
     const summary=issues.length?issues.map((x,i)=>`${i+1}. ${x.message}\\nText: ${x.context}\\nSuggestions: ${x.replacements.join(' / ')||'Review manually'}`).join('\\n\\n'):'No major grammar or spelling issues were detected.';
     const note=(item.type==='speaking'?'Speech transcript received and checked for language only. Pronunciation and operational accuracy are not certified.\\n\\n':'')+summary;
+    // Do not let an older network response certify a newer replacement submission.
+    const latestForItem=pendingReviews();
+    const isStillCurrent=latestForItem.some(current=>current.key===item.key&&current.type===item.type&&current.created===item.created&&current.value===item.value);
+    if(!isStillCurrent)continue;
     saveReview(item.key,item.type,item.value,'done',note);
     completed.push(item);
    }catch(error){/* Keep failed items pending for the next online retry. */}
