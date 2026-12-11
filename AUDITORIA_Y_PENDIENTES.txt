@@ -79,3 +79,10 @@ VERIFICADO EN CÓDIGO:
 - Se incrementó la versión de caché del Service Worker.
 PENDIENTE:
 - Probar reproducción real en Android y verificar todos los botones de cada módulo; esta corrección está revisada a nivel de código, no certificada en dispositivo.
+
+
+11 DEC 2026 — AUDITORÍA ESTÁTICA DE LOS 128 TEMAS
+- Se creó AUDITORIA-CONTENIDO-V4-2026-12-11.txt con inventario y métricas de repetición de los 16 archivos de curso.
+- Resultado principal: 640 términos de vocabulario con 315 formas distintas; 512 frases con 104 distintas; 768 turnos de diálogo con 192 textos distintos; 384 preguntas de quiz con 130 enunciados distintos.
+- Se identificaron plantillas repetidas en ejemplos, lecturas, diálogos y preguntas. Las repeticiones SMCP esenciales deben conservarse como repaso intencional, pero no presentarse como contenido nuevo.
+- La auditoría de contenido y la reescritura pedagógica de los 16 módulos siguen pendientes; no se declara V4 terminada.
