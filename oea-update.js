@@ -335,7 +335,8 @@ function oeaShowBubble(phrase){
  bubble.classList.add('show');
 }
 
-// Mostrar el instructor al pulsar la bocina.
+// Mostrar el instructor al pulsar cualquier control de audio, incluido el icono sin texto.
+function oeaPhraseFromControl(button){const raw=button.dataset.speak||button.dataset.audioText||button.dataset.audio||'';if(raw){try{return decodeURIComponent(raw)}catch(error){return raw}}const label=button.getAttribute('aria-label')||button.title||'';if(label&&!/^(listen|speaker|audio|play audio)$/i.test(label.trim()))return label.replace(/^(listen to|play)\\s*/i,'').trim();const host=button.closest('.word,.dialogue,.listen-row,.quizq,.exam-question');if(!host)return '';if(host.matches('.word'))return host.querySelector('b')?.textContent||'';if(host.matches('.listen-row'))return host.querySelector('p')?.textContent||'';const copy=host.cloneNode(true);copy.querySelectorAll('button,.audio-unit,.practice-note').forEach(x=>x.remove());return copy.textContent.replace(/\\s+/g,' ').trim();}
 document.addEventListener('click', event => {
  const target = event.target;
 
@@ -348,17 +349,12 @@ document.addEventListener('click', event => {
   return;
  }
 
- const button = target.closest('[data-speak]');
+ const button = target.closest('[data-speak],[data-audio-text],[data-audio],button[aria-label*="listen" i],button[title*="listen" i],button.speaker,button.audio-icon') || (target.closest('button') && /^(🔊|🔈|🔉|speaker)$/i.test(target.closest('button').textContent.trim()) ? target.closest('button') : null);
 
  if(!button) return;
 
- let phrase = '';
-
- try{
-  phrase = decodeURIComponent(button.dataset.speak || '');
- }catch(error){
-  phrase = button.dataset.speak || '';
- }
+ const phrase = oeaPhraseFromControl(button);
+ if(!phrase) return;
 
  oeaAudioStarted = false;
 
