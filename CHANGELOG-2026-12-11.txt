@@ -84,3 +84,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Static checks: 24 lessons, 120 comprehension questions, 72 quiz questions; unique lesson dialogues/tasks/model answers/readings per lesson; exam reading questions synchronized with comprehension.
 - Commits: ec772217, b98fa2de, 1719a9a1, 63866dc2, 774e5393, 0e0bf486, 17d134ad, 407c0459.
 - Remaining work includes Modules 4–16 content review and all browser/device/offline/media acceptance tests. This is not a launch-ready release.
+
+2026-12-11 — MODULE 04 CONTENT REPAIR
+- Rebuilt technician/maintenance communication and assessments across all eight lessons.
+- Eight distinct dialogues, model answers and tasks; 40 unique comprehension questions; 24 lesson quiz questions; exam reading bank synchronized.
+- Commit: 744d70990fd0f58fa83b3dc0ca19548696570ec2.
