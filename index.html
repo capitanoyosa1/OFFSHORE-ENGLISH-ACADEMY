@@ -45,7 +45,7 @@
 <script src="course-data16.js"></script>
 <script>
 const COURSE_MODULES=window.OEA_MODULES;
-let mi=0,li=0;const $=x=>document.querySelector(x),done=()=>{try{const v=JSON.parse(localStorage.getItem('oea_done')||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return {}}},stats=()=>{try{const v=JSON.parse(localStorage.getItem('oea_stats')||'{"points":0}');return v&&typeof v==='object'&&!Array.isArray(v)?{...v,points:Math.max(0,Number(v.points)||0)}:{points:0}}catch(e){return {points:0}}};
+let mi=0,li=0;const $=x=>document.querySelector(x),done=()=>{try{const v=JSON.parse(localStorage.getItem('oea_done')||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return {}}},stats=()=>{try{const v=JSON.parse(localStorage.getItem('oea_stats')||'{"points":0}');if(!v||typeof v!=='object'||Array.isArray(v))return {points:0};const points=Number(v.points);return {...v,points:Number.isFinite(points)&&points>=0?Math.floor(points):0}}catch(e){return {points:0}}};
 function saveStats(s){try{localStorage.setItem('oea_stats',JSON.stringify(s));const node=$('#points');if(node)node.textContent=s.points+' PTS';return true}catch(e){const warning=$('#storageWarning');if(warning)warning.textContent='Device storage is unavailable or full. Your study progress may not be saved; copy important answers before leaving.';return false}}
 function show(id){stopOeaAudio();['home','modules','lessons','lesson'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));scrollTo(0,0);refreshOverall()}
 function completedLessonCount(d=done()){return COURSE_MODULES.reduce((sum,m,mi)=>sum+m.lessons.filter(l=>d[mi+'-'+l.id]===true).length,0)}
