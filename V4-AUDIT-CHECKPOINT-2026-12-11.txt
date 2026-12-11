@@ -1242,3 +1242,10 @@ POINT 7 — SECTION 11: RANDOMIZED ANSWER OPTIONS PER NEW ATTEMPT — 2026-12-12
 - Deterministic simulation of 30 seeds produced 12 distinct four-option orders; the correct answer remained at the returned answer index in every case.
 - Verified Service Worker and README cache keys are aligned at oea-course-v4-audit-repair-20261211at. Source-level simulation only; no browser exam run performed.
 - Section 11 complete. Point 7 advances from 54% to 56%. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — EXECUTABLE LOCAL-STORAGE LOGIC TESTS FOR BOTH MASTERY TRACKERS — 2026-12-11 23:49 UTC
+- Executed the actual extracted language-error tracker functions against a controlled in-memory localStorage substitute. Five tests passed: issue count saved; duplicate submission ID ignored; first clean review remains unresolved; second distinct clean review marks mastered; recurrence resets mastery.
+- Executed the actual assessment-engine readScores()/writeScore()/updateMastery() functions against controlled localStorage. Five tests passed: first miss recorded; one correct retest insufficient; second consecutive correct retest masters the question; lower retry preserves the previous best score while updating lastScore; later incorrect answer resets mastery.
+- Executed the actual sectionTestStatus() function with controlled course data and stored records. Three cases passed: unresolved weak question blocks a section despite 80% score; mastered weak question permits an 80% pass; a score below 80% still blocks.
+- These are controlled logic/storage tests of the authored functions, not live browser/Android execution or LanguageTool network tests.
+- Point 7 advances provisionally from 41% to 42%. Points 5 and 6 remain 100% source/code audit complete; external Android/Chrome acceptance remains outstanding. Current cache key: oea-course-v4-audit-repair-20261211at. Production main/Pages untouched; no final ZIP generated.
