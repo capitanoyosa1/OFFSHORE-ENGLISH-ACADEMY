@@ -467,3 +467,13 @@ DETAILED CONTENT REPAIR — MODULE 16 (COMMUNICATION UNDER PRESSURE) — 2026-12
 - Static checks: 8 unique dialogues/tasks/model answers; 36 unique reading questions; 24 quiz questions.
 - Commit: 76181a9a7ad8b94ffaa739db3e1d8db1b1169976.
 - Both module changes remain on the audit branch; no production main or Pages deployment.
+
+GLOBAL DUPLICATION AUDIT — 2026-12-11
+- Examined all 128 lessons across all 16 course-data files.
+- Vocabulary: 640 maritime terms; 0 repeated English headwords across lessons.
+- Vocabulary examples: 640; 0 exact duplicates.
+- Phrase bank: 512 phrases; 0 exact repeated phrases.
+- Reading passages: 128; 0 exact repeated passages.
+- Dialogue duplication was found in Modules 9, 10 and 11 (same 5 of 6 turns repeated across all eight lessons in each module). Rebuilt all 24 dialogues with 48 unique dialogue lines per module. Commits: d749b66fafac27beb641a5b60e06d4af30f8ea97; 4f489f8d44d57663110da8786138800fa5008614; 819510641fb9f8e65020b8ecea23448f6aaf6605.
+- A further exact duplicate comprehension question was identified between lessons 2.6 and 3.6; correct it during the next cleanup pass.
+- Two generic quiz prompts remain duplicated in Module 16 lessons 1 and 2; correct them during the next cleanup pass.
