@@ -907,3 +907,20 @@ POINT 6 — PRESERVE BEST SECTION-TEST SCORE ON RETAKES — 2026-12-11 23:10 UTC
 - Re-fetched all three files and verified the best-score guard exists and the cache keys match exactly: oea-course-v4-audit-repair-20261211t.
 - Ran four deterministic logic cases: pass then lower retake preserves the pass; fail then pass upgrades the score; higher percentage across differing totals is preserved; first score is saved. All four passed. This was a controlled logic check, not a live browser/localStorage test.
 - Point 6 remains provisionally 95% pending real Chrome/Android regression. Point 5 remains 86% pending installation/offline/device checks. Point 7 remains paused. Production untouched; no ZIP.
+
+POINT 5 — PWA / OFFLINE SOURCE-LIFECYCLE AUDIT — 2026-12-11 23:11 UTC
+- Inspected the current Service Worker and PWA manifest in the audit branch. Confirmed install, activate and fetch listeners; skipWaiting(); clients.claim(); navigation fallback logic; cache lookup/open logic; valid JSON manifest with name, start_url, scope and icons; index registers the Service Worker; and the app attempts pending-review synchronization on the online event.
+- Confirmed no controllerchange handler is present in index.html. This is recorded as a remaining update-transition concern to validate on Android/Chrome; no automatic reload behavior is claimed.
+- Static source checks passed for the listed lifecycle elements. They do not prove successful install, update activation, browser cache behavior, or offline media playback.
+- Point 5 advanced provisionally from 86% to 88% for closing this source-level lifecycle review. Remaining work is device-dependent: install/update, cold offline launch, cached image/audio playback, online/offline review queue, persistence across update, and storage pressure. No real-device checks are marked passed.
+
+POINT 6 — ALL-LESSON ASSESSMENT DATA VALIDATION — 2026-12-11 23:11 UTC
+- Parsed the actual JSON payloads embedded in all 16 course-data files from the audit branch, not just regex-counted snippets.
+- Validated all 128 lessons: exactly five vocabulary items each; at least six dialogue lines; at least five reading questions; at least five grammar questions; at least five speaking prompts; and every reading/grammar correct-answer index resolves to an available option.
+- Result: 16 modules and 128 lessons parsed; all six validation categories passed with zero reported exceptions.
+- Together with the best-score-on-retake fix and four deterministic retake cases recorded above, Point 6 advanced provisionally from 95% to 97%. Remaining 3% is live browser/device regression and cannot be represented as completed by static checks.
+
+POINT 7 — INTEGRATION AUDIT STARTED — 2026-12-11 23:11 UTC
+- Began the integration inventory using the same branch state: mapped the lesson renderer to all five generated section tests and confirmed renderLesson() replaces each section's innerHTML before invoking renderOEASectionTests(), so repeated lesson rendering does not accumulate old test cards in those panels.
+- Point 7 is no longer marked “paused”; it is now 5% (initial integration mapping only). Full integration audit remains dependent on closing Points 5 and 6, followed by cross-feature checks and end-to-end regression.
+- These are source/data validations only; no real browser or Android execution is claimed. Production branch and GitHub Pages remain untouched. No final ZIP generated.
