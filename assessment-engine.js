@@ -120,6 +120,13 @@
     const key=lessonKey(mi,lesson),scores=readScores();
     return sections.every(id=>{const s=scores[key+'_'+id];return !!s&&s.total>0&&s.score/s.total>=.8;});
   };
+  window.oeaComprehensiveExamPassed=function(mi,li){
+    const lesson=window.OEA_MODULES?.[mi]?.lessons?.[li];if(!lesson)return false;
+    try{
+      const result=JSON.parse(localStorage.getItem('oea_exam_'+mi+'-'+lesson.id)||'null');
+      return !!result&&result.version>=3&&result.listeningTotal>=5&&result.total>0&&result.correct/result.total>=.85;
+    }catch(_){return false;}
+  };
   window.renderOEASectionTests=function(mi,li){
     const lesson=window.OEA_MODULES?.[mi]?.lessons?.[li];if(!lesson)return;
     const c=lesson.content||{},key=lessonKey(mi,lesson);
