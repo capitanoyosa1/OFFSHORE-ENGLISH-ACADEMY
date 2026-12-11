@@ -393,3 +393,10 @@ DETAILED CONTENT REPAIR — MODULE 6 (PUBLIC ADDRESS ANNOUNCEMENTS) — 2026-12-
 - Static checks: 8 unique dialogues, 48 unique dialogue lines, 8 unique model answers/tasks, 40 unique comprehension questions and 24 unique quiz questions.
 - Commits: e8b73b9b2ee4a35305a0df26288a91f13e8bef29; 15a4a960565875313dce48b99928756a26abe902; ef571e29d086e354d2a3bc7a36936e6b79131d50; 2754b4b45a04ff670d789f84336ec0616b43231e.
 - Continue with Module 7 and onward. No production main or GitHub Pages changes.
+
+DETAILED CONTENT REPAIR — MODULE 7 (MARITIME EMERGENCIES) — 2026-12-11
+- Rewrote all eight emergency dialogues, dialogue tasks and model reports for fire, man overboard, abandon ship, flooding, collision, medical emergency, oil spill and structured emergency reports. The wording distinguishes confirmed facts from unknowns and defers all actions to the vessel's approved procedures and Master's authority.
+- Replaced the shared generic emergency dialogue/model-answer template; 8 unique dialogues, 48 unique dialogue lines, 8 unique tasks and 8 unique model reports.
+- Expanded each lesson's reading comprehension to five questions (40 total), synchronized the exam reading bank and replaced generic quiz questions. Duplicate checks were repeated and corrected: final counts 40 unique reading questions and 24 unique quiz questions.
+- Commits: 370e613316bc4672d2c0412942204a6f195f578d; 935079a47049ff5267917d6f4b685230f5f99570; 6e539fe9844a62b63b855ee1aba7a0f07e054ea6.
+- Continue Module 8 onward. No production main or GitHub Pages changes.
