@@ -1105,3 +1105,10 @@ POINT 7 — RANK POINT STORAGE SANITIZATION — 2026-12-11 23:38 UTC
 - Commits: index points sanitization 44e298707c2583157ae4015173248804fed5a890; sw cache 94fa6b9832fad5b72f9afd052e632bb4c427632b; README cache 0f4ba4359fda2c73c7df1bdbfe4ae7daf271c1bf.
 - Current cache key: oea-course-v4-audit-repair-20261211al.
 - Point 7 advances provisionally from 31% to 32%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — STORAGE FAILURE VISIBILITY FOR PROGRESSION REWARDS — 2026-12-11 23:40 UTC
+- Found that the code attempted to display a storageWarning message when localStorage failed, but the index had no element with that ID. As a result, some storage/quota warnings were silently discarded.
+- Added a persistent, initially hidden live-status notice after the header and a shared window.showStorageWarning() helper. saveStats() and Service Worker registration errors now reveal it; oea-update.js uses the same helper when a ship component cannot be persisted. The learner is explicitly told to free storage and retry rather than silently losing a reward.
+- Commits: index UI/helper 0962813d6639df027bd337d371104beb193c98a5; oea-update ship warning a0af5df9c6c3601ab9af9d925476fcdc5a6fee15; sw cache c9b82aaaf7236b77e286a5a4e4cc48e35a4a11d3; README cache 0e6c6a9171128331628b3b090fc955a30d485172.
+- Current cache key: oea-course-v4-audit-repair-20261211an.
+- Point 7 advances provisionally from 32% to 33%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
