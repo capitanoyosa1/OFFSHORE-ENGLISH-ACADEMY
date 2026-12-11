@@ -630,3 +630,21 @@ PUNTO 1 + PUNTO 7 — AUDITORÍA GLOBAL DE DUPLICACIONES Y REPARACIONES (2026-12
 - Verificación posterior: los 16 archivos vuelven a descargarse desde la rama; JSON válido; 16 módulos / 128 lecciones. Recuento global: 640 términos ingleses sin duplicados exactos normalizados, 640 significados españoles sin duplicados, 640 preguntas de lectura sin duplicados, 640 preguntas de gramática sin duplicados y 771 intervenciones de diálogo sin duplicados exactos.
 - Resultado: los tres casos detectados están corregidos y la segunda pasada no encuentra duplicaciones exactas en esos cinco grupos. Esto no excluye sinónimos semánticos no idénticos; se continuará revisando por contexto.
 - Punto 1 se mantiene en 100% (la pasada final confirma la reparación). Punto 7 sube de 50% a 55%. Promedio: (100+100+100+55+50+90+55)/7 = 78.6%. Falta prueba funcional real en navegador/Android. No se modificó main ni GitHub Pages.
+
+
+POINT 7 — INTEGRATION AUDIT RESUMED — 2026-12-11
+- Re-opened the current branch files index.html, assessment-engine.js, oea-update.js, sw.js and README.txt. This is a direct source review, not an Android/browser end-to-end test.
+- Confirmed the five section-test result IDs written by assessment-engine.js match the IDs read by index.html sectionTestStatus(): vocabTest, listeningTest, dialogueTest, readingTest and grammarTest. Each must have a stored result with >=80%; the completion handler also requires writing and speaking review status "done" and a comprehensive exam objective score >=85%.
+- Confirmed writing/speaking reviews use online LanguageTool checks; offline or failed checks are queued as pending and do not satisfy the completion gate.
+- Confirmed comprehensive exam requires all objective questions answered and all dialogue turns, final report and five writing responses non-empty. Exam exit clears the active attempt and returns to lesson material. Successful submission saves objective score under oea_exam_v2_<module-lesson>.
+- Confirmed sequential module unlocking is based on every lesson in all preceding modules being marked complete. Ship components are awarded only when all eight lessons in a module are complete; existing local progress keys are not cleared by the service worker.
+- Confirmed the ship/rank display is linked to completion points, and ship-part awarding is re-evaluated on startup, completion and storage updates.
+- Integration limitations found and still open:
+  1. The section called Listening currently grades vocabulary-meaning choices; audio buttons are available, but the score does not prove the learner listened or understood spoken audio.
+  2. The Dialogue section test identifies the speaker of model lines; it does not grade the learner's own operational response.
+  3. Writing/speaking review is a language-service grammar/spelling check plus transcript capture/comparison. It does not validate maritime accuracy, completeness of the operational report or phoneme-level pronunciation.
+  4. Comprehensive exam's 85% threshold is calculated from objective multiple-choice questions only. Dialogue, final speaking report and writing answers are required to be non-empty and grammar-checked, but are not substantively scored.
+  5. Assessment results are stored locally by module/lesson and assessment ID; a final assessment-version invalidation policy is still needed after course content is frozen, so old results cannot certify materially revised questions.
+  6. No live browser/Android, online/offline transition or real microphone/TTS test has been performed in this audit.
+- No production files were changed in this pass. Production main / GitHub Pages remain untouched. No ZIP was generated.
+- Point 7 remains IN PROGRESS. Next: repair the assessment-to-completion contract so listening, dialogue, writing and speaking gates reflect actual learner performance (without claiming phonetic or seamanship certification); add assessment versioning after content freeze; test progression, points, ship parts, reset and offline-pending flows. Re-run static checks and save a new checkpoint after each verified batch.
