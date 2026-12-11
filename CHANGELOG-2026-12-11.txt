@@ -262,3 +262,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Verified 15 objective items (5 vocab, 5 grammar, 5 reading), all must be answered; six dialogue turns, final spoken report and five writing prompts required. 85% threshold means 13/15 passes, 12/15 fails.
 - Rechecked integer score bounds, best-score retention, online/offline review gating, and exit/discard behavior. Offline or failed online reviews remain pending and cannot unlock the lesson. Exit clears only unfinished attempt data; successful submission hides discard button; fresh attempt resets guard.
 - Deterministic threshold checks passed; source-only, no live LanguageTool or Android acceptance test. Section 7 complete; point 7 advanced 45% → 47%. Cache key oea-course-v4-audit-repair-20261211ap. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-11 — POINT 7 SECTION 8: STALE REVIEW RESPONSE / ERROR TRACKER GUARD
+- Kept existing submission-ID idempotency in the language error tracker and moved the current-queue-item check before tracker mutation. A stale LanguageTool response can no longer alter error counts/mastery streaks or certify an obsolete answer.
+- Confirmed the exact-item queue merge still preserves newer submissions. Bumped Service Worker cache and aligned README at oea-course-v4-audit-repair-20261211ar. Static source checks only; no live race/device simulation. Section 8 complete; point 7 advanced 47% → 50%. Production main/Pages untouched; no final ZIP generated.
