@@ -641,7 +641,7 @@ document.head.appendChild(oeaFullBubbleStyle);
 
     const correct = Number(result.correct);
     const total = Number(result.total);
-    if (!Number.isInteger(correct) || !Number.isInteger(total) || total <= 0 || correct < 0 || correct > total) {
+    if (!Number.isInteger(correct) || !Number.isInteger(total) || total !== 15 || correct < 0 || correct > total) {
       return null;
     }
 
