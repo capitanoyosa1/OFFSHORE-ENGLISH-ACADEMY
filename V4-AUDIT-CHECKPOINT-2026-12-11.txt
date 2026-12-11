@@ -1178,3 +1178,12 @@ POINT 7 — SECTION 6: FIVE-SECTION TEST GENERATION AND MASTERY TRACKING — 202
 - Verified mastery tracking records incorrect responses, resets streak on another error, and marks a previously weak item mastered only after two consecutive correct retest answers. The test displays unresolved weak points and refreshes the review gate only after successful score persistence.
 - Source/data validation only; no browser-driven retest UI or accessibility test performed. Per-term image playback remains open from Section 4.
 - Section 6 complete. Point 7 advances from 43% to 45%. Current cache key: oea-course-v4-audit-repair-20261211ap. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 7: COMPREHENSIVE EXAM SCORING / REQUIRED RESPONSES / ATTEMPT EXIT — 2026-12-11 23:52 UTC
+- Rechecked comprehensive exam assembly and grading: 5 vocabulary + 5 grammar + 5 reading multiple-choice questions = 15 objectively scored items. All must be answered before submission; six dialogue turns, the final spoken report and all five writing prompts must contain non-empty responses.
+- Rechecked score threshold at 85%: for 15 objective questions, 13/15 (86.7%) passes and 12/15 (80%) fails. scoreMeetsThreshold() rejects non-integer scores/totals, zero/negative totals, negative scores and scores above total. saveBestComprehensiveExam() applies the same integer bounds and preserves a higher previous valid score.
+- Verified online submission separately requires successful writing and speaking language reviews before saving a completed objective exam result; offline submission queues both reviews and marks them pending, so the lesson gate remains closed. Online review failure queues answers but does not mark the exam as passed.
+- Rechecked exit paths: active injected EXIT EXAM control confirms discard, clears the unfinished exam DOM/currentExamData, restores lesson controls and does not delete persistent scores, completed lessons or ship rewards. Successful online submission removes the discard button; a fresh attempt resets its injection guard.
+- Deterministic threshold boundary check passed: 13/15 pass; 12/15 fail; malformed/out-of-range records fail. Source-level review only; no end-to-end online LanguageTool or Android test run.
+- Section 7 complete. Point 7 advances from 45% to 47%. Current cache key: oea-course-v4-audit-repair-20261211ap. Production main/Pages untouched; no final ZIP generated.
