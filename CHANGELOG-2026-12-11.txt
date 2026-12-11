@@ -45,3 +45,12 @@ CONTENT REPAIR UPDATE — 2026-12-11
 - Service-worker cache key: oea-course-v4-audit-repair-20261211g.
 - Remaining tasks are listed in the checkpoint: grammar depth review, line-by-line SMCP cross-check, Android/browser/offline/media testing, image and cover-video verification, regression, test deployment and final ZIP.
 - This branch is still not production-ready and must not be merged to main yet.
+
+
+GRAMMAR DEPTH UPDATE — 2026-12-11
+- Expanded all 128 grammar explanations with form, operational use and common-error guidance.
+- Grammar explanation length is now 276–436 characters per lesson; 384 integrated examples remain available.
+- Cumulative review lists are capped at five recent grammar structures.
+- Removed Markdown emphasis markers so the text renders cleanly in the app's tap-to-translate/audio presentation.
+- Service worker cache key: oea-course-v4-audit-repair-20261211h.
+- Latest static audit recorded in V4-AUDIT-CHECKPOINT-2026-12-11.txt. Full device, audio, image, SMCP and offline regression remains pending; do not merge to production.
