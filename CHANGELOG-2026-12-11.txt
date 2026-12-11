@@ -193,3 +193,9 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Todas las evaluaciones tienen cantidades requeridas, índices de respuesta válidos y explicaciones; las preguntas de lectura están sincronizadas con exam.reading_questions.
 - No se detectaron preguntas duplicadas en quizzes ni en exámenes de gramática; no quedan errores estructurales ni campos esenciales vacíos.
 - Resultado: punto 3 completado mediante auditoría estática y correcciones de contenido en la rama de auditoría. No equivale a una prueba de usuario final ni a validación pedagógica presencial.
+
+
+2026-12-11 — POINT 7 EXAM EXIT INTEGRATION CHECK
+- Verified the active exam-exit button is injected by oea-update.js after #examContent receives exam questions; a delegated click handler routes it to exitExam().
+- Verified confirmation, clearing of unfinished attempt DOM/currentExamData, return to Vocabulary and restoration of lesson controls. The exit handler does not clear persistent exam scores, section scores, reviews, completed lessons, points or ship parts.
+- This was a source-level integration check, not a real browser/device click test. Point 7 advanced provisionally 22% → 24%. Points 5 and 6 remain 100% for source/integration audit; Android/Chrome acceptance tests remain outstanding. Production main/Pages untouched; no final ZIP generated.
