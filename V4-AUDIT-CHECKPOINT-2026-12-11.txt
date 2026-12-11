@@ -231,3 +231,13 @@ DETAILED CONTENT REPAIR — MODULE 8 (DECK, CARGO & WORKSITE CONTROL) — 2026-1
 - Re-fetched and parsed course-data8.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"examReadingAligned":true}.
 - Commit: b8777a1672a89027948873e76c17de8ac85e55cd.
 - Module 8 remains subject to dialogue/writing/speaking and grammar review, SMCP/manual cross-check, and runtime/device tests.
+
+
+DETAILED CONTENT REPAIR — MODULE 9 (DYNAMIC POSITIONING) — 2026-12-11
+- Rewrote all eight readings around DP capability/terminology, operating status, position-reference systems, alarms, thruster and power failures, drift-off/drive-off, loss of position, and DP log/handover.
+- Replaced 32 generic phrase entries with 32 operational DP messages and Spanish equivalents.
+- Rebuilt 24 distinct comprehension questions (three per lesson) and synchronized exam reading checks.
+- Replaced generic grammar integration examples with DP-context examples while preserving each lesson's grammar focus.
+- Re-fetched and parsed course-data9.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
+- Latest content commits: 2755b7d4795985800ba236a8c750ee959a7d1e6c; 7b3e56203924a19d59e42139bad0728bdfa7307a.
+- Module 9 still requires terminology cross-check against the vessel's DP manuals/IMCA guidance, deeper dialogue/writing/speaking assessment review and runtime testing.
