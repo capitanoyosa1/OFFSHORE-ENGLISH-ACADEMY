@@ -80,7 +80,7 @@
   const observer = new MutationObserver(() => applyScene());
   observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'], characterData: true });
   document.addEventListener('click', event => {
-    if (event.target.closest('[data-speak]')) {
+    if (event.target.closest('[data-speak],[data-audio-text],[data-audio],button[aria-label*="listen" i],button[title*="listen" i],button.speaker,button.audio-icon') || (event.target.closest('button') && /^(🔊|🔈|🔉|speaker)$/i.test(event.target.closest('button').textContent.trim()))) {
       pendingClick = true;
       requestAnimationFrame(applyScene);
       setTimeout(applyScene, 100);
