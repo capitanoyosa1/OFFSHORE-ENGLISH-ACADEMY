@@ -762,3 +762,9 @@ POINT 5 — ADDITIONAL SERVICE WORKER REGRESSION SIMULATIONS — 2026-12-11
 - Simulated failure while adding a required CORE resource: the install promise rejects, so activation is not reached and the prior cache is not deleted. This preserves the previous working cache when a new required app shell cannot be installed.
 - Searched index.html, oea-update.js, assessment-engine.js, js/oea-scene-enhancer.js and sw.js for localStorage.clear()/removeItem() calls. None were found; the Service Worker and update scripts do not intentionally clear learner progress/reviews/translation data.
 - These are controlled simulations and source searches, not real browser/device persistence verification.
+
+POINT 5 — WEB APP MANIFEST STATIC VALIDATION — 2026-12-11
+- Parsed manifest.webmanifest as JSON successfully. Confirmed display=standalone, start_url=./, scope=./, and both declared PNG icons (192×192 and 512×512) exist at the exact paths in the branch tree.
+- Confirmed index.html links the manifest and registers ./sw.js.
+- This validates PWA metadata and referenced icon paths only. Browser installability criteria, actual install prompt and Android launcher behavior remain unverified on a real device.
+- Point 5 provisional progress: 85%. Remaining: real Chrome/Android install and update; cold offline launch and visual rendering; real network transition and LanguageTool queue sync; verify local learner data persists across actual app reload and service-worker replacement.
