@@ -721,3 +721,11 @@ POINT 5 — SERVICE WORKER CACHE RELEASE VERSION — 2026-12-11
 - Updated README.txt to document the same cache key.
 - Commits: sw.js c87026aa3a3c10819f593da28d2b399947549c54; README.txt 328aae42ccaa98d8d56b4ba9f65f0595d4765112.
 - Re-fetch verification: service worker and README both contain the exact ...o key. Actual service-worker installation/activation still requires a browser/device test.
+
+POINT 5 — SERVICE WORKER CONTROLLED INSTALL/OFFLINE SIMULATION — 2026-12-11
+- Executed the current sw.js in a controlled V8 harness with mocked CacheStorage, fetch and Service Worker event handlers, using the actual recursive repository file list to validate cache URLs.
+- Install simulation passed: all required CORE resources resolved to existing repository files and the install handler completed. Activation simulation passed and clients.claim completed.
+- Offline navigation simulation passed: when network fetch failed for a navigation request, the handler returned the cached index.html fallback.
+- Missing offline asset simulation passed: when a non-cached same-origin resource was requested offline, the handler returned the intended 503 response.
+- These are controlled code-path simulations, not a real Chrome/Android Service Worker, browser cache, PWA installation, storage quota or device test.
+- Point 5 provisional progress raised to 75%. Remaining: real Android/browser installation and update, actual cold offline launch and rendering, live LanguageTool queue sync across disconnect/reconnect/failure, and progress/review/translation persistence across reload and update.
