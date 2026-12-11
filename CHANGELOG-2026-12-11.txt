@@ -239,3 +239,9 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Parsed all 16 course-data files / 128 lessons. Confirmed 384 lesson-quiz questions (3 per lesson), 640 grammar questions, 640 reading questions, 768 dialogue turns and 640 writing prompts (5/5/6/5 per exam).
 - All 1,664 multiple-choice questions had valid correct-answer indexes, at least two distinct options and no duplicate option text. No malformed question structures found.
 - Rechecked unanswered-test handling, integer score bounds, best-score retention and 80%/85% completion thresholds. Data/source validation only, not human pedagogical review or browser acceptance. Section 3 complete; point 7 advanced 38% → 40%. Cache key oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-11 — POINT 7 SECTION 4 PARTIAL: AUDIO / INSTRUCTOR EVENT INTEGRATION
+- Verified Listen/Repeat control routing, English TTS voice selection, chunking, cancel/stop/end/error status, and instructor bubble show/hide wiring.
+- Confirmed term-audio mode is flagged and hides the static instructor card. Remaining gap: term playback bubble still shows generic/instructor imagery; repo does not contain per-term image assets. Kept this item open rather than claiming completion.
+- Section 4 partial; point 7 advanced 40% → 41%. Source-only; Android TTS/microphone not device-tested. Cache key remains oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
