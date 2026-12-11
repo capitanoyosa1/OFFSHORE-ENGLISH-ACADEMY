@@ -46,14 +46,14 @@
     document.head.appendChild(style);
   }
   function chooseScene(lesson, phrase) {
+    // A phrase-specific match must stay stable: repeated playback must not
+    // rotate to an unrelated scene merely because the same image was used.
     const phraseMatch = SCENES.find(scene => scene.re.test(phrase));
+    if (phraseMatch) return phraseMatch.src;
     const lessonMatch = SCENES.find(scene => scene.re.test(lesson));
-    const preferred = phraseMatch || lessonMatch;
-    const ordered = preferred ? [preferred, ...SCENES.filter(scene => scene !== preferred)] : SCENES;
-    const candidate = ordered[advance % ordered.length];
-    advance++;
-    if (candidate.src === lastSrc && ordered.length > 1) return ordered[advance++ % ordered.length].src;
-    return candidate.src;
+    if (lessonMatch) return lessonMatch.src;
+    const fallback = SCENES.find(scene => scene.id === 'technical');
+    return fallback ? fallback.src : SCENES[0].src;
   }
   function applyScene() {
     addDisplayRules();
