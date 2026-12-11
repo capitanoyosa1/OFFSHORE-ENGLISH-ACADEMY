@@ -705,3 +705,9 @@ POINT 5 — SOURCE SYNTAX AND CACHE PATH VERIFICATION — 2026-12-11
 - Separately compared the Service Worker paths with the recursive Git tree: all 16 module photo paths are present and unique; all 16 course-data files exist; all 10 optional scene paths exist; all fixed literal CORE asset paths exist.
 - This confirms source syntax and repository path integrity only. It does not prove successful installation, browser execution, API availability, offline caching, or Android behavior.
 - Point 5 provisional progress raised to 70%. Remaining: install/update PWA in a real browser/Android; cold offline launch; check all 16 modules and assets actually load offline; verify queued writing/speaking retry under success, failure and interruption; confirm progress/reviews/translations survive reload and service-worker update.
+
+POINT 5 — COMPLETE APP ASSET REFERENCE CROSS-CHECK — 2026-12-11
+- Scanned the current index.html, oea-update.js, js/oea-scene-enhancer.js and sw.js for referenced image/audio asset paths. Found 38 distinct app asset references.
+- Confirmed all 38 are explicitly included in the Service Worker asset cache list and all 38 exist in the repository's recursive Git tree. No missing app-referenced image/audio paths were found in this static comparison.
+- Course-data1.js through course-data16.js do not contain direct local image/audio file paths; module-card and instructor/topic assets are declared in the app shell and service worker.
+- Point 5 provisional progress raised to 72%. Remaining: real browser/Android installation and update, cold offline launch, actual rendering of every cached module and scene asset while offline, queued review retry under network interruption/failure/replacement, and persistence checks across reload/update.
