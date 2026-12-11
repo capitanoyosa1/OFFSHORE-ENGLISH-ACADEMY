@@ -40,3 +40,52 @@ IMPORTANT DISTINCTION
 - Phrases identified as SMCP examples are based on the supplied manual.
 - Lesson-specific collocations, grammar examples, dialogues and assessment prompts are original teaching material written for this course. They are not presented as official IMO wording.
 - SMCP is a communication standard, not a technical operating manual. Follow the vessel SMS, Master's orders, company procedures, emergency plans, COLREGs, ITU radio procedures and applicable regulations.
+
+
+8. MESSAGE MARKERS IN PRACTICE
+- INSTRUCTION, ADVICE, WARNING, INFORMATION, QUESTION, ANSWER, REQUEST and INTENTION identify the function of a message. Select the marker that matches the communication; do not use them as decoration.
+- An affirmative or negative response should be complete. A short “yes” or “no” may be insufficient when the operational meaning needs to be confirmed.
+- “Stand by” indicates that the other station should wait. “No information” means the information is not available; do not replace it with a guess.
+- For corrections, make the correction explicit. For repetition, identify the part that must be repeated where possible.
+- Read back and verify safety-critical wheel/engine orders, navigation information, limits, positions, times and quantities.
+
+9. OFFSHORE AND INSTALLATION COMMUNICATION
+- Distinguish the installation/control-room station from the vessel and identify the correct station before passing operational information.
+- Use concise messages for approach, standby, cargo transfer, weather limitations, personnel transfer and completion of operations.
+- A request for permission is not a clearance. Wait for an explicit response and repeat any conditions or limits.
+- Confirm the operation, location, readiness, restrictions and intended action. Follow the approved operation plan and vessel/installation procedures.
+- Do not use an original course dialogue as an operational clearance or a substitute for an agreed communications protocol.
+
+10. ENGINE ROOM AND TECHNICAL REPORTING
+- Ordinary internal engine-room and workshop conversations are normally plain professional maritime English; they are not automatically SMCP transmissions.
+- Report the equipment, location, alarm/fault, actual condition, immediate action, isolation status, test result and outstanding work separately.
+- Never say equipment is safe, repaired, tested or returned to service unless the responsible person has verified and authorized that status.
+- Use standardized maritime phraseology when the situation requires it, especially for safety-critical radio exchanges. Follow Chief Engineer authority, maker instructions, isolation/LOTO and the vessel SMS.
+
+11. DP AND NAVIGATION
+- Use the vessel's approved DP terminology, ASOG/CAM/TAM, DP operating procedures and Master's/SDPO instructions.
+- Identify the actual reference system, thruster, alarm, mode, position status or observed movement. Do not replace approved DP commands with improvised English.
+- For navigation and watchkeeping, repeat and verify critical course, speed, position, time, traffic, visibility and navigational warnings.
+- Follow COLREGs, passage plan, bridge procedures and standing orders. This reference is not a substitute for operational publications or equipment manuals.
+
+12. PA AND PASSENGER ANNOUNCEMENTS
+- PA announcements must be calm, brief and actionable: identify the audience, location, action required and any restriction.
+- Repeat important information and avoid vague locations, unexplained abbreviations and unnecessary wording.
+- PA announcements are not automatically SMCP radio messages. Distress, urgency and safety categories belong to the relevant radio procedures; do not use MAYDAY, PAN-PAN or SECURITE as dramatic labels in routine announcements.
+- Follow the vessel's approved passenger briefings, muster instructions and emergency announcement procedures.
+
+13. NUMBER, TIME AND READ-BACK DISCIPLINE
+- Speak and verify digits, units, decimals, signs and leading zeros as required by the official procedure and the operational context.
+- Use 24-hour UTC notation where the manual, reporting format or operation requires it; identify local time explicitly when used.
+- Repeat units with quantities: metres, tonnes, knots, degrees, bar, litres, etc.
+- For critical information, the receiver repeats the actual value or instruction and the sender confirms or corrects it. Do not rely on “OK” alone.
+
+14. LABELS USED IN THE ACADEMY
+Every lesson must distinguish:
+A. OFFICIAL SMCP — wording checked against the supplied IMO SMCP manual.
+B. ORIGINAL TRAINING EXAMPLE — created for practice and not claimed as an official SMCP quotation.
+C. PLAIN PROFESSIONAL MARITIME ENGLISH — normal onboard conversation, reports, emails, workshops, interviews and team communication.
+Do not label an invented phrase as official SMCP. Repetition of essential standard phrases may be appropriate for mastery, but lesson-specific examples and test questions must match the lesson objective.
+
+15. COURSE QUALITY REQUIREMENT
+The SMCP manual is a reference for communication phraseology, not a complete English course or a seamanship/technical operating manual. The Academy must combine accurate phraseology with progressive grammar, technical vocabulary, listening, reading, writing and speaking practice relevant to Chief Officer and Master responsibilities. All real operations remain governed by the vessel SMS, Master's orders, approved plans, company/installation procedures and applicable regulations.
