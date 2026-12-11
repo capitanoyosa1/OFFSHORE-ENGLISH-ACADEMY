@@ -33,6 +33,13 @@ function addCSS(){
  .section-translation .translated-text p{margin:0 0 12px;padding:9px 11px;background:#fff;border-left:3px solid #d29a27;border-radius:6px}
  .oea-assistant{display:flex;gap:12px;align-items:center;background:#102d43;color:white;border:1px solid #42657b;border-radius:12px;padding:9px;margin:10px 0}
  .oea-assistant img{width:112px;height:132px;object-fit:contain;object-position:center bottom;border-radius:8px;background:#102d43}
+ .oea-speaking-bubble{display:none;position:fixed;right:12px;bottom:14px;z-index:30;width:min(340px,calc(100vw - 24px));background:#102d43;color:#fff;border:1px solid #66879a;border-radius:12px;padding:9px;box-shadow:0 8px 28px #0018;gap:9px;align-items:center}
+ .oea-speaking-bubble.show{display:flex}
+ .oea-speaking-bubble img{width:118px;height:82px;flex:0 0 118px;object-fit:cover;border-radius:7px;background:#18394f}
+ .oea-speaking-bubble span{display:block;font-size:12px;line-height:1.4;max-height:84px;overflow:auto}
+ .oea-speaking-bubble b{display:block;color:#e6b85c;font-size:10px;letter-spacing:.5px;margin-bottom:4px}
+ .oea-speaking-bubble.term-mode{border-color:#e6b85c}
+ @media(max-width:420px){.oea-speaking-bubble{right:8px;bottom:8px;width:calc(100vw - 16px)}.oea-speaking-bubble img{width:100px;height:72px;flex-basis:100px}}
  .oea-assistant b{display:block;color:#e6b85c;font-size:11px;letter-spacing:.7px}
  .oea-assistant span{display:block;font-weight:800;margin:5px 0}
  .oea-assistant small{display:block;color:#c6d9e4;line-height:1.4}
@@ -101,7 +108,11 @@ function addAssistant(){
  const box=document.createElement('div');box.id='oeaAssistant';box.className='oea-assistant';
  box.innerHTML='<img id="oeaAssistantImage" src="assets/assistant-radio.png" alt="Anime maritime English instructor"><div><b>OFFSHORE ENGLISH ACADEMY · VIRTUAL INSTRUCTOR</b><span id="oeaAssistantScene">Bridge · VHF communication</span><small id="oeaAssistantStatus">Ready. Listen, repeat and practise your maritime English.</small></div>';
  const title=$('#lessonObjective');if(title)title.insertAdjacentElement('afterend',box);
+ const bubble=document.createElement('aside');bubble.id='oeaSpeakingBubble';bubble.className='oea-speaking-bubble';bubble.innerHTML='<img src="assets/bridge-navigation.jpg" alt="Maritime training scene"><div><b>LISTEN AND REPEAT</b><span></span></div>';document.body.appendChild(bubble);
 }
+window.oeaTermPlayback=false;
+window.oeaShowSpeakingBubble=function(text,termMode){const bubble=$('#oeaSpeakingBubble');if(!bubble)return;bubble.classList.toggle('term-mode',!!termMode);bubble.querySelector('span').textContent=String(text||'').slice(0,420);bubble.classList.add('show');const assistant=$('#oeaAssistant');if(assistant)assistant.classList.toggle('hidden',!!termMode);};
+window.oeaHideSpeakingBubble=function(){const bubble=$('#oeaSpeakingBubble');if(bubble)bubble.classList.remove('show');const assistant=$('#oeaAssistant');if(assistant)assistant.classList.remove('hidden');};
 function scene(){
  const text=(($('#lessonTitle')?.textContent||'')+' '+($('#lessonModule')?.textContent||'')+' '+($('.tab.active')?.textContent||'')).toLowerCase();
  if(/engine|machinery|pump|generator|valve|maintenance/.test(text))return 'engine';
@@ -118,7 +129,8 @@ function updateAssistant(status='Ready. Listen, repeat and practise your maritim
  if($('#oeaAssistantScene'))$('#oeaAssistantScene').textContent=label;
  if($('#oeaAssistantStatus'))$('#oeaAssistantStatus').textContent=status;
 }
-function setAssistantSpeaking(){
+function setAssistantSpeaking(termMode){
+ if(termMode){const assistant=$('#oeaAssistant');if(assistant)assistant.classList.add('hidden');return;}
  updateAssistant('Audio playing. Listen carefully and repeat the phrase.',1);
 }
 function installModuleLocks(){
@@ -199,7 +211,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-tab]'))setTimeout(()=>updateAssistant(),0);
  if(e.target.closest('[data-m]'))setTimeout(()=>{checkAndRefresh();},0);
  if(e.target.closest('[data-l]'))setTimeout(()=>{checkAndRefresh();},0);
- if(e.target.closest('[data-speak]'))setAssistantSpeaking();
+ const speakButton=e.target.closest('[data-speak]');if(speakButton){const termMode=!!speakButton.closest('.term-audio');window.oeaTermPlayback=termMode;setAssistantSpeaking(termMode);}
  if(e.target.closest('[data-practice]'))updateAssistant('Microphone practice active. Speak clearly in English.');
  if(e.target.id==='done')setTimeout(()=>{awardParts();modules();renderShip();},50);
 });
