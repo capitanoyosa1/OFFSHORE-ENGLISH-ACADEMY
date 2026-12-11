@@ -75,3 +75,11 @@ CORRECTION COMMITTED — MODULE 14
 - Re-parsed the updated JavaScript module payload and verified it still contains 8 lessons with 5 vocabulary entries per lesson.
 - Correction commit: 01a905b4b5e612f8105ec9063b3178b51e2657c2.
 - This is a narrow grammar repair only; it does not resolve the broader templated-content defects listed above.
+
+GLOBAL VOCABULARY AUDIT AND CORRECTION — 2026-12-11
+- Exact English vocabulary scan across all 16 modules: 640 entries total, 638 unique before correction; two duplicated terms found.
+- Duplicates: “VHF working channel” (Module 3 Lesson 2 and Module 16 Lesson 2); “acknowledge” (Module 5 Lesson 7 and Module 16 Lesson 6).
+- Corrected Module 16 Lesson 2 “VHF working channel” to “read-back” with Spanish meaning, pronunciation aid, and a natural operational example.
+- Corrected Module 16 Lesson 6 “acknowledge” to “decision rationale” with Spanish meaning, pronunciation aid, and a natural example.
+- Re-scanned all 16 module files after commit: 0 exact duplicate vocabulary terms remain. This does not establish semantic uniqueness; synonyms and overlapping concepts still require human review.
+- Module 16 correction commit: 1b872aa4bae9a46f64536bb2e27c768bc000cb5b.
