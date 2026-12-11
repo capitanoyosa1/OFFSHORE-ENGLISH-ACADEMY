@@ -286,3 +286,12 @@ DETAILED CONTENT REPAIR — MODULE 14 (NATURAL SHIPBOARD CONVERSATION & FLUENCY)
 - Re-fetched and parsed course-data14.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true,"spanishEnglishLeak":0}.
 - Commit: 72bde3896a370c95766dedc3592a1cc26839b1e5.
 - Module 14 still needs dialogue/audio/speaking interaction review and device runtime testing.
+
+
+DETAILED CONTENT REPAIR — MODULE 15 (MASTER INTERVIEW & COMMAND LEADERSHIP) — 2026-12-11
+- Rewrote eight lessons for professional introduction/career summary, Master's command decisions, offshore/DP operational experience, safety leadership/Safety Officer duties, emergency command, crew leadership/conflict, client/shore reporting and mock interview/structured answers.
+- Replaced 32 generic phrase entries with interview questions, model responses and Spanish translations. Model answers are examples to adapt truthfully to the candidate's verified experience.
+- Rebuilt 24 distinct comprehension questions (three per lesson), synchronized exam reading checks and updated grammar integration examples.
+- Re-fetched and parsed course-data15.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
+- Commit: 8363eef525a9c53f848eba841889bc42083e7ebb.
+- Module 15 remains subject to Saudi vacancy/employer requirements review, interview speaking/audio interaction review and runtime testing; do not present unverified certificates or experience claims.
