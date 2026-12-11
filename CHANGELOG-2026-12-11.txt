@@ -139,3 +139,13 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Rebuilt everyday conversation dialogues, model answers, tasks and writing practice across all eight lessons.
 - Eight unique dialogues, model answers and tasks; 40 unique comprehension questions; 24 unique lesson quiz questions.
 - Commits: b6375a19, fb1c41ae.
+
+2026-12-11 — MODULE 15 MASTER INTERVIEW CONTENT REPAIR
+- Rebuilt objectives, scenarios and speaking criteria; added two unique reading-comprehension questions per lesson; synchronized exam reading bank and replaced generic quizzes.
+- 40 unique reading questions and 24 lesson quiz checks.
+- Commit: 279bd17b8a5ce290c3c3ee188405e60444d13ae5.
+
+2026-12-11 — MODULE 16 COMMUNICATION UNDER PRESSURE CONTENT REPAIR
+- Rebuilt lessons 3–8 with six distinct maritime scenarios and unique dialogues, tasks, model reports and assessment prompts.
+- 36 unique reading questions and 24 lesson quiz checks; exam reading bank synchronized.
+- Commit: 76181a9a7ad8b94ffaa739db3e1d8db1b1169976.
