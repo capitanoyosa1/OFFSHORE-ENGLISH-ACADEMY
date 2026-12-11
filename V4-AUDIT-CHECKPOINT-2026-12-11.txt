@@ -1098,3 +1098,10 @@ POINT 7 — RANK ECONOMY AND SHIP REWARD REACHABILITY — 2026-12-11 23:36 UTC
 - The configured 21 career ranks require 21×200 = 4,200 points. The full rank path is therefore mathematically reachable through normal course completion and strong quiz performance; the ship requires exactly 16 sequential module completions.
 - Verified the reward model does not duplicate quiz awards (stats.quizAwards/legacy award key), completion awards (stats.completionAwards), or ship components (unique valid module indexes). The point and ship systems remain separate from module unlock prerequisites.
 - Point 7 advances provisionally from 30% to 31%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Current cache key remains oea-course-v4-audit-repair-20261211ak. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — RANK POINT STORAGE SANITIZATION — 2026-12-11 23:38 UTC
+- Hardened stats() so stored rank points must be finite and nonnegative; decimal values are floored, while NaN, Infinity, negative values, malformed JSON and non-object data resolve safely to zero without changing other saved stats fields.
+- Nine controlled rank-boundary cases passed: 0/199/200 points, 4,199/4,200 points, negative, Infinity, NaN and fractional values. Rank unlock remains capped at 21 levels with 200 points per level.
+- Commits: index points sanitization 44e298707c2583157ae4015173248804fed5a890; sw cache 94fa6b9832fad5b72f9afd052e632bb4c427632b; README cache 0f4ba4359fda2c73c7df1bdbfe4ae7daf271c1bf.
+- Current cache key: oea-course-v4-audit-repair-20261211al.
+- Point 7 advances provisionally from 31% to 32%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
