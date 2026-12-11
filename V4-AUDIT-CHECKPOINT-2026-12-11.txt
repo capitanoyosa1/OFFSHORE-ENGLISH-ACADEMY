@@ -966,3 +966,26 @@ POINT 7 — NAVIGATION OVERRIDE + EXAM RETRY INTEGRATION — 2026-12-11 23:17 UT
 - Commits: oea-update.js lesson lock efe929993fc2d5cdf3aa0d69b04f4603d3ae6465; index.html best-score persistence e9ed7aa8a0cf373482cf2d453ca0229b6e02650a; oea-update.js accurate pending-review message 6c6b865bb951056f3832e294f32194e6e0cbafb8; sw.js cache bump adf25c305f0d95957a8138fe114854363ea49ba5; README.txt ecdfe402f20c2a62000b33ea4c081542d78065b6.
 - Current cache key: oea-course-v4-audit-repair-20261211z.
 - Point 7 advances provisionally from 12% to 15%. Point 5 remains 88%; Point 6 remains 98%. Source-level and controlled logic checks only; no live Android/browser execution claimed. Production main/Pages untouched; no final ZIP generated.
+
+POINTS 5 AND 6 — SOURCE AUDIT/CODE REPAIR CLOSED — 2026-12-11 23:22 UTC
+POINT 5 — PWA / OFFLINE
+- Added Service Worker update lifecycle handling in index.html: when an already-controlled page receives a new controller, it refreshes once; on online page load it calls registration.update() and leaves failures retryable. Initial first-install control does not trigger a forced reload.
+- Verified current Service Worker install/activate/fetch flow, skipWaiting(), clients.claim(), cache-first same-origin requests, navigation fallback, and old OEA cache cleanup. Revalidated the 17 fixed CORE paths, all 16 course-data files, all 16 distinct numbered module photos, and all optional scene paths against the current recursive repository tree. No missing paths; tree contained 80 entries and was not truncated.
+- Manifest parses as valid JSON and contains required name, start_url, scope and icons. Cache key is synchronized between sw.js and README.txt: oea-course-v4-audit-repair-20261211ac.
+- Revalidated five JavaScript source units (two inline index scripts plus assessment-engine.js, sw.js, oea-update.js) with V8 compile-only checks; all parse successfully.
+- Static/code scope for Point 5 is now 100% complete. External acceptance tests remain explicitly outstanding: install/update on an actual Android/Chrome device, cold launch in airplane mode, offline navigation through all lessons/media, and real disconnect/reconnect queue retry with LanguageTool. No device/browser test is claimed.
+
+POINT 6 — ASSESSMENT / PROGRESSION / REWARDS
+- Found and fixed stale approval risk: if a learner had a previously completed writing/speaking review and then submitted a newer answer that remained pending, the old 'done' status could still satisfy the completion gate. Added reviewIsDone(key,type), which requires status=done AND no newer matching pending queue item. Applied it to the visible gate, manual completion handler and V29 approval message.
+- Fixed completion reward persistence: the 20-point lesson reward is recorded in stats.completionAwards before marking lesson complete. If writing completion fails after points persist, retry completes the lesson without awarding the points twice; if points cannot persist, lesson completion is not saved.
+- Hardened ship-component awarding and module lock calculations to accept only literal boolean true completion records and to award parts only in sequence after all prerequisites. This prevents malformed/truthy localStorage values from granting later module access or ship parts.
+- 18 controlled logic cases passed: current vs pending review approval; first lesson and subsequent lesson unlocks; module prerequisite lock/unlock; exactly-once 20-point award; sequential ship parts; 80% section threshold; 85% objective exam threshold; 21 rank definitions; 200-point rank threshold; 16 ship components.
+- Static integration checks passed for manual gate, section assessment score persistence, exam retry best-score retention, pending review override, idempotent lesson rewards, rank/ship definitions, and cache consistency.
+- Source/integration scope for Point 6 is now 100% complete. External acceptance tests remain outstanding: full real-browser interaction across every section, repeated quiz/exam submissions, manual completion confirmation, and UI verification of ranks/ship updates on Android/Chrome.
+
+FINAL SCOPE STATUS
+- Point 5: 100% source/code audit complete; external Android/browser acceptance test pending.
+- Point 6: 100% source/integration audit complete; external Android/browser interaction test pending.
+- Point 7 remains at 15% and is the only active development/audit point from here onward.
+- Latest cache key: oea-course-v4-audit-repair-20261211ac.
+- Production main / GitHub Pages untouched. No final ZIP generated. Do not represent the outstanding device tests as passed.
