@@ -5,8 +5,8 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storeKey = 'oea_section_tests_v2';
   const listen = (value,label='Listen') => { const encoded=encodeURIComponent(String(value??'')); return `<span class="audio-unit"><button type="button" class="action" data-speak="${esc(encoded)}">🔊 ${label}</button><button type="button" class="action" data-practice="${esc(encoded)}">🎙 Repeat</button><span class="practice-note"></span></span>`; };
-  function readScores(){ try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(_){return {}} }
-  function writeScore(key,score,total){const all=readScores();all[key]={score,total,at:new Date().toISOString()};localStorage.setItem(storeKey,JSON.stringify(all));}
+  function readScores(){ try{const value=JSON.parse(localStorage.getItem(storeKey)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch(_){return {}} }
+  function writeScore(key,score,total){try{const all=readScores();all[key]={score,total,at:new Date().toISOString()};localStorage.setItem(storeKey,JSON.stringify(all));return true}catch(_){return false}}
   function stableOptions(correct, pool){const values=[...new Set([correct,...pool])].slice(0,4);let seed=[...String(correct)].reduce((n,ch)=>n+ch.charCodeAt(0),0);for(let i=values.length-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=seed%(i+1);[values[i],values[j]]=[values[j],values[i]];}return values.map(v=>({v,correct:v===correct}));}
   function renderQuiz(panel, id, title, questions, lessonKey){
     if(!panel || !questions.length)return;
@@ -23,7 +23,7 @@
       questions.forEach((q,i)=>{const selected=box.querySelector(`input[name="${id}_${i}"]:checked`);const fb=$(`#${id}_fb${i}`,box);fb.classList.remove('hidden');if(selected){answered++;const chosen=q.options[+selected.value];if(chosen?.correct){score++;fb.textContent='✓ Correct. '+(q.why||'')}else fb.textContent='Review: '+(q.why||'Try again after reviewing this section.')}else fb.textContent='Not answered. Review this question.';});
       if(answered<questions.length){result.textContent=`You answered ${answered}/${questions.length}. Complete every question to receive a score.`;return;}
       result.textContent=`Section result: ${score}/${questions.length} (${Math.round(score/questions.length*100)}%). ${score===questions.length?'Excellent work.':'Review the explanations and try again.'}`;
-      writeScore(lessonKey+'_'+id,score,questions.length);if(typeof window.refreshReviewGate==='function')window.refreshReviewGate();
+      if(!writeScore(lessonKey+'_'+id,score,questions.length)){result.textContent+=' The result could not be saved on this device. Free storage or check browser permissions, then submit the test again.';return;}if(typeof window.refreshReviewGate==='function')window.refreshReviewGate();
     });
     box.appendChild(btn);
     const saved=readScores()[lessonKey+'_'+id];if(saved)result.textContent=`Previous result: ${saved.score}/${saved.total} (${Math.round(saved.score/saved.total*100)}%). You can take the test again.`;
