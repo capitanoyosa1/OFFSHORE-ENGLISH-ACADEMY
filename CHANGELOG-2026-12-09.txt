@@ -69,3 +69,8 @@ V4 UPDATE — 11 DECEMBER 2026
 - Instructor bubble and scene enhancer now recognize the same audio-control variants.
 - Service worker cache version advanced to force clients to fetch the updated scripts.
 - Source-level change only; real-device playback still requires Android/browser regression testing.
+
+
+11 DEC 2026 — AUDITORÍA ESTÁTICA DE CONTENIDO
+- Añadido informe de auditoría de los 128 temas con métricas de vocabulario, frases, diálogos y preguntas repetidas.
+- Se registran las plantillas genéricas detectadas y el criterio para separar repaso SMCP intencional de duplicación no pedagógica.
