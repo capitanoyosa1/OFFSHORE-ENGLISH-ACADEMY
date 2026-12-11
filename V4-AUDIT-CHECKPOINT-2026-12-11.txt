@@ -83,3 +83,12 @@ GLOBAL VOCABULARY AUDIT AND CORRECTION — 2026-12-11
 - Corrected Module 16 Lesson 6 “acknowledge” to “decision rationale” with Spanish meaning, pronunciation aid, and a natural example.
 - Re-scanned all 16 module files after commit: 0 exact duplicate vocabulary terms remain. This does not establish semantic uniqueness; synonyms and overlapping concepts still require human review.
 - Module 16 correction commit: 1b872aa4bae9a46f64536bb2e27c768bc000cb5b.
+
+CONTENT QUALITY CORRECTIONS — MODULES 13, 15 AND 16
+- Module 13 Lesson 6 (“Risk assessment”): replaced repeated EPIRB/SART terms and generic terms with a coherent five-term risk-assessment set: hazard likelihood, consequence severity, risk ranking, control measure, residual risk. Added Spanish meanings, pronunciation aids and contextual examples.
+- Module 15 Lessons 5–7: replaced overly elementary/general vocabulary (“Master”, “Chief Officer”, “sea time”, “experience”, “leadership”, etc.) with vocabulary appropriate to Master-level interview answers, leadership, safety scenarios and difficult interview questions. Added translations, pronunciation aids and context-specific examples.
+- Module 16 Lesson 3: replaced the semantic repeat of “read-back” with “loss of communications”; revised all five lesson examples to natural operational usage.
+- Corrected the pronunciation aid for “lessons learned” to “lésenz lernd”.
+- Updated files committed: course-data13.js c708164fa774f0276a4ebc5045036f8b2142fd44; course-data15.js 4f94da58a3fe2e4062a711fef31c2d18ba843b5f; course-data16.js 36be60451400b9dfe28dca094bba21914ffd9b61.
+- Exact duplicate vocabulary scan after these changes: no exact duplicates found among the 640 lesson vocabulary entries. Semantic duplicates still require review.
+- These changes improve selected vocabulary only; the generic objectives, scenarios, phrases, readings and grammar blocks remain outstanding.
