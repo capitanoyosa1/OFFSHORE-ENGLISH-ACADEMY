@@ -1069,3 +1069,11 @@ POINT 7 — POST-SUBMISSION EXIT STATE, INTEGER SCORE RECORDS AND NAVIGATION EVE
 - Verified sw.js and README.txt cache keys are aligned at oea-course-v4-audit-repair-20261211aj.
 - Source-level checks only; no real Chrome/Android click, storage, offline or device test is claimed.
 - Point 7 advances provisionally from 27% to 30%. Points 5 and 6 remain 100% for source/integration audit only; Android/Chrome acceptance tests remain outstanding. Production main and GitHub Pages remain untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION-TEST RENDERING AND PERSISTENCE-KEY ALIGNMENT — 2026-12-11 23:33 UTC
+- Traced the assessment engine load order and lesson-render lifecycle: the 16 course-data files populate window.OEA_MODULES; index.html aliases COURSE_MODULES to that same object; assessment-engine.js loads before learner interaction; renderLesson() invokes renderOEASectionTests(mi,li) after the lesson panels are rendered.
+- Verified all five section test IDs are wired to their intended lesson panels: vocabTest, listeningTest, dialogueTest, readingTest and grammarTest.
+- Verified the persistence key written by assessment-engine.js (m{module}_l{lesson}_{testId}) exactly matches the key read by sectionTestStatus() in index.html. The gate reads the same oea_section_tests_v2 store and requires all five scores to meet the 80% threshold.
+- Verified score writes reject invalid/non-integer values and failed writes do not refresh the gate as if a pass had been saved. This check was source-level; no real localStorage interaction on Android/browser was run.
+- Point 7 advances provisionally from 30% to 32%. Points 5 and 6 remain 100% source/integration audit only; Android/Chrome acceptance remains outstanding. Cache key unchanged and aligned: oea-course-v4-audit-repair-20261211aj. Production main/Pages untouched; no final ZIP generated.
