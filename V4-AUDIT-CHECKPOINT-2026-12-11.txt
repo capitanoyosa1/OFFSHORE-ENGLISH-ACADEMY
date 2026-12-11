@@ -1143,3 +1143,11 @@ POINT 7 — SECTION 3: QUESTION BANK / ANSWER KEY / EXAM SHAPE VALIDATION — 20
 - Cross-checked assessment-engine.js: incomplete section tests cannot receive a score; writeScore() validates integer score/total bounds and retains a better prior result; completion gate reads the same five section-test IDs and enforces 80% per section. Comprehensive exam score validation enforces integer bounds and 85% threshold.
 - Source/data validation only; this does not replace browser interaction testing or human review of every answer's pedagogical correctness.
 - Section 3 complete. Point 7 advances from 38% to 40%. Cache key remains oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 4 PARTIAL: AUDIO CONTROL / INSTRUCTOR EVENT INTEGRATION — 2026-12-11 23:46 UTC
+- Traced audio controls in lesson cards and assessment-engine.js: Listen and Repeat controls use data-speak/data-practice; delegated click handlers decode the encoded phrase and route to speech synthesis / pronunciation practice.
+- Verified TTS chooses an available English voice (prefers en-GB, then en-AU/en-US/other English), splits long text into chunks, cancels prior playback, reports start/end/error state, and clears the instructor bubble/term-mode flag on stop or completion.
+- Verified listening-test term prompts use the term-audio class, and the term-mode flag hides the static instructor card while audio plays. Verified speech event handlers and status observer are wired.
+- Found a remaining integration gap: the term-audio bubble still displays a generic/instructor image rather than a dedicated matching term image. Current repository assets contain scene/module photos and instructor poses, but no individual image assets for each maritime term. Do not mark term-specific image playback complete; retain this as an open point 7 item.
+- Section 4 audio event routing is partially verified. Point 7 advances from 40% to 41%, not further, because the term-image requirement remains unresolved. Source-level review only; Android speech synthesis / microphone behavior not device-tested. Cache key remains oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
