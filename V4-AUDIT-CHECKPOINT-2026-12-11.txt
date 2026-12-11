@@ -675,3 +675,12 @@ POINT 5 — OFFLINE REVIEW QUEUE CONCURRENCY HARDENING — 2026-12-11
 - Pending verification: re-fetch changed files and confirm the race-safe merge, queue validation, README/cache consistency, and current branch state. No browser, LanguageTool live request, Android or cold-offline test has been run.
 - Point 5 provisional progress: 68% (from 65%). Remaining before closure: browser/Android PWA install and update; cold offline launch; verify all 16 module data files and required assets offline; queue writing/speaking offline and reconnect; test failure retention and concurrent/new submissions; verify progress/reviews/translations survive reload and update.
 - Point 7 remains paused by user instruction. Point 4 is reported by the user as 100%; this is a user-reported status and is not represented here as independently device-tested. Point 6 remains 90%. Production main and GitHub Pages remain untouched; no ZIP generated.
+
+
+POINT 5 — OFFLINE MODULE-PHOTO CACHE CORRECTION — 2026-12-11
+- Compared the Service Worker MODULE_IMAGES list against the actual GitHub assets/module-photos directory. Found that three cache entries pointed to generic topic photos rather than the actual numbered module-card photos, leaving three of the sixteen intended module images uncached as module-card assets.
+- Replaced the mixed list with the complete, exact 01–16 module-photo filenames already present in the repository. No image files were added or altered; this is a cache-manifest correction only.
+- Commit: sw.js de354fa1a8c2f16360d503313b3078e5f25a4104.
+- Next verification: re-fetch sw.js and check all sixteen numbered photo paths are present exactly once; confirm the cache version remains aligned with README. This is a repository/source check, not a cold-offline browser test.
+- Point 5 provisional progress: 69%. Remaining: actual browser/Android PWA install/update; cold offline launch; verify all 16 module scripts, card photos, instructor assets and lesson content offline; queue and sync writing/speaking tasks including concurrent submissions and failed requests; confirm progress/reviews/translations survive reload and update.
+- User reports Point 4 is at 100%; retained as user-reported completion. Point 6 remains 90%. Point 7 remains paused. Production main and GitHub Pages remain untouched; no ZIP generated.
