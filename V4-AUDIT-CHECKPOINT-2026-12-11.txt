@@ -1092,3 +1092,9 @@ POINT 7 — WRITING/SPEAKING REVIEW QUEUE ↔ COMPLETION GATE REGRESSION — 202
 - Verified sync checks that each queued item is still the current submission before saving a result; queue removal is merged against the latest queue and matches key/type/created/value, so a newer submission is not erased by an older in-flight response. Failed network/save items remain pending and the gate remains closed.
 - This was a source-level concurrency/persistence audit; no real network interruption, localStorage quota or Android/browser test was run.
 - Point 7 advances provisionally from 32% to 34%. Points 5 and 6 remain 100% source/integration audit only; external Android/Chrome acceptance tests remain pending. Cache key remains aligned at oea-course-v4-audit-repair-20261211aj. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — RANK ECONOMY AND SHIP REWARD REACHABILITY — 2026-12-11 23:36 UTC
+- Audited all 128 legacy lesson quizzes: each contains exactly three questions. The maximum one-time quiz reward is 3×6 = 18 points per lesson; manual lesson completion adds 20 points once, for a theoretical maximum of 4,864 points across 128 lessons.
+- The configured 21 career ranks require 21×200 = 4,200 points. The full rank path is therefore mathematically reachable through normal course completion and strong quiz performance; the ship requires exactly 16 sequential module completions.
+- Verified the reward model does not duplicate quiz awards (stats.quizAwards/legacy award key), completion awards (stats.completionAwards), or ship components (unique valid module indexes). The point and ship systems remain separate from module unlock prerequisites.
+- Point 7 advances provisionally from 30% to 31%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Current cache key remains oea-course-v4-audit-repair-20261211ak. Production main/Pages untouched; no final ZIP generated.
