@@ -65,7 +65,15 @@ function renderLesson(){let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;$('
   $('#c-writing').innerHTML='<h3>Writing · Model first</h3><div class="listen-row"><p><b>Example of a clear operational report</b><br>'+tapWords(c.modelAnswer)+'</p>'+audioButton(c.modelAnswer,'Listen to model answer')+'</div><h3>Your writing task</h3><div class="listen-row"><p>'+tapWords(c.writing)+'</p>'+audioButton(c.writing,'Listen to task')+'</div><textarea id="writingAnswer" placeholder="Write your message in English..."></textarea><p><button class="action" id="submitWriting" type="button">Check grammar online / Save for review</button></p><div id="writingFeedback" class="notice hidden" aria-live="polite"></div><p class="muted">The online review checks grammar and spelling and gives brief explanations. Operational accuracy must still follow the vessel SMS and Master&#39;s orders.</p>';
   $('#c-quiz').innerHTML='<h3>Lesson practice</h3><p>Use the comprehensive exam for the graded assessment. The exam uses separate questions and hides the study material while active.</p>';
   $('#c-exam').innerHTML='<h3>'+escapeHTML(c.exam?.title||'Comprehensive lesson exam')+'</h3><div class="exam-mode-note">The exam includes Vocabulary, Grammar, Dialogue, Reading, Speaking and Writing. When you start, the study material is hidden until you submit the exam.</div><p>Answer every section. The speaking section requires at least five spoken responses as Chief Officer or Master. The writing section contains five Spanish prompts to translate into English.</p><button class="primary" id="startComprehensiveExam" type="button">START COMPREHENSIVE EXAM</button><div id="examContent"></div>';
-  let d=done();$('#done').textContent=d[mi+'-'+l.id]?'COMPLETED ✓':'MARK LESSON AS COMPLETED ✓';tabs('vocab');addSectionTranslationControls();translationHelpOpen=false;updateTranslationHelp();refreshReviewGate();
+  let d=done();$('#done').textContent=d[mi+'-'+l.id]?'COMPLETED ✓':'MARK LESSON AS COMPLETED ✓';tabs('vocab');
+addSectionTranslationControls();
+translationHelpOpen=false;
+updateTranslationHelp();
+refreshReviewGate();
+
+if(typeof window.renderOEASectionTests==='function'){
+  window.renderOEASectionTests(mi,li);
+}
 }
 function tabs(active){let names=[['vocab','VOCABULARY'],['grammar','GRAMMAR'],['dialogue','DIALOGUE'],['reading','READING'],['speaking','SPEAKING'],['writing','WRITING'],['exam','COMPREHENSIVE EXAM']];$('#tabs').innerHTML=names.map(([id,n])=>`<button class="tab ${id===active?'active':''}" data-tab="${id}">${n}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{stopOeaAudio();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id==='c-'+b.dataset.tab));if(translationHelpOpen)updateTranslationHelp()})}
 let translationHelpOpen=false;
@@ -212,7 +220,35 @@ function startPhrasePractice(target,note){const SR=window.SpeechRecognition||win
 let examMode=false;
 function examQuestionHTML(q,name,index){return `<div class="exam-question"><b>${index+1}. ${tapWords(q.q)}</b>${audioButton(q.q,'Listen')} ${(q.opts||q.options||[]).map((o,j)=>`<label><input type="radio" name="${name}" value="${j}"> ${tapWords(typeof o==='string'?o:o.v)}</label>`).join('')}</div>`}
 function shuffleExamQuestion(q,seed){const opts=(q.opts||[]).map((v,i)=>({v,correct:i===q.a}));for(let i=opts.length-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=seed%(i+1);[opts[i],opts[j]]=[opts[j],opts[i]];}return {...q,opts:opts.map(x=>x.v),a:opts.findIndex(x=>x.correct)}}
-function startComprehensiveExam(){const c=COURSE_MODULES[mi].lessons[li].content,exam=c.exam||{};let seed=(mi+1)*7919+COURSE_MODULES[mi].lessons[li].id*97;const vocab=(c.vocabulary||[]).map((w,i)=>shuffleExamQuestion({q:`Select the correct Spanish meaning of “${w.en}” in the context of ${COURSE_MODULES[mi].lessons[li].title} / ${COURSE_MODULES[mi].title}.`,opts:[w.es,c.vocabulary[(i+1)%c.vocabulary.length].es,c.vocabulary[(i+2)%c.vocabulary.length].es],a:0,why:`${w.en} means ${w.es}.`},seed+i));const grammar=(exam.grammar_questions||[]).map((q,i)=>shuffleExamQuestion(q,seed+100+i));const reading=(exam.reading_questions||[]).map((q,i)=>shuffleExamQuestion(q,seed+200+i));window.currentExamData={vocab,grammar,reading};examMode=true;$('#tabs').classList.add('hidden');document.querySelector('.translation-tools').classList.add('hidden');$('#wordMeaning').classList.add('hidden');document.querySelector('.audio-tools').classList.add('hidden');$('#completionPanel').classList.add('hidden');document.querySelectorAll('#c-exam .section-translation').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('#lesson .content').forEach(x=>x.classList.toggle('active',x.id==='c-exam'));$('#c-exam').classList.add('active');const html=`<div class="exam-mode-note"><b>Exam active:</b> study tabs and lesson notes are hidden. Complete all six sections before submitting.</div><section class="exam-section"><h4>1 · Vocabulary</h4>${vocab.map((q,i)=>examQuestionHTML(q,'ev'+i,i)).join('')}</section><section class="exam-section"><h4>2 · Grammar</h4>${grammar.map((q,i)=>examQuestionHTML(q,'eg'+i,i)).join('')}</section><section class="exam-section"><h4>3 · Dialogue · Respond as Chief Officer / Master</h4><p>Speak at least five times. Each answer should be a complete, operationally useful response. Use the microphone or type the transcript.</p>${(exam.dialogue_turns||[]).map((q,i)=>`<div class="exam-turn"><b>Turn ${i+1}:</b> ${tapWords(q)}<textarea class="exam-input" id="examSpeak${i}" placeholder="Your spoken response in English..."></textarea><button class="action" type="button" data-exam-mic="${i}">🎙 Speak this response</button><span class="practice-note" id="examMicNote${i}"></span></div>`).join('')}</section><section class="exam-section"><h4>4 · Reading comprehension</h4>${reading.map((q,i)=>examQuestionHTML(q,'er'+i,i)).join('')}</section><section class="exam-section"><h4>5 · Speaking / operational response</h4><p>Give one final 30–60 second report to the Master. Include the facts, action taken, current status and next step.</p><textarea id="examFinalSpeaking" class="exam-input" placeholder="Final spoken report transcript..."></textarea><button class="action" type="button" id="examFinalMic">🎙 Record final report</button><span class="practice-note" id="examFinalMicNote"></span></section><section class="exam-section"><h4>6 · Writing · Translate five Spanish messages into English</h4>${(exam.writing_prompts||[]).map((q,i)=>`<div class="exam-turn"><b>${i+1}. ${escapeHTML(q)}</b><textarea class="exam-input" id="examWrite${i}" placeholder="Write the English translation..."></textarea></div>`).join('')}</section><button class="primary" type="button" id="submitComprehensiveExam">SUBMIT ALL EXAM SECTIONS</button><div id="examFeedback" aria-live="polite"></div>`;$('#examContent').innerHTML=html;}
+function startComprehensiveExam(){const c=COURSE_MODULES[mi].lessons[li].content,exam=c.exam||{};let seed=(mi+1)*7919+COURSE_MODULES[mi].lessons[li].id*97;const vocab=(c.vocabulary||[]).map((w,i)=>shuffleExamQuestion({q:`Select the correct Spanish meaning of “${w.en}” in the context of ${COURSE_MODULES[mi].lessons[li].title} / ${COURSE_MODULES[mi].title}.`,opts:[w.es,c.vocabulary[(i+1)%c.vocabulary.length].es,c.vocabulary[(i+2)%c.vocabulary.length].es],a:0,why:`${w.en} means ${w.es}.`},seed+i));const grammar=(exam.grammar_questions||[]).map((q,i)=>shuffleExamQuestion(q,seed+100+i));const reading=(exam.reading_questions||[]).map((q,i)=>shuffleExamQuestion(q,seed+200+i));window.currentExamData={vocab,grammar,reading};examMode=true;$('#tabs').classList.add('hidden');document.querySelector('.translation-tools').classList.add('hidden');$('#wordMeaning').classList.add('hidden');document.querySelector('.audio-tools').classList.add('hidden');$('#completionPanel').classList.add('hidden');document.querySelectorAll('#c-exam .section-translation').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('#lesson .content').forEach(x=>x.classList.toggle('active',x.id==='c-exam'));$('#c-exam').classList.add('active');const html=`<div class="exam-mode-note"><b>Exam active:</b> study tabs and lesson notes are hidden. Complete all six sections before submitting.</div><button class="back" type="button" id="exitComprehensiveExam">← EXIT EXAM · CLEAR ANSWERS</button><section class="exam-section"><h4>1 · Vocabulary</h4>${vocab.map((q,i)=>examQuestionHTML(q,'ev'+i,i)).join('')}</section><section class="exam-section"><h4>2 · Grammar</h4>${grammar.map((q,i)=>examQuestionHTML(q,'eg'+i,i)).join('')}</section><section class="exam-section"><h4>3 · Dialogue · Respond as Chief Officer / Master</h4><p>Speak at least five times. Each answer should be a complete, operationally useful response. Use the microphone or type the transcript.</p>${(exam.dialogue_turns||[]).map((q,i)=>`<div class="exam-turn"><b>Turn ${i+1}:</b> ${tapWords(q)}<textarea class="exam-input" id="examSpeak${i}" placeholder="Your spoken response in English..."></textarea><button class="action" type="button" data-exam-mic="${i}">🎙 Speak this response</button><span class="practice-note" id="examMicNote${i}"></span></div>`).join('')}</section><section class="exam-section"><h4>4 · Reading comprehension</h4>${reading.map((q,i)=>examQuestionHTML(q,'er'+i,i)).join('')}</section><section class="exam-section"><h4>5 · Speaking / operational response</h4><p>Give one final 30–60 second report to the Master. Include the facts, action taken, current status and next step.</p><textarea id="examFinalSpeaking" class="exam-input" placeholder="Final spoken report transcript..."></textarea><button class="action" type="button" id="examFinalMic">🎙 Record final report</button><span class="practice-note" id="examFinalMicNote"></span></section><section class="exam-section"><h4>6 · Writing · Translate five Spanish messages into English</h4>${(exam.writing_prompts||[]).map((q,i)=>`<div class="exam-turn"><b>${i+1}. ${escapeHTML(q)}</b><textarea class="exam-input" id="examWrite${i}" placeholder="Write the English translation..."></textarea></div>`).join('')}</section><button class="primary" type="button" id="submitComprehensiveExam">SUBMIT ALL EXAM SECTIONS</button><div id="examFeedback" aria-live="polite"></div>`;$('#examContent').innerHTML=html;}
+function exitComprehensiveExam(){
+  if(!confirm('Exit the exam? All answers from this attempt will be cleared.')){
+    return;
+  }
+
+  stopOeaAudio();
+  examMode=false;
+  window.currentExamData=null;
+
+  $('#examContent').innerHTML='';
+  $('#examFeedback')?.replaceChildren();
+
+  $('#tabs').classList.remove('hidden');
+  document.querySelector('.translation-tools').classList.remove('hidden');
+  document.querySelector('.audio-tools').classList.remove('hidden');
+  $('#completionPanel').classList.remove('hidden');
+
+  document.querySelectorAll('#lesson .content').forEach(x=>{
+    x.classList.toggle('active',x.id==='c-vocab');
+  });
+
+  document.querySelectorAll('[data-tab]').forEach(x=>{
+    x.classList.toggle('active',x.dataset.tab==='vocab');
+  });
+
+  refreshReviewGate();
+  window.scrollTo(0,0);
+}
 function startExamMic(index,fieldId,noteId){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,note=$('#'+noteId),field=$('#'+fieldId);if(!SR){note.textContent='Speech recognition is not supported; type your answer.';return;}if(!navigator.onLine){note.textContent='Connect to the internet to use speech recognition.';return;}const rec=new SR();rec.lang='en-GB';rec.interimResults=false;rec.maxAlternatives=1;note.textContent='Listening…';rec.onresult=e=>{field.value=e.results[0][0].transcript;note.textContent='Transcript captured. Check it before submitting; this is not phonetic scoring.'};rec.onerror=e=>note.textContent='Microphone error: '+e.error;try{rec.start()}catch(e){note.textContent='Could not start microphone.'}}
 async function submitComprehensiveExam(){const c=COURSE_MODULES[mi].lessons[li].content,exam=c.exam||{},box=$('#examFeedback');let correct=0,total=0,unanswered=0,corrections=[];const grade=(questions,prefix)=>questions.forEach((q,i)=>{total++;const sel=document.querySelector(`input[name="${prefix}${i}"]:checked`);if(!sel)unanswered++;else if(+sel.value===q.a)correct++;else corrections.push({q:q.q,answer:(q.opts||[])[q.a],why:q.why||'Review the lesson grammar and SMCP communication rules.'});});const eq=window.currentExamData||{vocab:[],grammar:[],reading:[]};grade(eq.vocab,'ev');grade(eq.grammar,'eg');grade(eq.reading,'er');if(unanswered){alert('Answer every multiple-choice question before submitting the exam.');return;}const spoken=[...(exam.dialogue_turns||[]).map((_,i)=>$('#examSpeak'+i)?.value.trim()||''),$('#examFinalSpeaking')?.value.trim()||''];const written=(exam.writing_prompts||[]).map((_,i)=>$('#examWrite'+i)?.value.trim()||'');if(spoken.some(x=>!x)||written.some(x=>!x)){alert('Complete all six dialogue turns, the final spoken report and all five writing answers before submitting.');return;}box.innerHTML='<p>Checking your exam…</p>';const k=mi+'-'+COURSE_MODULES[mi].lessons[li].id,spokenText=spoken.join('\n\n'),writtenText=written.map((x,i)=>`${i+1}. ${x}`).join('\n');if(!navigator.onLine){queueReview(k,'writing',writtenText);queueReview(k,'speaking',spokenText);box.innerHTML='<div class="notice"><b>Exam saved as pending.</b> Connect to the internet and submit the exam again for grammar and response review. The lesson is not unlocked.</div>';return;}try{const checkText=async(text)=>{const body=new URLSearchParams({text,language:'en-US',enabledOnly:'false'});const res=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!res.ok)throw new Error('Grammar review unavailable');return await res.json()};const [writtenData,spokenData]=await Promise.all([checkText(writtenText),checkText(spokenText)]);const formatIssues=(matches,label)=>{const issues=(matches||[]).slice(0,12);return label+': '+(issues.length?issues.map((m,i)=>`${i+1}. ${m.message} · ${m.context?.text||''} · Suggestions: ${(m.replacements||[]).slice(0,3).map(x=>x.value).join(' / ')}`).join('\n'):'No major grammar or spelling issues were detected.')};const summary=formatIssues(writtenData.matches,'Writing review')+'\n\n'+formatIssues(spokenData.matches,'Speaking transcript review');saveReview(k,'writing',writtenText,'done',formatIssues(writtenData.matches,'Writing review'));saveReview(k,'speaking',spokenText,'done',formatIssues(spokenData.matches,'Speaking transcript review')+' Speech recognition transcript only; this is not a phonetic pronunciation assessment.');localStorage.setItem('oea_pending',JSON.stringify(pendingReviews().filter(x=>!(x.key===k&&(x.type==='writing'||x.type==='speaking')))));localStorage.setItem('oea_exam_'+k,JSON.stringify({correct,total,at:new Date().toISOString(),grammar:summary}));box.innerHTML=`<div class="exam-results"><b>Objective score: ${correct}/${total} (${Math.round(correct/Math.max(1,total)*100)}%).</b><p>${escapeHTML(summary)}</p>${corrections.length?`<details><summary>Review corrections (${corrections.length})</summary>${corrections.map((x,i)=>`<div class="exam-question"><b>${i+1}. ${escapeHTML(x.q)}</b><p><b>Correct answer:</b> ${escapeHTML(x.answer)}</p><p>${escapeHTML(x.why)}</p></div>`).join('')}</details>`:'<p>All multiple-choice answers are correct.</p>'}<p>Speaking: all dialogue turns and the final report were captured. Review your transcripts for clarity and completeness; this does not measure phoneme-level pronunciation.</p><p>The exam has been submitted. You can now return to study sections and manually mark the lesson complete when you are satisfied with your performance.</p></div>`;refreshReviewGate();examMode=false;$('#tabs').classList.remove('hidden');document.querySelector('.translation-tools').classList.remove('hidden');document.querySelector('.audio-tools').classList.remove('hidden');$('#completionPanel').classList.remove('hidden');document.querySelectorAll('#lesson .content').forEach(x=>x.classList.remove('active'));$('#c-exam').classList.add('active');document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='exam'));}catch(e){queueReview(k,'writing',writtenText);queueReview(k,'speaking',spokenText);box.innerHTML='<div class="notice"><b>Online review failed.</b> Your written and spoken answers were saved as pending. Retry when the connection is available.</div>';}}
 function escapeAttr(value){return String(value??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -223,8 +259,96 @@ if('speechSynthesis'in window){loadOeaSpeechVoice();speechSynthesis.onvoiceschan
 function splitOeaSpeech(text,max=210){const chunks=[];let rest=String(text||'').trim();while(rest.length>max){let cut=Math.max(rest.lastIndexOf('. ',max),rest.lastIndexOf('? ',max),rest.lastIndexOf('! ',max),rest.lastIndexOf('; ',max),rest.lastIndexOf(' ',max));if(cut<80)cut=max;else if(rest[cut]===' ')cut++;chunks.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim();}if(rest)chunks.push(rest);return chunks;}
 function speak(text){const clean=String(text||'').replace(/\s+/g,' ').trim();if(!clean){oeaAudioStatus('There is no text to play.');return;}const synth=window.speechSynthesis;if(!synth||typeof SpeechSynthesisUtterance==='undefined'){oeaAudioStatus('Text-to-speech is not supported in this browser.');return;}const request=++oeaSpeechRequest;synth.cancel();try{if(synth.paused)synth.resume();}catch(e){}const chunks=splitOeaSpeech(clean);let index=0;function playNext(){if(request!==oeaSpeechRequest)return;if(index>=chunks.length){oeaAudioStatus('✓ Audio finished. Press Listen to repeat.');return;}const utterance=new SpeechSynthesisUtterance(chunks[index++]);const voices=synth.getVoices()||[];const voice=oeaSpeechVoice||(voices.find(v=>/^en[-_]GB/i.test(v.lang||''))||voices.find(v=>/^en/i.test(v.lang||''))||null);utterance.lang=voice?.lang||'en-GB';if(voice)utterance.voice=voice;utterance.rate=.88;utterance.pitch=1;utterance.volume=1;utterance.onstart=()=>oeaAudioStatus('🔊 Playing in '+utterance.lang+'…');utterance.onend=()=>{if(request===oeaSpeechRequest){if(index<chunks.length){setTimeout(playNext,60);}else oeaAudioStatus('✓ Audio finished. Press Listen to repeat.');}};utterance.onerror=e=>{if(request===oeaSpeechRequest&&e.error!=='interrupted'&&e.error!=='canceled')oeaAudioStatus('Audio error: '+(e.error||'unknown')+'. Check Android Text-to-speech output and media volume.');};try{synth.speak(utterance);if(synth.paused)synth.resume();}catch(e){oeaAudioStatus('Could not start audio. Check Android Text-to-speech settings.');}}playNext();}
 function stopOeaAudio(){oeaSpeechRequest++;if('speechSynthesis'in window){speechSynthesis.cancel();try{speechSynthesis.resume()}catch(e){}}oeaAudioStatus('Audio stopped.');}
-document.addEventListener('click',event=>{const stop=event.target.closest('#stopOeaAudio');if(stop){stopOeaAudio();return;}const word=event.target.closest('[data-word]');if(word){showWordMeaning(word.dataset.word,word);return;}const practice=event.target.closest('[data-practice]');if(practice){const unit=practice.closest('.audio-unit');startPhrasePractice(decodeURIComponent(practice.dataset.practice),unit?.querySelector('.practice-note')||practice.parentElement);return;}const examMic=event.target.closest('[data-exam-mic]');if(examMic){const i=+examMic.dataset.examMic;startExamMic(i,'examSpeak'+i,'examMicNote'+i);return;}const button=event.target.closest('[data-speak]');if(button)speak(decodeURIComponent(button.dataset.speak));if(event.target.id==='startComprehensiveExam')startComprehensiveExam();if(event.target.id==='submitComprehensiveExam')submitComprehensiveExam();if(event.target.id==='examFinalMic')startExamMic(99,'examFinalSpeaking','examFinalMicNote');if(event.target.id==='gradeReading'){const qs=window.currentReadingQuestions||[];let score=0;qs.forEach((q,i)=>{const sel=document.querySelector(`input[name="readq${i}"]:checked`),fb=$('#readfb'+i);fb.classList.remove('hidden');if(sel&&+sel.value===q.a){score++;fb.textContent='✓ '+q.why;}else fb.textContent='Review: '+q.why;});$('#readingScore').textContent='Reading score: '+score+'/'+qs.length+'.';}});
-function showModel(){$('#model').classList.toggle('hidden')}function gradeQuiz(){let l=COURSE_MODULES[mi].lessons[li],correct=0,answered=0;l.content.quiz.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`),fb=$('#fb'+i);fb.classList.remove('hidden');if(v){answered++;if(+v.value===q.a){correct++;fb.innerHTML='✓ '+escapeHTML(q.why)+' '+audioButton(q.why,'Listen to explanation')}else fb.innerHTML='Review: '+escapeHTML(q.why)+' '+audioButton(q.why,'Listen to explanation')}else{fb.textContent='Not answered. Please answer this question.'}});let complete=answered===l.content.quiz.length;$('#score').textContent='Score: '+correct+'/'+l.content.quiz.length+(complete?' · Review the explanations and try again if needed.':' · Answer every question to qualify for quiz points.');if(!complete)return;if(correct===0){$('#score').textContent+=' No points were awarded. Review the answers and try again; a zero-score attempt does not use the quiz reward.';return;}const lessonKey=mi+'-'+l.id,awardKey='oea_quiz_awarded_v1';let awarded={};try{awarded=JSON.parse(localStorage.getItem(awardKey)||'{}')||{}}catch(e){awarded={}}if(awarded[lessonKey]){ $('#score').textContent+=' Quiz points for this lesson have already been awarded.';return;}let s=stats();s.points=(s.points||0)+correct*5;saveStats(s);awarded[lessonKey]=true;localStorage.setItem(awardKey,JSON.stringify(awarded));$('#score').textContent+=' Quiz points awarded: '+(correct*5)+'.'}document.getElementById('translationToggle').onclick=()=>{translationHelpOpen=!translationHelpOpen;updateTranslationHelp()};document.addEventListener('click',e=>{if(e.target.id==='submitWriting')checkWriting();if(e.target.id==='startSpeaking')startSpeaking();if(e.target.id==='submitSpeaking')submitSpeaking()});$('#enter').onclick=()=>{modules();show('modules')};document.addEventListener('click',e=>{let m=e.target.closest('[data-m]'),l=e.target.closest('[data-l]'),b=e.target.closest('[data-show]');if(m){mi=+m.dataset.m;lessons();show('lessons')}if(l){li=+l.dataset.l;renderLesson();show('lesson')}if(b){if(b.dataset.show==='modules')modules();if(b.dataset.show==='lessons')lessons();show(b.dataset.show)}});$('#done').onclick=()=>{let l=COURSE_MODULES[mi].lessons[li],k=mi+'-'+l.id,r=reviewState()[k]||{};if(r.writing?.status!=='done'||r.speaking?.status!=='done'){alert('Complete the online writing and speaking reviews first. Offline or pending answers do not unlock lesson completion. Reconnect and submit again.');return}if(!confirm('Have you understood the lesson and completed the required practice? Mark this lesson as completed?'))return;let d=done();if(!d[k]){d[k]=true;localStorage.setItem('oea_done',JSON.stringify(d));let s=stats();s.points=(s.points||0)+20;saveStats(s)}$('#done').textContent='COMPLETED ✓';refreshOverall()};refreshOverall();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+document.addEventListener('click',event=>{const stop=event.target.closest('#stopOeaAudio');if(stop){stopOeaAudio();return;}const word=event.target.closest('[data-word]');if(word){showWordMeaning(word.dataset.word,word);return;}const practice=event.target.closest('[data-practice]');if(practice){const unit=practice.closest('.audio-unit');startPhrasePractice(decodeURIComponent(practice.dataset.practice),unit?.querySelector('.practice-note')||practice.parentElement);return;}const examMic=event.target.closest('[data-exam-mic]');if(examMic){const i=+examMic.dataset.examMic;startExamMic(i,'examSpeak'+i,'examMicNote'+i);return;}const button=event.target.closest('[data-speak]');if(button)speak(decodeURIComponent(button.dataset.speak));if(event.target.id==='exitComprehensiveExam')exitComprehensiveExam();if(event.target.id==='submitComprehensiveExam')submitComprehensiveExam();if(event.target.id==='examFinalMic')startExamMic(99,'examFinalSpeaking','examFinalMicNote');if(event.target.id==='gradeReading'){const qs=window.currentReadingQuestions||[];let score=0;qs.forEach((q,i)=>{const sel=document.querySelector(`input[name="readq${i}"]:checked`),fb=$('#readfb'+i);fb.classList.remove('hidden');if(sel&&+sel.value===q.a){score++;fb.textContent='✓ '+q.why;}else fb.textContent='Review: '+q.why;});$('#readingScore').textContent='Reading score: '+score+'/'+qs.length+'.';}});
+function showModel(){$('#model').classList.toggle('hidden')}function gradeQuiz(){let l=COURSE_MODULES[mi].lessons[li],correct=0,answered=0;l.content.quiz.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`),fb=$('#fb'+i);fb.classList.remove('hidden');if(v){answered++;if(+v.value===q.a){correct++;fb.innerHTML='✓ '+escapeHTML(q.why)+' '+audioButton(q.why,'Listen to explanation')}else fb.innerHTML='Review: '+escapeHTML(q.why)+' '+audioButton(q.why,'Listen to explanation')}else{fb.textContent='Not answered. Please answer this question.'}});let complete=answered===l.content.quiz.length;$('#score').textContent='Score: '+correct+'/'+l.content.quiz.length+(complete?' · Review the explanations and try again if needed.':' · Answer every question to qualify for quiz points.');if(!complete)return;if(correct===0){$('#score').textContent+=' No points were awarded. Review the answers and try again; a zero-score attempt does not use the quiz reward.';return;}const lessonKey=mi+'-'+l.id,awardKey='oea_quiz_awarded_v1';let awarded={};try{awarded=JSON.parse(localStorage.getItem(awardKey)||'{}')||{}}catch(e){awarded={}}if(awarded[lessonKey]){ $('#score').textContent+=' Quiz points for this lesson have already been awarded.';return;}let s=stats();s.points=(s.points||0)+correct*5;saveStats(s);awarded[lessonKey]=true;localStorage.setItem(awardKey,JSON.stringify(awarded));$('#score').textContent+=' Quiz points awarded: '+(correct*5)+'.'}document.getElementById('translationToggle').onclick=()=>{translationHelpOpen=!translationHelpOpen;updateTranslationHelp()};document.addEventListener('click',e=>{if(e.target.id==='submitWriting')checkWriting();if(e.target.id==='startSpeaking')startSpeaking();if(e.target.id==='submitSpeaking')submitSpeaking()});$('#enter').onclick=()=>{modules();show('modules')};document.addEventListener('click',e=>{let m=e.target.closest('[data-m]'),l=e.target.closest('[data-l]'),b=e.target.closest('[data-show]');if(m){mi=+m.dataset.m;lessons();show('lessons')}if(l){li=+l.dataset.l;renderLesson();show('lesson')}if(b){if(b.dataset.show==='modules')modules();if(b.dataset.show==='lessons')lessons();show(b.dataset.show)}});
+
+function lessonAssessmentPassed(k){
+  let sections={};
+  let exam=null;
+
+  try{
+    sections=JSON.parse(
+      localStorage.getItem('oea_section_tests_v1')||'{}'
+    );
+    exam=JSON.parse(
+      localStorage.getItem('oea_exam_'+k)||'null'
+    );
+  }catch(e){
+    return false;
+  }
+
+  const match=k.match(/^(\d+)-(.+)$/);
+  if(!match)return false;
+
+  const sectionKey='m'+(Number(match[1])+1)+'_l'+match[2];
+  const ids=[
+    'vocabTest',
+    'grammarTest',
+    'dialogueTest',
+    'readingTest'
+  ];
+
+  const sectionsPassed=ids.every(id=>{
+    const result=sections[sectionKey+'_'+id];
+    return result &&
+      result.total>0 &&
+      result.score/result.total>=0.8;
+  });
+
+  const examPassed=exam &&
+    exam.total>0 &&
+    exam.correct/exam.total>=0.8;
+
+  return sectionsPassed && examPassed;
+}
+
+$('#done').onclick=()=>{
+  const l=COURSE_MODULES[mi].lessons[li];
+  const k=mi+'-'+l.id;
+  const r=reviewState()[k]||{};
+
+  if(!lessonAssessmentPassed(k)){
+    alert('Pass all four section tests and the comprehensive exam with at least 80%.');
+    return;
+  }
+
+  if(
+    r.writing?.status!=='done' ||
+    r.speaking?.status!=='done'
+  ){
+    alert('Complete the online writing and speaking reviews first.');
+    return;
+  }
+
+  if(!confirm(
+    'Have you understood the lesson and completed all required assessments? Mark this lesson as completed?'
+  )){
+    return;
+  }
+
+  let d=done();
+
+  if(!d[k]){
+    d[k]=true;
+    localStorage.setItem('oea_done',JSON.stringify(d));
+
+    let s=stats();
+    s.points=(s.points||0)+20;
+    saveStats(s);
+  }
+
+  $('#done').textContent='COMPLETED ✓';
+  refreshOverall();
+};
+
+refreshOverall();
+
+if('serviceWorker' in navigator){
+  addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+
 </script>
 <script src="oea-update.js"></script>
 <script src="js/oea-scene-enhancer.js"></script>
