@@ -277,3 +277,12 @@ DETAILED CONTENT REPAIR — MODULE 13 (SAFETY OFFICER & INSPECTION MANAGEMENT) �
 - Re-fetched and parsed course-data13.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
 - Commit: 95f4d2c34e3ad55fc4f6465ec09ab70a248d6ac2.
 - Module 13 remains subject to company SMS, SOLAS/LSA/FFA maintenance requirements and maker-instruction cross-check; this training content does not replace approved checklists or competent inspection.
+
+
+DETAILED CONTENT REPAIR — MODULE 14 (NATURAL SHIPBOARD CONVERSATION & FLUENCY) — 2026-12-11
+- Rewrote eight lessons for mess-room rapport, daily routines/watch arrangements, meetings and opinions, polite requests/offers/refusals, visitor/contractor small talk, explaining workday/experience, accent clarification/read-back and natural speaking fluency.
+- Replaced 32 templated phrase entries with contextual conversational exchanges and Spanish translations.
+- Rebuilt 24 distinct comprehension questions (three per lesson), synchronized exam reading checks and updated grammar integration examples.
+- Re-fetched and parsed course-data14.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true,"spanishEnglishLeak":0}.
+- Commit: 72bde3896a370c95766dedc3592a1cc26839b1e5.
+- Module 14 still needs dialogue/audio/speaking interaction review and device runtime testing.
