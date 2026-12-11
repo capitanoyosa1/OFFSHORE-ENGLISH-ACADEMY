@@ -12,7 +12,7 @@
     if(!panel || !questions.length)return;
     const box=document.createElement('section');box.className='section-test panel';box.innerHTML=`<h3>Section test · ${esc(title)}</h3><p class="muted">Answer each question and check your result. Your section score is saved on this device.</p>`;
     questions.forEach((q,i)=>{
-      const item=document.createElement('div');item.className='quizq';item.innerHTML=`<b>${i+1}. ${esc(q.q)}</b>${listen(q.q,'Listen to question')}`;
+      const item=document.createElement('div');item.className='quizq';item.innerHTML=`<b>${i+1}. ${esc(q.q)}</b>${listen(q.audio||q.q,q.audio?'Listen to message':'Listen to question')}`;
       q.options.forEach((o,j)=>{const row=document.createElement('div');const lab=document.createElement('label');lab.innerHTML=`<input type="radio" name="${id}_${i}" value="${j}"> ${esc(o.v)}`;row.appendChild(lab);row.insertAdjacentHTML('beforeend',listen(o.v,'Listen'));item.appendChild(row)});
       const fb=document.createElement('div');fb.className='feedback hidden';fb.id=`${id}_fb${i}`;item.appendChild(fb);box.appendChild(item);
     });
@@ -34,11 +34,16 @@
   }
   function makeDialogue(c){
     const lines=c.dialogue||[];
-    return lines.slice(0,6).map(line=>({
-      q:`Who says: “${line[1]}”`,
-      options:stableOptions(line[0],[...new Set(lines.map(x=>x[0]))]),
-      why:`This line belongs to ${line[0]}. Listen for the speaker and the operational role.`
-    }));
+    return lines.slice(0,5).map((line,i)=>{
+      const next=lines[i+1];
+      if(!next)return null;
+      return {
+        q:'Listen to the onboard message. Which response should come next?',
+        audio:line[1],
+        options:stableOptions(next[1],lines.filter((_,j)=>j!==i+1).map(x=>x[1])),
+        why:`The next appropriate line is “${next[1]}” from ${next[0]}. Follow the exchange in its operational sequence.`
+      };
+    }).filter(Boolean);
   }
   function makeReading(c){
     const source=(c.comprehension||[]);
@@ -69,9 +74,10 @@
   function makeListening(c){
     const words=c.vocabulary||[];
     return words.slice(0,5).map((w,i)=>({
-      q:`Listen to the maritime term “${w.en}”. What does it mean?`,
+      q:'Listen to the spoken maritime term. What does it mean?',
+      audio:w.en,
       options:stableOptions(w.es,words.filter((_,j)=>j!==i).map(x=>x.es)),
-      why:`“${w.en}” means “${w.es}”. Listen again and repeat the term.`
+      why:`The spoken term is “${w.en}”, which means “${w.es}”. Listen again and repeat the term.`
     }));
   }
   window.renderOEASectionTests=function(mi,li){
