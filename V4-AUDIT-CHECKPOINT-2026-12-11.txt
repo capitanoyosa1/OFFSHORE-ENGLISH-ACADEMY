@@ -400,3 +400,10 @@ DETAILED CONTENT REPAIR — MODULE 7 (MARITIME EMERGENCIES) — 2026-12-11
 - Expanded each lesson's reading comprehension to five questions (40 total), synchronized the exam reading bank and replaced generic quiz questions. Duplicate checks were repeated and corrected: final counts 40 unique reading questions and 24 unique quiz questions.
 - Commits: 370e613316bc4672d2c0412942204a6f195f578d; 935079a47049ff5267917d6f4b685230f5f99570; 6e539fe9844a62b63b855ee1aba7a0f07e054ea6.
 - Continue Module 8 onward. No production main or GitHub Pages changes.
+
+DETAILED CONTENT REPAIR — MODULE 8 (DECK OPERATIONS) — 2026-12-11
+- Rewrote all eight deck-operation dialogues, dialogue tasks, model reports and writing tasks for deck inspection, cargo handling, crane operations, rigging, lifting, cargo securing, permits and deck reports.
+- Replaced the repeated dialogue/model-answer template; 8 unique dialogues, 48 unique dialogue lines, 8 unique model answers and 8 unique tasks.
+- Added two comprehension questions per lesson and synchronized the exam reading bank. A duplicate check caught repeated crane-capacity and return-to-service questions; both were corrected. Final checks: 40 unique comprehension questions and 24 unique quiz questions.
+- Commits: 9e1e9443a3eba865f2bf55a1e464a9fea7cd9f53; b10e2ed45b30d9489d5726cdc9b33da3320437a1.
+- Continue with Module 9. No production main or GitHub Pages changes.
