@@ -1019,3 +1019,12 @@ POINT 7 — TERM AUDIO VISUAL MODE AND SCENE CONTEXT — 2026-12-11 23:29 UTC
 - Updated the assessment audio helper to accept termMode and mark only listening-test prompt audio as .term-audio. Dialogue line playback remains in instructor mode. The existing scene enhancer can now select a relevant cached maritime context image from the spoken term/lesson instead of showing the instructor for term playback.
 - Updated cache from ...ae to oea-course-v4-audit-repair-20261211af; README and sw.js aligned. No individual term-specific image library is claimed; the current behavior uses relevant existing context scenes.
 - Point 7 provisional progress advances from 22% to 24%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance tests remain external. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — EXIT EXAM / DISCARD ATTEMPT INTEGRATION CHECK — 2026-12-11 23:28 UTC
+- Traced the active exit-control implementation across index.html and oea-update.js. The generated exam inserts its questions into #examContent; the oea-update MutationObserver detects those children and installExamExit() injects the visible “EXIT EXAM · DISCARD ATTEMPT” button.
+- Verified the delegated document click handler routes #oeaExitExam to exitExam(). The exit path asks for confirmation, clears only the unfinished exam DOM and window.currentExamData, resets examMode, restores lesson tabs/audio/translation controls, returns the learner to Vocabulary, and does not remove saved exam scores, section scores, reviews, completed lessons, points, or ship-part records.
+- Confirmed the injected button is guarded against duplicate insertion by #examContent.dataset.oeaExit. The index.html legacy exitComprehensiveExam handler is separate and not the active injected-button path; keep the two paths distinct during future regression.
+- Source-level checks passed for insertion trigger, button ID, delegated click route, confirmation, in-progress answer clearing, navigation restoration, and preservation of persistent records (no localStorage remove/clear call in exitExam()).
+- This is static source integration only; actual click/confirmation behavior still requires Chrome Android/browser acceptance testing.
+- Point 7 advances provisionally from 22% to 24%. Point 5 remains 100% source/code audit complete; Point 6 remains 100% source/integration audit complete. Their external Android/Chrome tests remain outstanding. Production main and GitHub Pages remain untouched; no final ZIP generated.
