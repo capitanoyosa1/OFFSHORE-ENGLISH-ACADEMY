@@ -369,3 +369,11 @@ CONTINUED AUDIT REPAIR — MODULES 1–3 — 2026-12-11
   - Each lesson's reading comprehension set matches its exam reading-question set.
   - All writes target only v4-audit-repair-2026-12-11. Production main and GitHub Pages have not been changed.
 - NEXT: continue the same detailed repair from Module 4 onward. The global audit still shows repeated dialogue lines in Modules 4, 7, 8, 13 and 16; repeated model answers in Modules 4, 5, 9, 10, 14 and 15; and boilerplate quiz questions across the remaining modules. Continue re-auditing the current branch after each batch; do not declare V4 complete until all modules, images, audio, browser, Android and offline flows are verified.
+
+DETAILED CONTENT REPAIR — MODULE 4 (WORKSHOPS & TECHNICIANS) — 2026-12-11
+- Rewrote all eight objectives, scenarios, six-line dialogues, dialogue tasks, model answers, writing tasks, speaking prompts and Spanish exam writing prompts for receiving technicians, failure descriptions, engine-room defects, hydraulic systems, spare parts, repair coordination, equipment tests and completed-work reports.
+- Kept the eight existing topic-specific reading passages and added two further comprehension questions to each; all 40 questions are unique and exam reading questions are synchronized.
+- Replaced the generic repeated quiz templates with 24 lesson-specific grammar/reading questions.
+- Static checks: 8 unique lesson dialogues; 48 unique dialogue lines; 8 unique model answers; 8 unique dialogue tasks; 40 unique reading questions; 24 unique quiz questions.
+- Commit: 744d70990fd0f58fa83b3dc0ca19548696570ec2.
+- Continue with Module 5. No production main or GitHub Pages changes.
