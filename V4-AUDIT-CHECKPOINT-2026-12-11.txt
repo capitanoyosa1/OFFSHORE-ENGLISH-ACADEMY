@@ -203,3 +203,13 @@ DETAILED CONTENT REPAIR — MODULE 5 (SHORE COMMUNICATION & LOGISTICS) — 2026-
 - Re-fetched and parsed course-data5.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"spanishTitleLeak":0,"examReadingAligned":true}.
 - Commit: d47a607b60b9714aa418fbf3031e44a21c2c0cf5.
 - Module 5 remains subject to dialogue/writing/speaking quality review, SMCP cross-check and runtime testing.
+
+
+DETAILED CONTENT REPAIR — MODULE 6 (PA, PASSENGER & DRILL COMMUNICATION) — 2026-12-11
+- Rewrote all eight readings for routine PA, muster instructions, personnel boarding, drills, adverse weather restrictions, emergency announcements, passenger route guidance and PA system testing.
+- Replaced all 32 template phrases with concise context-specific announcements/instructions and Spanish translations. Emergency and drill wording is presented as vessel-specific teaching examples, not as a substitute for the vessel's approved emergency plan.
+- Rebuilt 24 comprehension questions and aligned all 24 exam reading questions.
+- Replaced the three grammar practice examples per lesson with topic-specific PA/passenger sentences.
+- Re-fetched and parsed course-data6.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"spanishTitleLeak":0,"examReadingAligned":true}.
+- Commit: 790b3409f0fb5618fcb64f40c2f394c615503906.
+- Module 6 remains subject to dialogue/writing/speaking review, SMCP/manual cross-check and runtime tests.
