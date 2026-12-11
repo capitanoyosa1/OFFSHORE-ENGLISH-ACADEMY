@@ -70,10 +70,17 @@
       pendingClick = false;
       if (src !== lastSrc) {
         lastSrc = src;
-        img.onerror = () => { img.onerror = null; img.style.visibility = 'hidden'; };
-        img.onload = () => { img.style.visibility = 'visible'; };
-        img.src = src;
-        img.alt = 'Full offshore maritime training scene';
+        if (bubble.classList.contains('term-mode')) {
+          img.onerror = () => { img.onerror = null; img.style.visibility = 'hidden'; };
+          img.onload = () => { img.style.visibility = 'visible'; };
+          img.src = src;
+          img.alt = 'Maritime term context image';
+          bubble.style.backgroundImage = '';
+        } else {
+          bubble.style.backgroundImage = `linear-gradient(90deg, rgba(16,45,67,.94), rgba(16,45,67,.78)), url("${src}")`;
+          bubble.style.backgroundSize = 'cover';
+          bubble.style.backgroundPosition = 'center';
+        }
       }
     }
   }
