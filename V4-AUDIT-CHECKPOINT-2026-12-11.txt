@@ -794,3 +794,13 @@ POINT 5 — PWA CACHE GENERATION AFTER LATEST APP CHANGES — 2026-12-11
 - Commits: sw.js f8b3d61a0b45fcb828ca7b44a1f80229bf12c1a3; README.txt 881cb579ac5b64f6899bc2ab31e28e820acf25b5.
 - Re-fetch verification: sw.js and README both contain the exact ...p key; sw.js parses successfully.
 - This cache-key change still requires real browser/device activation and reload verification.
+
+
+POINT 5 — RECOVERY SESSION SOURCE RE-VERIFICATION — 2026-12-11 22:59 UTC
+- Resumed from this checkpoint and re-fetched the current branch copies of index.html, sw.js and README.txt.
+- Confirmed the current Service Worker cache key is oea-course-v4-audit-repair-20261211p and README.txt documents the exact same key. No cache-version mismatch found.
+- Re-inspected the latest pending-review implementation in index.html. Verified: queue records are validated; each queued record has a creation marker; a response is accepted only if the exact key/type/created/value record is still current; completed records are removed by merging against the latest queue rather than overwriting it; new submissions arriving during sync receive one bounded follow-up pass; failed original requests remain queued without an endless retry; online-event and startup retry hooks are present.
+- Confirmed storage guards and translation-cache resilience remain in the current source. No new source defect was established in this re-verification, so no code change was made.
+- Point 5 remains provisionally 86% according to the latest persisted checkpoint evidence. A prior conversational estimate of 66–67% is older than the later source/runtime and controlled-simulation work documented above; retain 86% as the current repository-audit estimate, not as device-test completion.
+- Remaining blockers are external/live-device checks: install/update in Chrome Android; cold offline launch; visually inspect all cached module screens/images/audio offline; test real LanguageTool connectivity and queue retry across disconnect/reconnect; verify learner progress, reviews and translations survive real reload and service-worker replacement. These cannot be honestly marked passed from repository inspection or mocked tests.
+- Production main and GitHub Pages remain untouched. No ZIP generated. Work remains on v4-audit-repair-2026-12-11.
