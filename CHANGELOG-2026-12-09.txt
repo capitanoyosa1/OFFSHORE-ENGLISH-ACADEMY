@@ -86,3 +86,5 @@ V4 UPDATE — 11 DECEMBER 2026
 - Reescritura de las ocho lecciones de Communication with the Crew, con ejemplos y evaluaciones contextualizados a tareas reales de cubierta y coordinación de tripulación.
 - Se eliminaron las repeticiones literales de vocabulario y frases entre las lecciones del módulo.
 - Caché del Service Worker actualizada para publicar los módulos 01 y 02 revisados.
+
+- Segunda pasada de evaluaciones del Módulo 02: preguntas de comprensión y quiz contextualizadas y sin duplicados literales entre las ocho lecciones.
