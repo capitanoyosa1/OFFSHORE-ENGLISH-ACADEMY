@@ -534,3 +534,10 @@ PUNTO 6 — SEGUNDA REVISIÓN DE LAS 16 PIEZAS DEL BARCO (2026-12-11)
 - Corrección: la pieza 16 ahora representa un conjunto de ventanas/acabado del puente (forma SVG distinta), manteniendo 16 piezas y los mismos índices/clave de progreso. No se cambió la lógica de desbloqueo ni el almacenamiento.
 - Commit: 83095c85f33ca4bf46d4290b88d1045918d21518. Verificación posterior: quedó una sola forma original de casco (la pieza 01), una forma nueva para el acabado del puente y oea-update.js pasa compilación sintáctica.
 - Pendiente: comprobar en navegador que las 16 piezas aparecen progresivamente y que el SVG final se ve equilibrado en móvil; esta corrección es estática y no reemplaza la prueba visual.
+
+
+PUNTO 6 — ROBUSTEZ DEL PROGRESO LOCAL (2026-12-11)
+- Se detectó que done() y stats() en index.html ejecutaban JSON.parse directamente sobre localStorage. Si el almacenamiento local del navegador estuviera vacío de forma inesperada o contuviera JSON dañado, podía interrumpirse la carga de módulos/progreso y los rangos.
+- Corrección: ambas lecturas ahora capturan errores; done() devuelve un objeto seguro y stats() devuelve un objeto con puntos numéricos no negativos, sin borrar ni sobrescribir automáticamente los datos almacenados. Se conservan las claves existentes y la lógica normal de guardado.
+- Commit de código: 01a3e93983963f468a08abc41e7fed51afeea3b3.
+- Pendiente: validación funcional en navegador/Android con almacenamiento normal y deliberadamente corrupto; no se declara probado visualmente.
