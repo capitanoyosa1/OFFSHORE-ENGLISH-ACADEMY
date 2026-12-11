@@ -160,3 +160,15 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Replaced repeated Module 16.1–16.2 generic quiz prompts.
 - Fixed repeated dialogue line between Module 7.8 and Module 14.8.
 - Global exact duplicate scan now clean: 640 terms, 640 term examples, 512 phrases, 128 readings, 128 dialogues, 636 comprehension questions, 384 quiz questions.
+
+
+PUNTO 1 — CERRADO (2026-12-11)
+- Auditoría de los 16 módulos y 128 lecciones.
+- 640 términos de vocabulario de lección, 15 términos generales por módulo y 30 glosarios adicionales en los módulos 1–6: 970 entradas en total.
+- Sin duplicaciones exactas de términos ni campos vacíos de inglés, español o ejemplo.
+- Las 128 lecciones conservan exactamente cinco términos cada una.
+- 640 ejemplos de vocabulario sin duplicaciones exactas; verificación de correspondencia término-ejemplo sin casos pendientes.
+- 512 frases y 128 diálogos sin duplicaciones exactas.
+- Corrección guardada en course-data6.js, lección 6.8: el ejemplo de “PA override switch” ahora describe correctamente el uso del interruptor para emitir un anuncio de emergencia autorizado.
+- Commit de corrección: 080301ea7e18036388a37c015ccaa0dd93cd84a3.
+- Resultado: punto 1 completado mediante análisis estático de los archivos de la rama. No implica prueba visual en Android.
