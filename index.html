@@ -161,17 +161,17 @@ function addSectionTranslationControls(){
 }
 
 function reviewState(){try{return JSON.parse(localStorage.getItem('oea_reviews')||'{}')}catch(e){return {}}}
-function pendingReviews(){try{return JSON.parse(localStorage.getItem('oea_pending')||'[]')}catch(e){return []}}
+function pendingReviews(){try{const q=JSON.parse(localStorage.getItem('oea_pending')||'[]');return Array.isArray(q)?q.filter(x=>x&&typeof x.key==='string'&&typeof x.type==='string'&&typeof x.value==='string'):[]}catch(e){return []}}
 function saveReview(k,type,value,status,feedback){let all=reviewState();all[k]=all[k]||{};all[k][type]={value,status,feedback,at:new Date().toISOString()};localStorage.setItem('oea_reviews',JSON.stringify(all));}
 function queueReview(k,type,value){let q=pendingReviews();q=q.filter(x=>!(x.key===k&&x.type===type));q.push({key:k,type,value,created:new Date().toISOString()});localStorage.setItem('oea_pending',JSON.stringify(q));saveReview(k,type,value,'pending','Waiting for an internet connection and review.');}
 async function flushPendingReviews(){
  if(!navigator.onLine||window.oeaPendingSyncRunning)return;
  window.oeaPendingSyncRunning=true;
- let queue=pendingReviews(),completed=0,remaining=[];
+ const queue=pendingReviews(),completed=[];
  try{
   for(const item of queue){
    try{
-    const body=new URLSearchParams({text:String(item.value||''),language:'en-GB',enabledOnly:'false'});
+    const body=new URLSearchParams({text:item.value,language:'en-GB',enabledOnly:'false'});
     const response=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
     if(!response.ok)throw new Error('Review service unavailable');
     const data=await response.json();
@@ -179,13 +179,16 @@ async function flushPendingReviews(){
     const summary=issues.length?issues.map((x,i)=>`${i+1}. ${x.message}\\nText: ${x.context}\\nSuggestions: ${x.replacements.join(' / ')||'Review manually'}`).join('\\n\\n'):'No major grammar or spelling issues were detected.';
     const note=(item.type==='speaking'?'Speech transcript received and checked for language only. Pronunciation and operational accuracy are not certified.\\n\\n':'')+summary;
     saveReview(item.key,item.type,item.value,'done',note);
-    completed++;
-   }catch(error){remaining.push(item);}
+    completed.push(item);
+   }catch(error){/* Keep failed items pending for the next online retry. */}
   }
-  localStorage.setItem('oea_pending',JSON.stringify(remaining));
-  if(completed){
+  if(completed.length){
+   // Merge against the latest queue: never overwrite a newer submission added while sync was running.
+   const latest=pendingReviews();
+   const stillPending=latest.filter(current=>!completed.some(done=>done.key===current.key&&done.type===current.type&&done.created===current.created&&done.value===current.value));
+   localStorage.setItem('oea_pending',JSON.stringify(stillPending));
    const box=document.querySelector('#writingFeedback');
-   if(box){box.classList.remove('hidden');box.textContent=`${completed} pending task(s) reviewed online. Reopen the lesson to see the saved feedback.`;}
+   if(box){box.classList.remove('hidden');box.textContent=`${completed.length} pending task(s) reviewed online. Reopen the lesson to see the saved feedback.`;}
    if(typeof refreshReviewGate==='function')refreshReviewGate();
   }
  }finally{window.oeaPendingSyncRunning=false;}
