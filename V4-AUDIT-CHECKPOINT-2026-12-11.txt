@@ -1162,3 +1162,10 @@ POINT 7 — QUESTION-LEVEL WEAK TOPIC TRACKER / CAPTAIN'S MASTERY GATE — 2026-
 - Commits: assessment mastery engine 12671a3f750b33ec42f9c09b39bded4941870dcc; index mastery gate b89f7f07d75fabe0184b5df00b12decc741df924; instructor copy e730c68bad9bb78e99eb827fcb92b984ca189913; styling 0962813d6639df027bd337d371104beb193c98a5; README mastery policy fcfa001a8f2a26c18b1ff042a0bd7f9447673ca9; final review detail 9232345499be7abb9c99eaa0b71991eedd6eeea3; cache sw 078a3228c394062a0b63210f68661b397caa2d05; README cache 6f4b200dbd67c2843db5f67236bf185c1e6f2f68.
 - Current cache key: oea-course-v4-audit-repair-20261211ap.
 - Point 7 advances provisionally from 33% to 36%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 5: CORE VISUAL ASSET EXISTENCE AND OFFLINE CACHE COVERAGE — 2026-12-11 23:48 UTC
+- Scanned asset references in index.html, oea-update.js, assessment-engine.js and js/oea-scene-enhancer.js against the current Git tree and Service Worker precache list.
+- Found 38 unique referenced image/media assets in those core runtime files. All 38 exist in the repository and all 38 are included in the current Service Worker cache lists; zero missing files and zero uncached references in this scan.
+- This covers core runtime assets only, not the still-missing individual maritime-term imagery requirement. It also confirms asset URL existence/cache inclusion, not successful image decoding or real offline display on Android.
+- Section 5 complete for core runtime assets. Point 7 advances from 41% to 43%. Current cache key: oea-course-v4-audit-repair-20261211ap. Production main/Pages untouched; no final ZIP generated.
