@@ -1,0 +1,28 @@
+OFFSHORE ENGLISH ACADEMY — V4 AUDIT REPAIR
+Date: 2026-12-11
+Base: V29 commit 82acfe092efc867113e3fa846b1df7940c21d249
+Working branch: v4-audit-repair-2026-12-11
+
+CHANGES APPLIED
+1. assessment-engine.js
+   - Expanded dialogue checks to use up to six authored dialogue turns.
+   - Expanded reading checks to use the lesson comprehension questions and the additional authored reading questions (up to six).
+   - Expanded grammar checks to use the lesson's grammar questions and lesson quiz questions (up to six).
+   - Added a five-item listening check using the lesson's maritime terms and audio-enabled question controls.
+   - Kept section scores local to the device and retained the existing retry workflow.
+2. sw.js
+   - Changed the cache key to oea-course-v4-audit-repair-20261211 so installed clients do not continue serving the V29 cache after deployment.
+3. Asset/offline existence check
+   - Confirmed manifest.webmanifest, index.html dependencies, the 16 course-data files, assessment-engine.js, oea-update.js, scene enhancer, core instructor images, ship cover, app icons and optional scene images exist in the repository.
+
+AUDIT FINDINGS STILL OPEN — DO NOT TREAT AS FIXED
+1. Lesson vocabulary is duplicated: the 5-term sets in lessons 1–4 are repeated in lessons 5–8 within each module. The audit found 160 repeated term instances in each 8-module half.
+2. Many vocabulary examples use the same sentence template with only the term substituted.
+3. Reading passages are largely module-level boilerplate reused across lessons, with a topic-specific final sentence; they need lesson-specific content and comprehension alignment.
+4. Per-term maritime photographs are not implemented as a complete, verified set.
+5. Speaking recognition is not a full pronunciation/fluency assessment; writing review depends on online services and must be retested offline/online.
+6. The cover image is still static; the requested looping realistic vessel/wave video remains open.
+7. The instructor/audio scene behavior, full Android interaction, offline installation and all 128 lesson flows still require end-to-end device testing.
+
+IMPORTANT
+This is an audit repair branch, not a declaration that V4 is complete or commercially launch-ready. The known content defects above must be repaired before calling the course complete.
