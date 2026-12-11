@@ -377,3 +377,11 @@ DETAILED CONTENT REPAIR — MODULE 4 (WORKSHOPS & TECHNICIANS) — 2026-12-11
 - Static checks: 8 unique lesson dialogues; 48 unique dialogue lines; 8 unique model answers; 8 unique dialogue tasks; 40 unique reading questions; 24 unique quiz questions.
 - Commit: 744d70990fd0f58fa83b3dc0ca19548696570ec2.
 - Continue with Module 5. No production main or GitHub Pages changes.
+
+DETAILED CONTENT REPAIR — MODULE 5 (COMMUNICATION WITH SHORE PERSONNEL) — 2026-12-11
+- Rewrote all eight objectives, scenarios, six-line dialogues, dialogue tasks, model answers, writing tasks, speaking prompts and Spanish exam writing prompts for operational communications, daily reports, material requests, delays, logistics, meetings, professional emails and follow-up.
+- Kept the existing eight topic-specific readings and added two new comprehension questions to each; 40 questions total, all unique and synchronized with exam reading questions.
+- Replaced repeated generic quiz questions with 24 lesson-specific grammar/reading checks.
+- Static checks: 8 unique dialogues, 48 unique dialogue lines, 8 unique model answers/tasks, 40 unique reading questions and 24 unique quiz questions.
+- Commit: 4dc384e1727d50093926deea8d7882ca4bbba10d.
+- Next: continue Module 6 onward and re-audit global dialogue/model-answer/quiz duplication. No production main or GitHub Pages changes.
