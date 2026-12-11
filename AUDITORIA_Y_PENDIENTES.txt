@@ -69,3 +69,13 @@ REMAINING AUDIT WORK — NOT YET CERTIFIED
 - Verify every audio control and instructor state on a real Android browser.
 - Verify the cover contrast, full lesson/term imagery, PWA install/update and offline flows.
 - Run JavaScript syntax checks and full browser regression tests after the remaining edits. Automated repository inspection is not a substitute for device testing.
+
+
+11 DEC 2026 · AUDIO CONTROL PATCH
+VERIFICADO EN CÓDIGO:
+- Se amplió la delegación de audio para reconocer controles etiquetados y controles de bocina solo con icono (por data-speak/data-audio-text/data-audio, aria-label/title de escucha, clases speaker/audio-icon o glifo de bocina).
+- La extracción del texto ahora tolera valores URI malformados y puede tomar la frase del bloque de vocabulario, diálogo, lectura o pregunta.
+- El instructor y el selector de escena reconocen los mismos controles.
+- Se incrementó la versión de caché del Service Worker.
+PENDIENTE:
+- Probar reproducción real en Android y verificar todos los botones de cada módulo; esta corrección está revisada a nivel de código, no certificada en dispositivo.
