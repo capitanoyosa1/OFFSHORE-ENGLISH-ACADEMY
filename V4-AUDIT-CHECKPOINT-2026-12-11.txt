@@ -549,3 +549,11 @@ PUNTOS 4 Y 5 — REVISIÓN ESTÁTICA ADICIONAL (2026-12-11)
 - PWA/offline: revisados sw.js y manifest.webmanifest. El Service Worker precachea el HTML, los 16 archivos de curso, scripts de evaluación, iconos, portada, instructor y 16 fotos de módulos; conserva progreso local y elimina cachés antiguas con prefijo oea-course- al activar la nueva versión. Los recursos opcionales de escenas se añaden solo si responden correctamente.
 - Comprobación del árbol de la rama: 35 rutas de imágenes referenciadas por index.html, oea-update.js, sw.js y js/oea-scene-enhancer.js; 0 rutas ausentes. Todos los recursos enumerados en CORE del Service Worker están presentes en el árbol del repositorio. Esto reduce el riesgo de que cache.addAll falle por archivos faltantes, pero no sustituye instalación real del Service Worker en Android.
 - Límite offline: el contenido y progreso local pueden consultarse sin conexión; revisión de escritura y reconocimiento/revisión de speaking dependen de conexión/servicios del navegador. Las respuestas offline se guardan como pendientes, pero deben volver a enviarse al reconectar; no se observó sincronización automática. No se cambió ese comportamiento.
+
+
+PUNTO 7 — REGRESIÓN CRUZADA: BLOQUEO CRÍTICO DE FINALIZACIÓN CORREGIDO (2026-12-11)
+- La segunda auditoría detectó una incompatibilidad entre index.html y el control V29 de oea-update.js: el motor del examen guarda resultados bajo la clave localStorage `oea_exam_v2_<módulo-lección>`, mientras que el control V29 intentaba leer y escribir `oea_exam_<módulo-lección>`.
+- Efecto: el examen podía guardar una nota aprobatoria, pero el control de captura del botón MARK LESSON AS COMPLETED no encontraba ese resultado y bloqueaba la finalización. Esto podía impedir completar lecciones aunque el usuario hubiera aprobado.
+- Corrección: las dos referencias del control V29 ahora usan la clave existente `oea_exam_v2_<key>`, sin cambiar el formato de los resultados ni la clave usada por el motor principal.
+- Commit: 0be1b75895e8362ace4e3d07db47982f8fc3579f.
+- Verificación pendiente inmediata: volver a descargar ambos archivos y confirmar que motor principal, puerta de finalización y control V29 leen/escriben la misma clave; después validar el flujo en navegador. No modificar main ni Pages.
