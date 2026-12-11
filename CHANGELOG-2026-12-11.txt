@@ -94,3 +94,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Rebuilt ship-to-shore communications and assessments across all eight lessons.
 - Eight distinct dialogues, model answers and tasks; 40 unique comprehension questions; 24 lesson quiz questions; exam reading bank synchronized.
 - Commit: 4dc384e1727d50093926deea8d7882ca4bbba10d.
+
+2026-12-11 — MODULE 06 CONTENT REPAIR
+- Rebuilt PA and passenger communication dialogues, model announcements, tasks and assessments across all eight lessons.
+- Eight distinct dialogues and model answers; 40 unique comprehension questions; 24 lesson quiz questions; exam reading bank synchronized.
+- Commits: e8b73b9b, 15a4a960, ef571e29, 2754b4b4.
