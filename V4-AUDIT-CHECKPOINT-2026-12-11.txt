@@ -711,3 +711,7 @@ POINT 5 — COMPLETE APP ASSET REFERENCE CROSS-CHECK — 2026-12-11
 - Confirmed all 38 are explicitly included in the Service Worker asset cache list and all 38 exist in the repository's recursive Git tree. No missing app-referenced image/audio paths were found in this static comparison.
 - Course-data1.js through course-data16.js do not contain direct local image/audio file paths; module-card and instructor/topic assets are declared in the app shell and service worker.
 - Point 5 provisional progress raised to 72%. Remaining: real browser/Android installation and update, cold offline launch, actual rendering of every cached module and scene asset while offline, queued review retry under network interruption/failure/replacement, and persistence checks across reload/update.
+
+POINT 5 — OFFLINE CACHE SIZE ESTIMATE — 2026-12-11
+- Calculated the current Service Worker cache footprint from actual GitHub tree file sizes. The 49 unique required files (17 fixed CORE paths, 16 module-data files and 16 module-card photos) total approximately 3,060,031 bytes / 2.92 MiB. The 10 optional topic-scene files add approximately 477,558 bytes / 0.46 MiB. Approximate full cache total if every optional scene is fetched: 3.38 MiB, excluding browser overhead.
+- Added this estimate to README.txt. It is a repository-size estimate, not a measurement of actual mobile data transfer or installed storage.
