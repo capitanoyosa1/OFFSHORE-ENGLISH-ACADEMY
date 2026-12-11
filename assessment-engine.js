@@ -38,7 +38,7 @@
       const next=lines[i+1];
       if(!next)return null;
       return {
-        q:'Listen to the onboard message. Which response should come next?',
+        q:'Listen to the message. Which line follows in this conversation?',
         audio:line[1],
         options:stableOptions(next[1],lines.filter((_,j)=>j!==i+1).map(x=>x[1])),
         why:`The next appropriate line is “${next[1]}” from ${next[0]}. Follow the exchange in its operational sequence.`
