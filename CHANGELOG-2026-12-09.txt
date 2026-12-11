@@ -61,3 +61,11 @@ V4 UPDATE — 11 DECEMBER 2026
 - GitHub branch OEA-V4-UPDATE only; main was not modified.
 - Automated content inspection confirmed 128 lessons and at least five source questions available for each of the four section assessments after duplicate-question filtering.
 - Browser/device testing is still required for audio, microphone, online translation/review services, PWA installation and offline behavior.
+
+
+11 DEC 2026 · V4 AUDIO CONTROL COMPATIBILITY
+- Unified playback handling for labelled Listen buttons and icon-only speaker controls carrying an audio data attribute, accessible Listen label/title, speaker/audio class, or a standalone speaker glyph.
+- Added safe URI decoding and contextual phrase fallback for icon-only controls in vocabulary, dialogue, reading and assessment cards.
+- Instructor bubble and scene enhancer now recognize the same audio-control variants.
+- Service worker cache version advanced to force clients to fetch the updated scripts.
+- Source-level change only; real-device playback still requires Android/browser regression testing.
