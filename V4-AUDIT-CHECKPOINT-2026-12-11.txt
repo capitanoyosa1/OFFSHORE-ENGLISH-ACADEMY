@@ -601,3 +601,12 @@ PUNTO 7 — CONSISTENCIA DE CLAVES Y PUERTAS DE EVALUACIÓN (2026-12-11, CONTINU
 - Observación técnica menor: writeScore() de assessment-engine.js no captura errores de cuota/denegación de localStorage; en ese caso el navegador podría no guardar el resultado y el gate permanecería pendiente. No se alteró sin prueba de fallo real para evitar cambiar la persistencia sin necesidad.
 - Resultado: consistencia estática de claves y condiciones confirmada; falta todavía prueba interactiva real en navegador/Android con datos nuevos, reintentos, rechazo, aprobación y almacenamiento lleno/dañado.
 - No se modificó código en esta tanda. Punto 7 permanece en 40% hasta completar pruebas funcionales adicionales; promedio permanece 76.4%. Rama main y GitHub Pages siguen intactas.
+
+
+PUNTO 7 — INTEGRACIÓN PWA, CARGA DE SCRIPTS Y ESCENAS (2026-12-11)
+- Se revisó manifest.webmanifest: start_url y scope son relativos (./), display standalone, tema y colores definidos; iconos locales de 192 y 512 px declarados.
+- Se revisó el orden de carga en index.html: primero los 16 course-data*.js, luego el script principal, después oea-update.js, js/oea-scene-enhancer.js y finalmente assessment-engine.js. La secuencia es coherente con las dependencias observadas: datos antes del curso, funciones de examen principal antes del wrapper V29 y motor de tests por sección después de los módulos.
+- Se revisó la lista CORE del Service Worker: HTML, manifest, scripts y recursos de curso son rutas relativas del mismo origen; el cache name está versionado como oea-course-v4-audit-repair-20261211m. Los 16 archivos de curso y los recursos CORE ya habían sido comprobados presentes en el árbol del repositorio.
+- Se detectó y dejó documentada una limitación visual concreta: durante termMode, la burbuja carga una imagen de escena genérica elegida por categoría/frase (por ejemplo, bridge, deck, engine o radio), no una fotografía exacta del término reproducido. No hay asignación individual verificada por término; no se cambió para evitar mostrar una imagen falsa como si fuera el objeto correcto.
+- Conclusión: integración estática de manifest, carga de scripts y rutas de precache coherente; aún falta instalación real, actualización de caché y navegación offline en Android. No se modificó código.
+- Punto 7 pasa de 40% a 45% por esta revisión cruzada adicional. Promedio aritmético actualizado: (100+100+100+55+50+90+45)/7 = 77.1%. Los puntos 4–6 mantienen sus pruebas de dispositivo pendientes. Producción main y GitHub Pages no se modificaron.
