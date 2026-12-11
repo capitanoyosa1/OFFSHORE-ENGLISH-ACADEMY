@@ -233,3 +233,9 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Audited all 16 course-data files: exactly 8 lessons each, 128 total. Verified sequential module/lesson unlock predicates, delegated navigation rechecks, visual lock wrappers and safe data-show destinations.
 - Verified manual completion requires confirmation, all five section tests >=80%, online writing/speaking reviews complete, and comprehensive exam >=85%; offline pending reviews cannot unlock. Second exam guard also blocks completion.
 - Deterministic boundary review passed for initial locks, next-module unlock, later-module lock, lesson-to-lesson lock, and invalid indexes. Source/data audit only; no device UI test claimed. Section 2 complete; point 7 advanced 36% → 38%. Cache key remains oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-11 — POINT 7 SECTION 3: QUESTION BANK / ANSWER KEY VALIDATION
+- Parsed all 16 course-data files / 128 lessons. Confirmed 384 lesson-quiz questions (3 per lesson), 640 grammar questions, 640 reading questions, 768 dialogue turns and 640 writing prompts (5/5/6/5 per exam).
+- All 1,664 multiple-choice questions had valid correct-answer indexes, at least two distinct options and no duplicate option text. No malformed question structures found.
+- Rechecked unanswered-test handling, integer score bounds, best-score retention and 80%/85% completion thresholds. Data/source validation only, not human pedagogical review or browser acceptance. Section 3 complete; point 7 advanced 38% → 40%. Cache key oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
