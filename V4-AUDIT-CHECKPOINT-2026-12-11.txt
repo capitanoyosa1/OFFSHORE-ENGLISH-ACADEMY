@@ -876,3 +876,11 @@ POINT 5 — MODULE IMAGE / OFFLINE CACHE PATH CONSISTENCY — 2026-12-11 23:06 U
 - Confirmed the Service Worker declares all 16 numbered assets/module-photos images in CORE, and its cache key matches README.txt exactly: oea-course-v4-audit-repair-20261211r.
 - This is a static path/cache-declaration consistency check. It does not prove successful downloads, actual CacheStorage contents, image rendering, semantic match to each module, or cold offline behavior on Android.
 - Point 5 remains provisional at 86%; real Chrome/Android install, update, offline launch, and live review-sync checks remain open. No source changes were needed for this consistency check.
+
+POINT 5 — COMPLETE SERVICE-WORKER ASSET EXISTENCE AUDIT — 2026-12-11 23:07 UTC
+- Queried the full recursive Git tree of branch v4-audit-repair-2026-12-11 and compared every asset path declared in sw.js (CORE and OPTIONAL_SCENES) against actual repository blobs.
+- Result: 38 distinct asset paths are declared by the Service Worker; all 38 exist in the branch. No missing cached asset path was found.
+- Parsed manifest.webmanifest and checked its icon/start/scope references against the same repository tree. Manifest references: assets/icon-192.png, assets/icon-512.png, , . All referenced manifest assets exist.
+- Confirmed cache key alignment again: sw.js=oea-course-v4-audit-repair-20261211r; README.txt=oea-course-v4-audit-repair-20261211r; exact match.
+- This validates repository path existence and cache declarations only. It does not verify runtime fetch success, browser CacheStorage, installation/update behavior, image decoding, offline audio, or device-level synchronization.
+- No source code change was needed. Point 5 remains provisional at 86%; Android/Chrome execution is still required. Point 6 remains 95%; Point 7 remains paused until Points 5 and 6 are closed. Production branch untouched; no ZIP generated.
