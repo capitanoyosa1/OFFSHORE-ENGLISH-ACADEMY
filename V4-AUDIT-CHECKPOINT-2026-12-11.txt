@@ -735,3 +735,9 @@ POINT 5 — OFFLINE REVIEW QUEUE CONTROLLED LOGIC TESTS — 2026-12-11
 - Passed scenarios: successful review changes status to done and removes the queued item; failed network request preserves the item and pending status; malformed JSON is safely normalized to an empty queue; a stale response cannot overwrite a newer replacement submission; a distinct new task arriving during an active sync remains queued and schedules one follow-up pass; a failed original item does not cause an immediate retry loop.
 - All checks used the current source code and controlled mocks. They do not test real LanguageTool responses, browser storage quota, actual network interruption timing, or Android.
 - Point 5 provisional progress raised to 80%. Remaining: actual Chrome/Android PWA installation/update and cold offline launch; live writing/speaking queue sync over real network transitions; verify progress/reviews/translations persist after reload and service-worker update.
+
+POINT 5 — OPTIONAL-ASSET FAILURE AND CACHE CLEANUP SIMULATION — 2026-12-11
+- Ran a second controlled Service Worker simulation with every optional scene-image fetch forced to fail. Installation still completed successfully because optional assets are deliberately best-effort and do not block the required offline app shell.
+- Activation cleanup simulation passed: the previous oea-course cache was deleted, the new ...o cache was retained, and an unrelated cache was preserved.
+- This remains a mocked V8 test, not a real browser cache lifecycle.
+- Point 5 provisional progress raised to 82%. Remaining device-only checks: install/update on Android/Chrome; verify cold offline app launch and all cached screens/images; real network disconnect/reconnect for pending reviews; persistence across actual reload/update.
