@@ -212,8 +212,11 @@ async function submitSpeaking(){
  const k=mi+'-'+COURSE_MODULES[mi].lessons[li].id,box=$('#speakingFeedback');
  box.classList.remove('hidden');
  if(!navigator.onLine){
-  queueReview(k,'speaking',text);
-  box.innerHTML='<b class="pending">Speaking answer saved — pending online review.</b><p>Your lesson remains locked until the transcript review is completed online.</p>';
+  if(queueReview(k,'speaking',text)){
+   box.innerHTML='<b class="pending">Speaking answer saved — pending online review.</b><p>Your lesson remains locked until the transcript review is completed online.</p>';
+  }else{
+   box.innerHTML='<b class="pending">Could not save this speaking answer on this device.</b><p>Device storage may be full or unavailable. Copy your answer before leaving this lesson.</p>';
+  }
   return;
  }
  const target=COURSE_MODULES[mi].lessons[li].content.dialogue?.[1]?.[1]||COURSE_MODULES[mi].lessons[li].content.speaking?.[0]||'';
