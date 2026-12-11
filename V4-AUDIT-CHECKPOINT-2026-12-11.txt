@@ -304,3 +304,12 @@ DETAILED CONTENT REPAIR — MODULE 16 (SMCP RADIO COMMUNICATION & FINAL ASSESSME
 - Re-fetched and parsed course-data16.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
 - Commit: 400901fcfca6920031947b0b0651c25b6ac6ec82.
 - Module 16 remains subject to authoritative SMCP/ITU radio procedure verification, audio pronunciation checks and runtime/device testing.
+
+
+DETAILED CONTENT REPAIR — MODULE 16 (SMCP RADIO COMMUNICATION & FINAL ASSESSMENT) — 2026-12-11
+- Rewrote all eight readings for distress/urgency/safety categories, radio read-back/correction, position/time/number reporting, emergency updates, bridge-engine-deck coordination, VTS/pilot/port communications, communication failure/fallback and integrated radio assessment.
+- Replaced 32 phrase entries with practical radio messages and Spanish translations; preserved distinction between MAYDAY, PAN-PAN and SECURITE.
+- Rebuilt 24 comprehension questions (three per lesson), synchronized exam reading checks and updated grammar integration examples.
+- Re-fetched and parsed course-data16.js. Static checks: {"lessons":8,"uniqueReadings":8,"uniquePhrases":32,"uniqueQuestions":24,"threeQuestionsEach":true,"examAligned":true}.
+- Commit: 400901fcfca6920031947b0b0651c25b6ac6ec82.
+- Module 16 remains subject to authoritative SMCP/ITU radio procedure verification, audio pronunciation checks and runtime/device testing.
