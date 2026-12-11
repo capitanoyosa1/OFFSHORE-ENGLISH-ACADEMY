@@ -477,3 +477,11 @@ GLOBAL DUPLICATION AUDIT — 2026-12-11
 - Dialogue duplication was found in Modules 9, 10 and 11 (same 5 of 6 turns repeated across all eight lessons in each module). Rebuilt all 24 dialogues with 48 unique dialogue lines per module. Commits: d749b66fafac27beb641a5b60e06d4af30f8ea97; 4f489f8d44d57663110da8786138800fa5008614; 819510641fb9f8e65020b8ecea23448f6aaf6605.
 - A further exact duplicate comprehension question was identified between lessons 2.6 and 3.6; correct it during the next cleanup pass.
 - Two generic quiz prompts remain duplicated in Module 16 lessons 1 and 2; correct them during the next cleanup pass.
+
+FOLLOW-UP CLEANUP — 2026-12-11
+- Corrected the repeated comprehension question in Module 2 lesson 6 and synchronized its exam reading bank (commit ffeab3e8d6d2d653be19ef189f54215e012be078).
+- Replaced two repeated generic quiz prompts in Module 16 lessons 1 and 2 with distress-priority and read-back questions (commit 28eef8985a27721f9e3f35086ae614e30a861112).
+- Corrected the final repeated dialogue line between Module 7 lesson 8 and Module 14 lesson 8 (commit c227eb7f93254074dc76b3695b5bc10b021453d7).
+- Re-scan: 640 vocabulary terms, 640 term examples, 512 phrases, 128 readings, 128 unique dialogues, 636 unique comprehension questions and 384 unique quiz questions. No exact duplicates remain in those sets. Dialogue utterance duplicate check also clean after final correction.
+- Reading passages range 63–120 words (average 93); all 128 lessons have the required core content fields populated.
+- Next audit points: audio/instructor implementation, offline/PWA, navigation/progression/gamification and final full regression. Content audit still needs qualitative review of reading depth and terminology accuracy against SMCP reference notes.
