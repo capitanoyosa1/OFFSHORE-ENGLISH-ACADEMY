@@ -1,0 +1,36 @@
+OFFSHORE ENGLISH ACADEMY — V4 QUALITY AUDIT
+Date: 2026-12-11
+Branch: OEA-V4-UPDATE
+
+AUDIT STATUS
+This document records verified findings. It does not claim that the issues listed below have been fixed.
+
+VERIFIED STRUCTURE
+- 16 course-data files are present.
+- 16 modules and 128 lessons were parsed successfully.
+- The lesson renderer calls window.renderOEASectionTests(mi,li).
+- The section assessment engine defines Vocabulary, Dialogue, Reading and Grammar tests.
+- Each section is designed for five questions and an 80% pass mark.
+- The lesson completion handler requires all four section tests, completed online Writing and Speaking reviews, and explicit user confirmation.
+- The comprehensive exam approval gate requires 85%.
+- The exam exit control discards the current unfinished attempt and returns to lesson material.
+
+CONTENT QUALITY FINDINGS
+- 640 vocabulary entries were found, representing 411 distinct English terms; 219 terms recur in more than one lesson.
+- Repeated dialogue lines, phrases and vocabulary examples were found across lessons.
+- 128 SMCP notes exist, but only six distinct note texts were found; the note repeated across many lessons is generic and is not a sufficient lesson-specific SMCP reference.
+- The source reading and grammar question banks have the correct answer in the first option throughout the audited set. This creates a predictable answer-position pattern.
+- The audit identified repeated question wording and generic dialogue content.
+
+REQUIRED CORRECTIONS BEFORE V4 RELEASE
+1. Randomize answer positions deterministically per question while preserving answer keys and explanations. Add tests proving the correct answer is not always option one.
+2. Build five valid, lesson-specific questions per section. Distractors must be plausible and unambiguous; reading questions must be answerable from the supplied reading; dialogue questions must use actual roles and lines; grammar questions must test the stated rule in context.
+3. Remove cross-lesson repetition where it is not pedagogically intentional. Keep essential standard phrases where repetition is appropriate for mastery, but label and contextualize them.
+4. Replace generic SMCP notes with accurate, lesson-specific guidance. Clearly distinguish official IMO SMCP wording from original teaching examples. Never invent a phrase and label it official SMCP.
+5. Review lesson objective, reading, dialogue, vocabulary, grammar, speaking and writing alignment for all 128 lessons.
+6. Audit media mapping, audio controls, translation display, instructor behavior, offline handling, final-exam exit/reset, progression, score persistence and ship-part rewards.
+7. Increment the service-worker cache version after code changes.
+8. Run syntax checks and functional regression tests on the final branch; verify the published PWA loads the intended version.
+
+RELEASE RULE
+Do not describe V4 as complete and do not create a final release ZIP until all corrections are committed to OEA-V4-UPDATE, the full audit has been repeated successfully, and the ZIP contains only the necessary changed/new files.
