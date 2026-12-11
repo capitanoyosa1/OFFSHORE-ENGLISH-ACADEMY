@@ -741,3 +741,11 @@ POINT 5 — OPTIONAL-ASSET FAILURE AND CACHE CLEANUP SIMULATION — 2026-12-11
 - Activation cleanup simulation passed: the previous oea-course cache was deleted, the new ...o cache was retained, and an unrelated cache was preserved.
 - This remains a mocked V8 test, not a real browser cache lifecycle.
 - Point 5 provisional progress raised to 82%. Remaining device-only checks: install/update on Android/Chrome; verify cold offline app launch and all cached screens/images; real network disconnect/reconnect for pending reviews; persistence across actual reload/update.
+
+POINT 5 — LOCAL STORAGE FAILURE HANDLING FOR REVIEWS — 2026-12-11
+- Hardened review persistence against malformed stored review data and localStorage quota/security exceptions. reviewState() now rejects non-object JSON; saveReview() and queueReview() return explicit success/failure rather than allowing a storage exception to break the flow.
+- Writing and speaking offline flows now tell the learner that the answer is saved only when the pending queue write succeeds. If device storage is full/unavailable, the app warns the learner to copy the answer before leaving.
+- Online writing/speaking results and automatic background retries are not treated as completed unless the review result itself is successfully persisted locally. If local persistence fails, the flow attempts to queue the answer and reports a storage failure if that also fails.
+- Commits: index.html 60e50ea6dc16ab4c6055241b211bfaf5a8597a91, cc6b834ca899887e68433a7c349a65aa75e8a507, 283fd50536e6df1da99d8adf7850b845531d97ab.
+- Re-fetch verification: all eight persistence/UI checks above passed; all inline application scripts parsed successfully. This is source/static validation; no real Android storage quota test has been run.
+- Point 5 provisional progress: 84%. Remaining: real browser/Android install/update and cold offline launch; real network disconnect/reconnect and LanguageTool service tests; verify progress, reviews and translations persist through actual reload and service-worker update.
