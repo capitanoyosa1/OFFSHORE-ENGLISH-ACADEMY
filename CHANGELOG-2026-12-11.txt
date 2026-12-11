@@ -63,3 +63,14 @@ SMCP TARGETED CONTENT CORRECTIONS — 2026-12-11
 - Urgent radio lessons now distinguish MAYDAY, PAN-PAN and SECURITE and practise Say again, Mistake/Correction, phonetic spelling, No information and Stand by.
 - Latest cache key: oea-course-v4-audit-repair-20261211i.
 - See the checkpoint for audit counts and outstanding manual/device regression tasks.
+
+
+V4 GLOBAL AUDIT UPDATE — 2026-12-11
+- Corrected Spanish phrase translations across Modules 9–13 after a global language audit.
+- Confirmed 640 unique lesson terms, 512 unique phrases, 128 unique readings, 128 unique dialogues, 128 unique objectives and 128 unique scenarios.
+- Replaced generic grammar assessment content with five focused questions per lesson (640 total); Reading uses three unique comprehension questions per lesson without double-counting exam duplicates.
+- Repaired module-card image mapping and offline cache version l.
+- Added a functioning speaking bubble hook; STOP and speech completion hide it. Vocabulary playback switches away from the instructor portrait to a topic-matched scene.
+- Remaining gaps: per-lesson/per-term unique images, pronunciation hints, cover video, full SMCP PDF/manual cross-check and live Android/PWA regression.
+- Current cache key: oea-course-v4-audit-repair-20261211l.
+- This remains an audit branch and is not approved for production deployment.
