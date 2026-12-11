@@ -272,3 +272,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-11 — POINT 7 SECTION 9: CROSS-MODULE CONTENT DUPLICATE SCAN
 - Across all 128 lessons / 16 modules, checked 640 new English lesson terms, 512 English phrases and 384 lesson-quiz question prompts. No duplicates within or across modules.
 - Bloom-filter possible hits were exact-checked and were false positives. Scope does not include all answer choices, comprehensive-exam prompts, module glossaries or image subjects. Section 9 complete; point 7 advanced 50% → 52%. Cache key oea-course-v4-audit-repair-20261211ar. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-11 — POINT 7 SECTION 10: MODULE GLOSSARY COVERAGE / DUPLICATES
+- Confirmed all 16 module glossaries contain exactly 15 terms (240 total). No duplicate glossary term within either half or across all modules (cross-half membership check returned no possible duplicates).
+- Scope excludes glossary-to-lesson vocabulary overlap and term imagery. Section 10 complete; point 7 advanced 52% → 54%. Cache key oea-course-v4-audit-repair-20261211as. Production main/Pages untouched; no final ZIP generated.
