@@ -45,6 +45,18 @@ function addCSS(){
  .oea-part.on{opacity:1}
  .oea-ship-progress{height:9px;background:#294354;border-radius:12px;overflow:hidden;margin:8px 0}
  .oea-ship-progress i{display:block;height:100%;background:#e6b85c}
+ .oea-rank-panel{background:#f5f8fa;border:1px solid #c6d5df;border-radius:14px;padding:14px;margin:14px 0;color:#183247}
+ .oea-rank-panel h3{margin:0 0 10px;color:#173b55}
+ .oea-rank-tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .oea-rank-track{background:#fff;border:1px solid #d6e0e6;border-radius:10px;padding:10px}
+ .oea-rank-track b{display:block;margin-bottom:5px}
+ .oea-rank-track small{display:block;color:#506777;line-height:1.4}
+ .oea-rank-bar{height:8px;background:#e3eaf0;border-radius:10px;overflow:hidden;margin:8px 0}
+ .oea-rank-bar i{display:block;height:100%;background:#267c9b}
+ .oea-rank-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+ .oea-rank-badge{border:1px solid #cbd7df;border-radius:20px;padding:5px 9px;font-size:11px;background:#fff;color:#516675}
+ .oea-rank-badge.earned{background:#e3f4ea;border-color:#83c29b;color:#175b35;font-weight:800}
+ @media(max-width:560px){.oea-rank-tracks{grid-template-columns:1fr}}
  .oea-locked{opacity:.55;filter:grayscale(.8);cursor:not-allowed!important;position:relative}
  .oea-lock-note{display:block;color:#f2c66e;font-size:11px;margin-top:5px}
  .oea-module-state{display:inline-block;margin-top:5px;font-size:11px;color:#f2c66e}
@@ -88,6 +100,25 @@ function updateShip(){
  const b=panel.querySelector('b');if(b)b.textContent=n+'/16 components earned';
  const p=panel.querySelectorAll('p')[1];if(p)p.textContent=n===16?'Your vessel is complete. All 16 modules finished!':n?`Next component: ${partNames[n]}`:'Start Module 01 to begin building your vessel.';
 }
+function renderRanks(){
+ const home=$('#home');if(!home)return;
+ let panel=$('#oeaRankPanel');
+ if(!panel){panel=document.createElement('section');panel.id='oeaRankPanel';panel.className='oea-rank-panel';const ship=$('#oeaShipPanel');if(ship)ship.insertAdjacentElement('afterend',panel);else home.appendChild(panel);}
+ const d=done();
+ const deckTotal=COURSE_MODULES.flatMap((m,i)=>m.lessons.map(l=>!!d[i+'-'+l.id])).filter(Boolean).length;
+ const dpTotal=[8,9,10].flatMap(i=>(COURSE_MODULES[i]?.lessons||[]).map(l=>!!d[i+'-'+l.id])).filter(Boolean).length;
+ const deck=[['Third Officer Deck L1',8],['Third Officer Deck L2',16],['Third Officer Deck L3',24],['Second Officer Deck L1',32],['Second Officer Deck L2',40],['Second Officer Deck L3',48],['Chief Officer L1',56],['Chief Officer L2',64],['Chief Officer L3',72],['Master L1',80],['Master L2',88],['Master L3',96]];
+ const dp=[['DP Operator L1',3],['DP Operator L2',6],['DP Operator L3',8],['Senior DP L1',11],['Senior DP L2',14],['Senior DP L3',16],['Master DP L1',19],['Master DP L2',22],['Master DP L3',24]];
+ const track=(items,total,label)=>{
+  const earned=items.filter(x=>total>=x[1]),next=items.find(x=>total<x[1]),previous=earned.length?earned[earned.length-1][1]:0;
+  const current=earned.length?earned[earned.length-1][0]:label+' · Candidate';
+  const pct=next?Math.max(0,Math.min(100,(total-previous)/(next[1]-previous)*100)):100;
+  return {current,next:next?.[0]||'All levels completed',total,pct};
+ };
+ const dtrack=track(deck,deckTotal,'Deck'),ptrack=track(dp,dpTotal,'DP');
+ const badges=[...deck.map(([name,n])=>({name,earned:deckTotal>=n})),...dp.map(([name,n])=>({name,earned:dpTotal>=n}))];
+ panel.innerHTML='<h3>CAREER RANK PROGRESSION</h3><div class="oea-rank-tracks"><div class="oea-rank-track"><b>Deck pathway · '+dtrack.current+'</b><small>'+deckTotal+'/96 completed lessons · Next: '+dtrack.next+'</small><div class="oea-rank-bar"><i style="width:'+dtrack.pct+'%"></i></div></div><div class="oea-rank-track"><b>DP pathway · '+ptrack.current+'</b><small>'+dpTotal+'/24 DP-related lessons · Next: '+ptrack.next+'</small><div class="oea-rank-bar"><i style="width:'+ptrack.pct+'%"></i></div></div></div><div class="oea-rank-badges">'+badges.map(x=>'<span class="oea-rank-badge '+(x.earned?'earned':'')+'">'+(x.earned?'✓ ':'🔒 ')+x.name+'</span>').join('')+'</div><p class="muted">Ranks are awarded from completed lessons, not from opening a lesson. Deck and DP progress are tracked separately.</p>';
+}
 function awardParts(){
  const d=done(),parts=getParts();let changed=false;
  COURSE_MODULES.forEach((m,i)=>{
@@ -95,6 +126,7 @@ function awardParts(){
  });
  if(changed)setParts(parts);
  updateShip();
+ renderRanks();
 }
 function addAssistant(){
  const lesson=$('#lesson');if(!lesson||$('#oeaAssistant'))return;
@@ -193,7 +225,7 @@ function installCompletionMessage(){
  if(gate)gate.textContent='Pass Vocabulary, Dialogue, Listening, Reading and Grammar section tests at 80% or higher, pass the comprehensive exam at 85% or higher, and finish the online writing and speaking reviews. Lesson completion remains manual.';
 }
 function checkAndRefresh(){
- addCSS();renderShip();awardParts();addAssistant();updateAssistant();installModuleLocks();installLessonLock();installTranslationParagraphs();installExamExit();installCompletionMessage();
+ addCSS();renderShip();renderRanks();awardParts();addAssistant();updateAssistant();installModuleLocks();installLessonLock();installTranslationParagraphs();installExamExit();installCompletionMessage();
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('#oeaExitExam')){exitExam();return;}
