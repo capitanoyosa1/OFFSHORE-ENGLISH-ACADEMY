@@ -1,0 +1,20 @@
+name: Build OEA V4 ZIP
+on:
+  push:
+    branches:
+      - v4-audit-repair-2026-12-11
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package full project
+        run: zip -r OFFSHORE-ENGLISH-ACADEMY-V4-AUDIT-REPAIR.zip . -x ".git/*" ".github/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OFFSHORE-ENGLISH-ACADEMY-V4-AUDIT-REPAIR
+          path: OFFSHORE-ENGLISH-ACADEMY-V4-AUDIT-REPAIR.zip
+          retention-days: 7
