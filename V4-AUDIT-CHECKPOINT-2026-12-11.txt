@@ -414,3 +414,10 @@ DETAILED CONTENT REPAIR — MODULE 9 (DYNAMIC POSITIONING) — 2026-12-11
 - Static checks: 8 unique model reports; 40 unique comprehension questions; 24 unique quiz questions; exam reading bank matches each lesson's comprehension set.
 - Commits: fd1dd1c3264d705509a8ef77f60ee0f4f37571ce; 96b2150a01c2f6534c2f668a926c4c9a3abb79af.
 - DP wording defers to the vessel's approved documents, ASOG/CAM, Master's instructions and procedures. Continue Module 10.
+
+DETAILED CONTENT REPAIR — MODULE 10 (NAVIGATION AND WATCHKEEPING) — 2026-12-11
+- Replaced seven repeated bridge-watch model answers with eight distinct topic-specific reports for bridge watch, passage planning, COLREGs, radar/ECDIS, restricted visibility, weather reports, bridge-team management and port approach.
+- Added two comprehension questions per lesson, synchronized exam reading questions and replaced boilerplate lesson quizzes with navigation grammar/reading checks.
+- Duplicate checks found repeated questions about sensor mismatches and helm-order response; both were corrected. Final checks: 40 unique comprehension questions, 24 unique quiz questions and 8 unique model reports.
+- Commits: 0737bcb3b4247b432adbb497ae2ce7cdb6fef8cd; b159bde747c4afc51ea1bbdb3cab9613cd683336.
+- Continue Module 11. No production main or GitHub Pages changes.
