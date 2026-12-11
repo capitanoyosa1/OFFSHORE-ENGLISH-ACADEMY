@@ -24,7 +24,7 @@
 <div id="wordMeaning" class="word-meaning hidden" aria-live="polite"></div><div class="translation-tools">
   <button class="action translation-toggle" id="translationToggle" type="button" aria-expanded="false">Ver ayuda e instrucciones en español · Show Spanish guidance</button>
   <div class="panel translation-help hidden" id="translationHelp" aria-live="polite"></div>
-</div><div class="panel content active" id="c-vocab"></div><div class="panel content" id="c-dialogue"></div><div class="panel content" id="c-reading"></div><div class="panel content" id="c-grammar"></div><div class="panel content" id="c-speaking"></div><div class="panel content" id="c-writing"></div><div class="panel content" id="c-quiz"></div><div class="panel content" id="c-exam"></div><div class="panel" id="completionPanel"><button class="primary" id="done">MARK LESSON AS COMPLETED ✓</button><p class="muted" id="reviewGate">Submit your writing and speaking tasks for review before completing this lesson. If offline, they will remain pending.</p></div></section>
+</div><div class="panel content active" id="c-vocab"></div><div class="panel content" id="c-dialogue"></div><div class="panel content" id="c-listening"></div><div class="panel content" id="c-reading"></div><div class="panel content" id="c-grammar"></div><div class="panel content" id="c-speaking"></div><div class="panel content" id="c-writing"></div><div class="panel content" id="c-quiz"></div><div class="panel content" id="c-exam"></div><div class="panel" id="completionPanel"><button class="primary" id="done">MARK LESSON AS COMPLETED ✓</button><p class="muted" id="reviewGate">Submit your writing and speaking tasks for review before completing this lesson. If offline, they will remain pending.</p></div></section>
 </main><footer>OFFSHORE ENGLISH ACADEMY · Built for practical offshore communication</footer>
 <script>window.OEA_MODULES=[];</script>
 <script src="course-data1.js"></script>
@@ -68,7 +68,7 @@ function renderLesson(){let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;$('
   let d=done();$('#done').textContent=d[mi+'-'+l.id]?'COMPLETED ✓':'MARK LESSON AS COMPLETED ✓';tabs('vocab');addSectionTranslationControls();translationHelpOpen=false;updateTranslationHelp();refreshReviewGate();
   if(typeof window.renderOEASectionTests==='function'){window.renderOEASectionTests(mi,li);}
 }
-function tabs(active){let names=[['vocab','VOCABULARY'],['grammar','GRAMMAR'],['dialogue','DIALOGUE'],['reading','READING'],['speaking','SPEAKING'],['writing','WRITING'],['exam','COMPREHENSIVE EXAM']];$('#tabs').innerHTML=names.map(([id,n])=>`<button class="tab ${id===active?'active':''}" data-tab="${id}">${n}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{stopOeaAudio();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id==='c-'+b.dataset.tab));if(translationHelpOpen)updateTranslationHelp()})}
+function tabs(active){let names=[['vocab','VOCABULARY'],['grammar','GRAMMAR'],['dialogue','DIALOGUE'],['listening','LISTENING'],['reading','READING'],['speaking','SPEAKING'],['writing','WRITING'],['exam','COMPREHENSIVE EXAM']];$('#tabs').innerHTML=names.map(([id,n])=>`<button class="tab ${id===active?'active':''}" data-tab="${id}">${n}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{stopOeaAudio();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id==='c-'+b.dataset.tab));if(translationHelpOpen)updateTranslationHelp()})}
 let translationHelpOpen=false;
 function helpEscape(value){
   return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -86,6 +86,9 @@ function spanishHelpHTML(){
   }
   if(active==='dialogue'){
     return '<h3>Ayuda para el diálogo</h3><p>Para ver la traducción completa al español, utiliza el botón “Ver traducción de esta sección”. También puedes tocar una palabra individual en inglés para consultar su significado. Después practica el diálogo sin mirar la traducción.</p>';
+  }
+  if(active==='listening'){
+    return '<h3>Comprensión auditiva</h3><p>Escucha el pasaje completo antes de responder. No leas la traducción mientras haces la prueba. Concéntrate en nombres, números, ubicaciones, estado actual y acción requerida. Puedes reproducir el audio nuevamente y después revisar la explicación de cada respuesta.</p>';
   }
   if(active==='reading'){
     return '<h3>Comprensión de lectura · explicación en español</h3><p>Durante '+safeTopic+', el primer oficial mantiene una comunicación breve, objetiva y profesional. Identifica el estado actual, informa cualquier limitación, confirma quién es responsable y repite la información crítica cuando sea necesario. Si algún dato no está confirmado, lo comunica en lugar de adivinar. Todas las acciones deben ajustarse al SMS del buque, las órdenes del capitán y los procedimientos de la compañía.</p><p>Al responder, identifica quién recibe el informe, qué hacer cuando una información no está clara y qué procedimientos deben cumplirse.</p>';
