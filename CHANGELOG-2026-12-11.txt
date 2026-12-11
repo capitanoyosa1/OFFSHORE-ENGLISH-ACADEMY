@@ -172,3 +172,14 @@ PUNTO 1 — CERRADO (2026-12-11)
 - Corrección guardada en course-data6.js, lección 6.8: el ejemplo de “PA override switch” ahora describe correctamente el uso del interruptor para emitir un anuncio de emergencia autorizado.
 - Commit de corrección: 080301ea7e18036388a37c015ccaa0dd93cd84a3.
 - Resultado: punto 1 completado mediante análisis estático de los archivos de la rama. No implica prueba visual en Android.
+
+
+PUNTO 2 — CERRADO (2026-12-11)
+- Auditoría estática de las 128 lecturas y sus 640 preguntas de comprensión.
+- Todas las lecciones tienen exactamente cinco preguntas; las 640 preguntas están sincronizadas con exam.reading_questions.
+- Sin lecturas duplicadas ni preguntas de comprensión duplicadas; no quedan preguntas con enunciados genéricos del tipo “according to the reading”.
+- Se reconstruyeron 21 lecturas para mejorar profundidad, correspondencia con el objetivo y utilidad operacional, incluidos los temas de experiencia marítima, responsabilidades del Master, DP, liderazgo, escenarios de seguridad, reportes de emergencia y comunicación de decisiones.
+- Se reconstruyeron 11 conjuntos de comprensión (55 preguntas) para alinear preguntas y respuestas con el contenido real de las lecturas y el objetivo de la lección.
+- Se reemplazaron 48 enunciados genéricos en los módulos 12–14 por preguntas específicas; se eliminaron dos preguntas duplicadas que surgieron durante esa revisión.
+- Verificación final: 128 lecturas, 640 preguntas; mínimo 80 palabras, máximo 120, promedio 97; cinco preguntas por lección; sincronización completa; sin duplicados, preguntas inválidas ni campos de evaluación incompletos.
+- Resultado: punto 2 completado mediante revisión estática y correcciones de contenido en la rama de auditoría. No equivale a prueba pedagógica con alumnos ni prueba visual en Android.
