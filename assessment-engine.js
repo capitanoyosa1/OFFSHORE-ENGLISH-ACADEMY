@@ -12,7 +12,7 @@
     if(!panel || !questions.length)return;
     const box=document.createElement('section');box.className='section-test panel';box.innerHTML=`<h3>Section test · ${esc(title)}</h3><p class="muted">Answer each question and check your result. Your section score is saved on this device.</p>`;
     questions.forEach((q,i)=>{
-      const item=document.createElement('div');item.className='quizq';item.innerHTML=`<b>${i+1}. ${esc(q.q)}</b>${listen(q.audio||q.q,q.audio?'Listen to message':'Listen to question',id==='listeningTest')}`;
+      const item=document.createElement('div');item.className='quizq';item.innerHTML=`<b>${i+1}. ${esc(q.q)}</b>${listen(q.audio||q.q,q.audio?(id==='listeningTest'?'Listen to term':'Listen to message'):'Listen to question',id==='listeningTest')}`;
       q.options.forEach((o,j)=>{const row=document.createElement('div');const lab=document.createElement('label');lab.innerHTML=`<input type="radio" name="${id}_${i}" value="${j}"> ${esc(o.v)}`;row.appendChild(lab);row.insertAdjacentHTML('beforeend',listen(o.v,'Listen'));item.appendChild(row)});
       const fb=document.createElement('div');fb.className='feedback hidden';fb.id=`${id}_fb${i}`;item.appendChild(fb);box.appendChild(item);
     });
