@@ -884,3 +884,9 @@ POINT 5 — COMPLETE SERVICE-WORKER ASSET EXISTENCE AUDIT — 2026-12-11 23:07 U
 - Confirmed cache key alignment again: sw.js=oea-course-v4-audit-repair-20261211r; README.txt=oea-course-v4-audit-repair-20261211r; exact match.
 - This validates repository path existence and cache declarations only. It does not verify runtime fetch success, browser CacheStorage, installation/update behavior, image decoding, offline audio, or device-level synchronization.
 - No source code change was needed. Point 5 remains provisional at 86%; Android/Chrome execution is still required. Point 6 remains 95%; Point 7 remains paused until Points 5 and 6 are closed. Production branch untouched; no ZIP generated.
+
+POINT 5 — SERVICE-WORKER CORE FILES AND 16 MODULE SCRIPTS — 2026-12-11 23:08 UTC
+- Extended the repository-tree comparison to every Service Worker CORE entry, not just images. All literal CORE file references exist, and the generated MODULES list expands to course-data1.js through course-data16.js; all 16 module scripts exist.
+- A first raw string scan surfaced the literal template prefix "./course-data" as if it were a complete path; this is not a missing file. The Service Worker constructs each numbered module filename at runtime, and the expanded 16-file check passed.
+- Combined with the prior asset audit, every file explicitly pre-cached by CORE and OPTIONAL_SCENES has a corresponding repository file. The Service Worker cache.addAll(CORE) should therefore not fail due to a missing repository path in this branch, although actual HTTP fetch/cache behavior remains untested on a live browser.
+- No source code change. Progress percentages remain unchanged: Point 5 86%, Point 6 95%, Point 7 paused. Production untouched; no ZIP.
