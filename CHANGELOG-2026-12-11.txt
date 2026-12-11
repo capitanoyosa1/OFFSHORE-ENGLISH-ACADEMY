@@ -293,3 +293,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-12 — POINT 7 SECTION 13: CROSS-MODULE WRITING / SPEAKING UNIQUENESS
 - Audited all 128 lessons for core writing task, speaking prompts, dialogueTask and modelAnswer. No exact duplicate within either 8-module half or across all 16 modules; possible Bloom matches were exact-checked false positives.
 - Scope totals: 128 lesson writing tasks, 640 speaking prompts, 128 dialogue tasks and 128 model answers. Exact-string check only, not a pedagogical quality sign-off. Section 13 complete; point 7 advanced 59% → 61%. Cache key oea-course-v4-audit-repair-20261211ax. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 14: READING COMPREHENSION QUESTION UNIQUENESS
+- Checked 640 comprehension question prompts across 128 lessons. No exact duplicate within either 8-module half or across all 16 modules; the one cross-half Bloom candidate was exact-checked as a false positive.
+- Reconfirmed question text, distinct options and valid answer-index structure. Exact uniqueness/structure only, not full pedagogical quality review. Section 14 complete; point 7 advanced 61% → 63%. Cache key oea-course-v4-audit-repair-20261211ax. Production main/Pages untouched; no final ZIP generated.
