@@ -2,9 +2,27 @@
    Cache V4 audit repair: expanded section assessments, listening checks and current course assets.
    Does not access or clear localStorage (progress, points, reviews or translations). */
 
-const CACHE = "oea-course-v4-audit-repair-20261211i";
+const CACHE = "oea-course-v4-audit-repair-20261211j";
 
 const MODULES = Array.from({ length: 16 }, (_, i) => "./course-data" + (i + 1) + ".js");
+const MODULE_IMAGES = [
+  "./assets/module-photos/01_bridge-communication.jpg",
+  "./assets/module-photos/13_team-leadership.jpg",
+  "./assets/module-photos/12_platform-operations.jpg",
+  "./assets/module-photos/15_engine-department.jpg",
+  "./assets/module-photos/09_offshore-vessel.jpg",
+  "./assets/module-photos/03_safety-briefing.jpg",
+  "./assets/module-photos/06_firefighting.jpg",
+  "./assets/module-photos/11_deck-securing.jpg",
+  "./assets/dp-operations.jpg",
+  "./assets/module-photos/10_radar-ecdis.jpg",
+  "./assets/module-photos/05_cargo-operations.jpg",
+  "./assets/module-photos/14_lifesaving-equipment.jpg",
+  "./assets/module-photos/04_deck-inspection.jpg",
+  "./assets/technical-explanation.jpg",
+  "./assets/module-photos/16_master-interview.jpg",
+  "./assets/module-photos/08_medical-emergency.jpg"
+];
 const CORE = [
   "./", "./index.html", "./manifest.webmanifest", "./assets/cover-ship.jpg",
   "./assets/icon-192.png", "./assets/icon-512.png", "./oea-update.js",
@@ -13,7 +31,7 @@ const CORE = [
   "./assets/assistant-encouraging.png", "./assets/assistant-deck.png",
   "./assets/assistant-deck-explaining.png", "./assets/assistant-deck-listening.png",
   "./assets/assistant-engine.png", "./assets/assistant-engine-thinking.png",
-  "./assets/assistant-platform.png", ...MODULES
+  "./assets/assistant-platform.png", ...MODULE_IMAGES, ...MODULES
 ];
 const OPTIONAL_SCENES = [
   "./assets/bridge-navigation.jpg", "./assets/radio-vhf.jpg",
