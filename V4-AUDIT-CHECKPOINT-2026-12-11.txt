@@ -782,3 +782,8 @@ POINT 5 — SPANISH TRANSLATION CACHE RESILIENCE — 2026-12-11
 - Re-fetched current source, parsed both inline script blocks, and passed controlled tests for malformed cache normalization, successful cache writes and simulated QuotaExceededError handling.
 - This improves local translation persistence feedback; real-device storage behavior and offline reload tests remain pending.
 - Point 5 provisional progress: 86%.
+
+POINT 5 — COURSE DATA SHAPE CHECK — 2026-12-11
+- Re-executed all sixteen course-data scripts together with the expected global module array, then validated the runtime result. Found exactly 16 modules and 128 lessons; every module has an eight-lesson array, and every lesson has an id, title and content object. Zero schema-shape defects were detected.
+- Combined with the earlier Service Worker path and synchronous script-order checks, this confirms the course data files are present, parse, initialize in sequence and expose the expected lesson structure in a controlled runtime.
+- This remains a controlled source/runtime test, not a live offline browser launch.
