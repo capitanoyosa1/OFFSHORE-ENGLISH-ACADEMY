@@ -114,3 +114,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Replaced repeated DP model answers with eight topic-specific reports.
 - Expanded to 40 unique comprehension questions and 24 unique lesson quiz questions.
 - Commits: fd1dd1c3, 96b2150a.
+
+2026-12-11 — MODULE 10 CONTENT REPAIR
+- Replaced repeated navigation model answers and expanded reading/quiz checks across all eight lessons.
+- Eight unique model reports; 40 unique comprehension questions; 24 unique lesson quiz questions.
+- Commits: 0737bcb3, b159bde7.
