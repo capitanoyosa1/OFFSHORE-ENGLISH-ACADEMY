@@ -258,7 +258,7 @@ window.addEventListener('online',()=>updateAssistant('Connection restored. Ready
 const oeaBubbleCSS = document.createElement('style');
 
 oeaBubbleCSS.textContent = `
-.oea-assistant{display:none!important}
+.oea-assistant{display:flex!important}.oea-assistant.hidden{display:none!important}
 
 #oeaSpeakingBubble{
  position:fixed;
