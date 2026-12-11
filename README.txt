@@ -8,7 +8,7 @@ COURSE STRUCTURE
 - 128 distinct reading passages and 128 lesson dialogues.
 - 128 progressive grammar focuses.
 - Five grammar assessment questions per lesson (640 total).
-- Three reading comprehension questions per lesson (384 total).
+- Five reading comprehension questions per lesson (640 total).
 - Six-turn operational dialogues and five speaking prompts per lesson.
 - Lesson writing tasks and a comprehensive examination for every lesson.
 - Final Master interview module focused on offshore command and operations.
@@ -21,11 +21,11 @@ ASSESSMENT
 Five section tests are active in each lesson:
 1. Vocabulary — five questions.
 2. Listening — five questions with audio.
-3. Dialogue — up to six speaker-identification questions.
-4. Reading — three comprehension questions.
+3. Dialogue — five audio-sequence comprehension questions: hear a line and select the next line.
+4. Reading — five comprehension questions.
 5. Grammar — five lesson-specific questions.
 
-Each section requires at least 80%. The comprehensive examination also requires all dialogue turns, a final spoken report and five written responses. The objective score is checked against an 85% pass mark. Writing and speaking transcript reviews depend on an online language service; speech recognition is not phonetic pronunciation scoring. The learner manually marks a lesson complete only after the required gates are satisfied.
+Each section requires at least 80%. The comprehensive examination also requires all dialogue turns, a final spoken report and five written responses. The objective score is checked against an 85% pass mark. Writing and speaking transcript reviews depend on an online language service; speech recognition is not phonetic pronunciation scoring. Inline word translation is disabled during the comprehensive exam; exiting discards the unfinished attempt. The learner manually marks a lesson complete only after the required gates are satisfied.
 
 AUDIO AND INSTRUCTOR
 - English text-to-speech is available for lesson text and phrases.
