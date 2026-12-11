@@ -1,0 +1,40 @@
+OFFSHORE ENGLISH ACADEMY — AUDITORÍA DE CONTENIDO V4
+Fecha: 11 diciembre 2026
+Rama auditada: OEA-V4-UPDATE
+Alcance: análisis estático de course-data1.js a course-data16.js.
+No se realizó prueba de navegador ni evaluación de audio en dispositivo.
+
+1. INVENTARIO
+- 16 archivos de módulos; 8 lecciones por módulo; 128 lecciones.
+- 640 entradas de vocabulario de lección (5 por lección).
+- 512 frases de apoyo (4 por lección).
+- 768 intervenciones de diálogo (6 por lección).
+- 384 preguntas de quiz (3 por lección).
+
+2. REPETICIÓN EXACTA
+- Vocabulario: 640 entradas, 315 términos distintos; 325 apariciones repetidas entre lecciones.
+- Frases: 512 entradas, 104 frases distintas; varias frases se repiten hasta ocho veces.
+- Diálogos: 768 intervenciones, 192 textos distintos; varias intervenciones se repiten hasta 15 veces.
+- Quiz: 384 preguntas, 130 enunciados distintos. Dos preguntas genéricas aparecen exactamente 128 veces cada una: pedir repetición cuando no se entiende una orden y elegir el mensaje de seguridad.
+- Títulos de gramática: 128 distintos.
+- Lecturas y tareas de escritura: 128 textos distintos por comparación literal. La unicidad literal no demuestra profundidad ni pertinencia.
+
+3. HALLAZGOS CUALITATIVOS
+- En el Módulo 01 hay ejemplos de vocabulario que repiten la estructura “Please confirm the [term] and report any change to the Master”.
+- Varias lecturas describen relevo de guardia y comunicación de puente aunque el título de la lección trate otro asunto. El escenario se añade al final, pero no siempre cambia el contenido técnico principal.
+- Algunos diálogos reutilizan preguntas y respuestas genéricas sobre ubicación, responsable, equipo aislado y mantener el área despejada.
+- Parte de las preguntas de comprensión y gramática repite el mismo patrón, cambiando únicamente el nombre del tema o el foco gramatical.
+- El motor de evaluación debe medir comprensión y aplicación, no solo reconocimiento de frases o preguntas de plantilla.
+
+4. CRITERIO DE CORRECCIÓN
+- Conservar frases SMCP esenciales cuando la repetición sea intencional y presentarlas como repaso.
+- No volver a presentar términos ya enseñados como “new vocabulary”.
+- Reescribir ejemplos, frases, lecturas, diálogos y preguntas genéricas para que correspondan a la operación y objetivo de cada lección.
+- Aumentar profundidad: contexto realista, explicación, ejemplos, práctica guiada, comprensión y evaluación.
+- No atribuir al manual SMCP frases creadas para la enseñanza.
+- Validar cada módulo después de corregirlo y repetir la búsqueda de duplicados.
+
+5. ESTADO
+- Inventario y métricas de repetición verificados mediante lectura estática de los 16 archivos.
+- No se considera completada la auditoría pedagógica ni la reescritura de los módulos.
+- Pendiente: corrección de contenido de los 16 módulos, validación de preguntas por sección, comprobación de imágenes y pruebas funcionales en navegador/Android.
