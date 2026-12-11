@@ -508,3 +508,13 @@ PUNTO 2 — CERRADO (2026-12-11)
 - Se reemplazaron 48 enunciados genéricos en los módulos 12–14 por preguntas específicas; se eliminaron dos preguntas duplicadas que surgieron durante esa revisión.
 - Verificación final: 128 lecturas, 640 preguntas; mínimo 80 palabras, máximo 120, promedio 97; cinco preguntas por lección; sincronización completa; sin duplicados, preguntas inválidas ni campos de evaluación incompletos.
 - Resultado: punto 2 completado mediante revisión estática y correcciones de contenido en la rama de auditoría. No equivale a prueba pedagógica con alumnos ni prueba visual en Android.
+
+
+PUNTO 3 — CERRADO (2026-12-11)
+- Auditoría estructural de las 128 lecciones y sus actividades y evaluaciones.
+- Se detectó y corrigió la ausencia de escritura y expresión oral en las lecciones 2.2–2.8; ahora las 128 lecciones incluyen writing y speaking.
+- Se detectaron ejemplos gramaticales insuficientes en varias lecciones; se añadieron ejemplos marítimos contextualizados. Verificación final: todas las lecciones tienen al menos dos ejemplos gramaticales identificables.
+- Estructura verificada: 640 términos, 512 frases, 771 turnos de diálogo, 640 tareas de speaking, 640 tareas de writing, 384 preguntas de quiz, 640 preguntas de gramática, 640 preguntas de comprensión, 640 prompts de escritura y 768 turnos/preguntas de diálogo para evaluación.
+- Todas las evaluaciones tienen cantidades requeridas, índices de respuesta válidos y explicaciones; las preguntas de lectura están sincronizadas con exam.reading_questions.
+- No se detectaron preguntas duplicadas en quizzes ni en exámenes de gramática; no quedan errores estructurales ni campos esenciales vacíos.
+- Resultado: punto 3 completado mediante auditoría estática y correcciones de contenido en la rama de auditoría. No equivale a una prueba de usuario final ni a validación pedagógica presencial.
