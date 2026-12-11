@@ -154,3 +154,9 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Audited all 128 lessons: 640 vocabulary headwords, 640 examples, 512 phrases and 128 reading passages have no exact cross-lesson duplicates.
 - Rebuilt repeated dialogues in Modules 9, 10 and 11 (24 unique lesson dialogues; 144 unique dialogue lines).
 - Follow-up cleanup flagged one repeated comprehension question (lessons 2.6/3.6) and two repeated generic quiz prompts in Module 16 lessons 1/2.
+
+2026-12-11 — DUPLICATE CLEANUP
+- Fixed repeated comprehension question in Module 2.6; updated exam reading bank.
+- Replaced repeated Module 16.1–16.2 generic quiz prompts.
+- Fixed repeated dialogue line between Module 7.8 and Module 14.8.
+- Global exact duplicate scan now clean: 640 terms, 640 term examples, 512 phrases, 128 readings, 128 dialogues, 636 comprehension questions, 384 quiz questions.
