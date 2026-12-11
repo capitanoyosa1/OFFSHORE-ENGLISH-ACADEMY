@@ -190,7 +190,7 @@ function installTranslationParagraphs(){
 function installCompletionMessage(){
  if(typeof window.refreshReviewGate==='function'){window.refreshReviewGate();return;}
  const gate=$('#reviewGate');
- if(gate)gate.textContent='Complete the Vocabulary, Dialogue, Reading and Grammar section tests with at least 80%, then finish the online writing and speaking reviews. Lesson completion remains a manual action.';
+ if(gate)gate.textContent='Complete the Vocabulary, Dialogue, Listening, Reading and Grammar section tests with at least 80%, then finish the online writing and speaking reviews. Lesson completion remains a manual action.';
 }
 function checkAndRefresh(){
  addCSS();renderShip();awardParts();addAssistant();updateAssistant();installModuleLocks();installLessonLock();installTranslationParagraphs();installExamExit();installCompletionMessage();
