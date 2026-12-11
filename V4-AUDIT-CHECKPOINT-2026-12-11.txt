@@ -385,3 +385,11 @@ DETAILED CONTENT REPAIR — MODULE 5 (COMMUNICATION WITH SHORE PERSONNEL) — 20
 - Static checks: 8 unique dialogues, 48 unique dialogue lines, 8 unique model answers/tasks, 40 unique reading questions and 24 unique quiz questions.
 - Commit: 4dc384e1727d50093926deea8d7882ca4bbba10d.
 - Next: continue Module 6 onward and re-audit global dialogue/model-answer/quiz duplication. No production main or GitHub Pages changes.
+
+DETAILED CONTENT REPAIR — MODULE 6 (PUBLIC ADDRESS ANNOUNCEMENTS) — 2026-12-11
+- Rewrote all eight objectives, scenarios, six-line dialogues, dialogue tasks, model PA messages, writing tasks, exam dialogue turns and Spanish writing prompts for routine announcements, muster calls, personnel boarding, drills, bad weather, emergencies, passenger directions and PA testing.
+- Kept topic-specific readings; added two further comprehension questions per lesson, synchronized the exam reading bank and removed one repeated drill question after a duplicate check.
+- Replaced boilerplate lesson quiz questions with lesson-specific grammar/reading checks.
+- Static checks: 8 unique dialogues, 48 unique dialogue lines, 8 unique model answers/tasks, 40 unique comprehension questions and 24 unique quiz questions.
+- Commits: e8b73b9b2ee4a35305a0df26288a91f13e8bef29; 15a4a960565875313dce48b99928756a26abe902; ef571e29d086e354d2a3bc7a36936e6b79131d50; 2754b4b45a04ff670d789f84336ec0616b43231e.
+- Continue with Module 7 and onward. No production main or GitHub Pages changes.
