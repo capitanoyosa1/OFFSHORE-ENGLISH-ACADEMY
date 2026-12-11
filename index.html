@@ -45,7 +45,7 @@
 <script src="course-data16.js"></script>
 <script>
 const COURSE_MODULES=window.OEA_MODULES;
-let mi=0,li=0;const $=x=>document.querySelector(x),done=()=>JSON.parse(localStorage.getItem('oea_done')||'{}'),stats=()=>JSON.parse(localStorage.getItem('oea_stats')||'{"points":0}');
+let mi=0,li=0;const $=x=>document.querySelector(x),done=()=>{try{const v=JSON.parse(localStorage.getItem('oea_done')||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return {}}},stats=()=>{try{const v=JSON.parse(localStorage.getItem('oea_stats')||'{"points":0}');return v&&typeof v==='object'&&!Array.isArray(v)?{...v,points:Math.max(0,Number(v.points)||0)}:{points:0}}catch(e){return {points:0}}};
 function saveStats(s){localStorage.setItem('oea_stats',JSON.stringify(s));$('#points').textContent=s.points+' PTS'}
 function show(id){stopOeaAudio();['home','modules','lessons','lesson'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));scrollTo(0,0);refreshOverall()}
 function refreshOverall(){let d=done(),n=Object.keys(d).filter(k=>d[k]).length,p=Math.min(100,n/128*100);$('#overall').textContent=n+' / 128 lessons completed';$('#overallBar').style.width=p+'%';saveStats(stats())}
