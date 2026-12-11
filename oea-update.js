@@ -107,7 +107,7 @@ function renderShip(){
  const home=$('#home'); if(!home||$('#oeaShipPanel')) return;
  const parts=getParts();
  const panel=document.createElement('section');panel.id='oeaShipPanel';panel.className='oea-ship-panel';
- panel.innerHTML=`<h3>BUILD YOUR OFFSHORE VESSEL</h3><p class="muted">Complete each module to earn one ship component. English learning comes first.</p>${shipMarkup()}<div class="oea-ship-progress"><i style="width:${parts.length/16*100}%"></i></div><b>${parts.length}/16 components earned</b>${rankMarkup()}<p class="muted">${parts.length===16?'Your vessel is complete. All 16 modules finished!':parts.length?`Next component: ${partNames[parts.length]}`:'Start Module 01 to begin building your vessel.'}</p>`;
+ panel.innerHTML=`<h3>BUILD YOUR OFFSHORE VESSEL</h3><p class="muted">Complete each module to earn one ship component. English learning comes first.</p>${shipMarkup()}<div class="oea-ship-progress"><i style="width:${parts.length/16*100}%"></i></div><b id="oeaShipCount">${parts.length}/16 components earned</b>${rankMarkup()}<p class="muted" id="oeaShipNext">${parts.length===16?'Your vessel is complete. All 16 modules finished!':parts.length?`Next component: ${partNames[parts.length]}`:'Start Module 01 to begin building your vessel.'}</p>`;
  const training=home.querySelector('h2'); if(training) training.parentNode.insertBefore(panel,training);
 }
 function updateShip(){
@@ -115,8 +115,9 @@ function updateShip(){
  const parts=getParts(),n=parts.length;
  panel.querySelectorAll('.oea-part').forEach((p,i)=>p.classList.toggle('on',parts.includes(i)));
  const bar=panel.querySelector('.oea-ship-progress i');if(bar)bar.style.width=(n/16*100)+'%';
- const b=panel.querySelector('b');if(b)b.textContent=n+'/16 components earned';
- updateRank();\n const p=panel.querySelectorAll('p')[1];if(p)p.textContent=n===16?'Your vessel is complete. All 16 modules finished!':n?`Next component: ${partNames[n]}`:'Start Module 01 to begin building your vessel.';
+ const b=$('#oeaShipCount');if(b)b.textContent=n+'/16 components earned';
+ updateRank();
+ const p=$('#oeaShipNext');if(p)p.textContent=n===16?'Your vessel is complete. All 16 modules finished!':n?`Next component: ${partNames[n]}`:'Start Module 01 to begin building your vessel.';
 }
 function awardParts(){
  const d=done(),parts=getParts();let changed=false;
