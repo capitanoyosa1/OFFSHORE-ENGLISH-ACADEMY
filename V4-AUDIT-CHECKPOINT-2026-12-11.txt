@@ -898,3 +898,12 @@ POINT 6 — OFFLINE SPEAKING SAVE FAILURE MESSAGE FIX — 2026-12-11 23:09 UTC
 - Bumped Service Worker cache from ...r to oea-course-v4-audit-repair-20261211s and updated README.txt. Commits: sw.js 07e76c5d430ccdd01891d3602184f74136f23f9d; README.txt 348aa7b5752e6f0b67ca2786f05166e169f100b3.
 - Re-fetched the changed index.html, sw.js and README.txt. Verified the new failure branch is present and the cache identifiers match exactly: oea-course-v4-audit-repair-20261211s.
 - Source-level check only; no live offline Android test was possible. Point 6 remains provisionally 95% pending device regression. Point 5 remains 86%; Point 7 remains paused until both are closed. Production main/Pages untouched; no ZIP.
+
+POINT 6 — PRESERVE BEST SECTION-TEST SCORE ON RETAKES — 2026-12-11 23:10 UTC
+- Found a progression regression in assessment-engine.js: every retake overwrote the saved section score, including a lower score after a previously passed test. This could revoke the 80% section-test gate even though the learner had already demonstrated mastery.
+- Updated writeScore() to retain the higher percentage result. A later better attempt replaces the previous score; a lower attempt leaves the best result intact. Invalid legacy score values do not block a new valid result. The storage failure handling remains in place.
+- Commit assessment-engine.js: d8ff6f0573a3839f5a68c4f1f87bb98077a6cdf2.
+- Bumped Service Worker cache from ...s to oea-course-v4-audit-repair-20261211t and updated README.txt. Commits: sw.js ace2a72571c3e11424004c1b021286fa2fdb1391; README.txt e02073e297dd33881b0a4604c0d896b4096cc4c6.
+- Re-fetched all three files and verified the best-score guard exists and the cache keys match exactly: oea-course-v4-audit-repair-20261211t.
+- Ran four deterministic logic cases: pass then lower retake preserves the pass; fail then pass upgrades the score; higher percentage across differing totals is preserved; first score is saved. All four passed. This was a controlled logic check, not a live browser/localStorage test.
+- Point 6 remains provisionally 95% pending real Chrome/Android regression. Point 5 remains 86% pending installation/offline/device checks. Point 7 remains paused. Production untouched; no ZIP.
