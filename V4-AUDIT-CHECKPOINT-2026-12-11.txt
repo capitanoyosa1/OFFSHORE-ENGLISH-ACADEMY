@@ -452,3 +452,18 @@ DETAILED CONTENT REPAIR — MODULE 14 (EVERYDAY CONVERSATION ON BOARD) — 2026-
 - Static checks: 40 unique comprehension questions, 24 unique quiz questions and exam reading bank aligned.
 - Commits: b6375a191de77dbd40f98becd0120841d575e1fb; fb1c41aed7fbc22c36c2f0d761581a13c0afed47.
 - Continue Module 15. No production main or GitHub Pages changes.
+
+DETAILED CONTENT REPAIR — MODULE 15 (MASTER JOB INTERVIEW) — 2026-12-11
+- Rebuilt eight objectives, scenarios and speaking criteria to make them specific to Master interview performance and offshore operations; removed generic repeated objective/speaking templates.
+- Added two topic-specific comprehension questions per lesson; 40 total and unique, synchronized with exam reading questions.
+- Replaced generic lesson quiz templates with 24 topic-specific grammar/reading checks.
+- Static checks: 8 unique objectives, 8 unique scenarios, 8 unique speaking criteria sets, 40 unique reading questions, 24 quiz questions.
+- Commit: 279bd17b8a5ce290c3c3ee188405e60444d13ae5.
+
+DETAILED CONTENT REPAIR — MODULE 16 (COMMUNICATION UNDER PRESSURE) — 2026-12-11
+- Rebuilt lessons 3–8 with six distinct operational scenarios: machinery defect, ambiguous isolation instruction, injury notification, contractor conflict/stop-work, weather-limit decision and post-fire status report.
+- Rewrote objectives, scenarios, dialogues, tasks, model reports, writing tasks, speaking criteria, exam dialogue turns and Spanish writing prompts.
+- Added two scenario-specific comprehension questions per lesson; all 36 module questions are unique and synchronized with exam reading bank. Replaced generic quiz questions with lesson-specific checks.
+- Static checks: 8 unique dialogues/tasks/model answers; 36 unique reading questions; 24 quiz questions.
+- Commit: 76181a9a7ad8b94ffaa739db3e1d8db1b1169976.
+- Both module changes remain on the audit branch; no production main or Pages deployment.
