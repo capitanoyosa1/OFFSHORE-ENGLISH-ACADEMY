@@ -1,64 +1,97 @@
-/* OFFSHORE ENGLISH ACADEMY — section assessment engine */
+/* OFFSHORE ENGLISH ACADEMY — section assessment engine V4 */
 (function(){
   'use strict';
-  const $ = (s, root=document) => root.querySelector(s);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const storeKey = 'oea_section_tests_v1';
-  const listen = (value,label='Listen') => { const encoded=encodeURIComponent(String(value??'')); return `<span class="audio-unit"><button type="button" class="action" data-speak="${esc(encoded)}">🔊 ${label}</button><button type="button" class="action" data-practice="${esc(encoded)}">🎙 Repeat</button><span class="practice-note"></span></span>`; };
-  function readScores(){ try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(_){return {}} }
+  const $=(s,root=document)=>root.querySelector(s);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const storeKey='oea_section_tests_v1';
+  const sections=['vocabTest','dialogueTest','readingTest','grammarTest'];
+  const listen=(value,label='Listen')=>{const encoded=encodeURIComponent(String(value??''));return '<span class="audio-unit"><button type="button" class="action" data-speak="'+esc(encoded)+'">🔊 '+esc(label)+'</button><button type="button" class="action" data-practice="'+esc(encoded)+'">🎙 Repeat</button><span class="practice-note"></span></span>';};
+  function readScores(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(_){return {};}}
   function writeScore(key,score,total){const all=readScores();all[key]={score,total,at:new Date().toISOString()};localStorage.setItem(storeKey,JSON.stringify(all));}
-  function stableOptions(correct, pool){const values=[...new Set([correct,...pool])].slice(0,4);let seed=[...String(correct)].reduce((n,ch)=>n+ch.charCodeAt(0),0);for(let i=values.length-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=seed%(i+1);[values[i],values[j]]=[values[j],values[i]];}return values.map(v=>({v,correct:v===correct}));}
-  function renderQuiz(panel, id, title, questions, lessonKey){
-    if(!panel || !questions.length)return;
-    const box=document.createElement('section');box.className='section-test panel';box.innerHTML=`<h3>Section test · ${esc(title)}</h3><p class="muted">Answer each question and check your result. Your section score is saved on this device.</p>`;
+  function stableOptions(correct,pool){
+    const values=[...new Set([correct,...pool].filter(v=>v!==undefined&&v!==null&&String(v).trim()))].slice(0,4);
+    let seed=[...String(correct)].reduce((n,ch)=>n+ch.charCodeAt(0),0);
+    for(let i=values.length-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=seed%(i+1);[values[i],values[j]]=[values[j],values[i]];}
+    return values.map(v=>({v,correct:String(v)===String(correct)}));
+  }
+  function normalize(items){
+    const seen=new Set(),out=[];
+    (items||[]).forEach(q=>{if(!q||!q.q)return;const sig=String(q.q).trim().toLowerCase();if(seen.has(sig))return;seen.add(sig);
+      const opts=Array.isArray(q.opts)?q.opts:q.options?.map(o=>o.v);
+      const answer=Number.isInteger(q.a)?q.a:(Array.isArray(q.options)?q.options.findIndex(o=>o.correct):-1);
+      if(!opts||answer<0||answer>=opts.length)return;
+      const values=opts.map((v,i)=>({v:String(v),correct:i===answer}));
+      out.push({q:String(q.q),options:values,why:String(q.why||'Review the lesson explanation and confirm the operational meaning.')});
+    });
+    return out;
+  }
+  function renderQuiz(panel,id,title,questions,lessonKey){
+    if(!panel)return;
+    panel.querySelectorAll('.section-test[data-test-id="'+id+'"]').forEach(n=>n.remove());
+    if(!questions.length)return;
+    const box=document.createElement('section');box.className='section-test panel';box.dataset.testId=id;
+    box.innerHTML='<h3>Section test · '+esc(title)+'</h3><p class="muted">Answer all five questions. A score of 80% or higher is required. You may review and retake this test.</p>';
     questions.forEach((q,i)=>{
-      const item=document.createElement('div');item.className='quizq';item.innerHTML=`<b>${i+1}. ${esc(q.q)}</b>${listen(q.q,'Listen to question')}`;
-      q.options.forEach((o,j)=>{const row=document.createElement('div');const lab=document.createElement('label');lab.innerHTML=`<input type="radio" name="${id}_${i}" value="${j}"> ${esc(o.v)}`;row.appendChild(lab);row.insertAdjacentHTML('beforeend',listen(o.v,'Listen'));item.appendChild(row)});
-      const fb=document.createElement('div');fb.className='feedback hidden';fb.id=`${id}_fb${i}`;item.appendChild(fb);box.appendChild(item);
+      const item=document.createElement('div');item.className='quizq';
+      item.innerHTML='<b>'+ (i+1)+'. '+esc(q.q)+'</b>'+listen(q.q,'Listen to question');
+      q.options.forEach((o,j)=>{const row=document.createElement('div'),lab=document.createElement('label');lab.innerHTML='<input type="radio" name="'+id+'_'+i+'" value="'+j+'"> '+esc(o.v);row.appendChild(lab);row.insertAdjacentHTML('beforeend',listen(o.v,'Listen'));item.appendChild(row);});
+      const fb=document.createElement('div');fb.className='feedback hidden';fb.id=id+'_fb'+i;item.appendChild(fb);box.appendChild(item);
     });
     const result=document.createElement('p');result.className='feedback';result.id=id+'_result';box.appendChild(result);
     const btn=document.createElement('button');btn.type='button';btn.className='primary';btn.textContent='CHECK SECTION TEST';
     btn.addEventListener('click',()=>{
       let score=0,answered=0;
-      questions.forEach((q,i)=>{const selected=box.querySelector(`input[name="${id}_${i}"]:checked`);const fb=$(`#${id}_fb${i}`,box);fb.classList.remove('hidden');if(selected){answered++;const chosen=q.options[+selected.value];if(chosen?.correct){score++;fb.textContent='✓ Correct. '+(q.why||'')}else fb.textContent='Review: '+(q.why||'Try again after reviewing this section.')}else fb.textContent='Not answered. Review this question.';});
-      if(answered<questions.length){result.textContent=`You answered ${answered}/${questions.length}. Complete every question to receive a score.`;return;}
-      result.textContent=`Section result: ${score}/${questions.length} (${Math.round(score/questions.length*100)}%). ${score===questions.length?'Excellent work.':'Review the explanations and try again.'}`;
+      questions.forEach((q,i)=>{const selected=box.querySelector('input[name="'+id+'_'+i+'"]:checked');const fb=$('#'+id+'_fb'+i,box);fb.classList.remove('hidden');
+        if(selected){answered++;const chosen=q.options[Number(selected.value)];if(chosen?.correct)score++;fb.textContent=chosen?.correct?'✓ Correct. '+q.why:'Review: '+q.why;}
+        else fb.textContent='Not answered. Review this question.';
+      });
+      if(answered<questions.length){result.textContent='You answered '+answered+'/'+questions.length+'. Complete every question to receive a score.';return;}
       writeScore(lessonKey+'_'+id,score,questions.length);
+      result.textContent='Section result: '+score+'/'+questions.length+' ('+Math.round(score/questions.length*100)+'%). '+(score/questions.length>=.8?'Passed. Section requirement completed.':'Not passed yet. Review the explanations and try again.');
+      if(typeof window.refreshReviewGate==='function')window.refreshReviewGate();
     });
     box.appendChild(btn);
-    const saved=readScores()[lessonKey+'_'+id];if(saved)result.textContent=`Previous result: ${saved.score}/${saved.total} (${Math.round(saved.score/saved.total*100)}%). You can take the test again.`;
+    const saved=readScores()[lessonKey+'_'+id];
+    if(saved)result.textContent='Previous result: '+saved.score+'/'+saved.total+' ('+Math.round(saved.score/saved.total*100)+'%). '+(saved.score/saved.total>=.8?'Passed. You can retake the test.':'Not passed. Retake after reviewing.');
     const translation=panel.querySelector('.section-translation');if(translation)panel.insertBefore(box,translation);else panel.appendChild(box);
   }
-  function makeVocabulary(c){
-    const words=c.vocabulary||[];return words.map((w,i)=>({q:`What is the Spanish meaning of “${w.en}”?`,options:stableOptions(w.es,words.map(x=>x.es)),why:`“${w.en}” means “${w.es}”.`}));
-  }
+  function makeVocabulary(c){return normalize((c.vocabulary||[]).map(w=>({q:'What is the Spanish meaning of “'+w.en+'”?',opts:[w.es,...(c.vocabulary||[]).filter(x=>x!==w).map(x=>x.es)],a:0,why:'“'+w.en+'” means “'+w.es+'”.'})));}
   function makeDialogue(c){
     const lines=c.dialogue||[],speakers=[...new Set(lines.map(x=>x[0]))];
-    return lines.slice(0,Math.min(4,lines.length)).map(line=>({q:`Who says: “${line[1]}”`,options:stableOptions(line[0],speakers),why:`This line belongs to ${line[0]}.`}));
+    return lines.slice(0,5).map(line=>({q:'Who says: “'+line[1]+'”',options:stableOptions(line[0],speakers),why:'This line belongs to '+line[0]+'.'}));
   }
   function makeReading(c){
-    const text=String(c.reading||'');const sentences=text.split(/(?<=[.!?])\s+/).filter(x=>x.length>35);
-    const questions=[];
-    if(sentences[0])questions.push({q:`True or false: ${sentences[0]}`,options:stableOptions('True',['False']),why:'This statement is taken directly from the reading passage.'});
-    const lower=text.toLowerCase();
-    if(lower.includes('instead of guessing'))questions.push({q:'True or false: If information is uncertain, the officer should guess to keep the operation moving.',options:stableOptions('False',['True']),why:'The passage says to report uncertainty instead of guessing.'});
-    else if(lower.includes('brief'))questions.push({q:'True or false: The passage recommends communication that is brief, factual and professional.',options:stableOptions('True',['False']),why:'The reading emphasizes brief, factual and professional communication.'});
-    if(lower.includes('sms'))questions.push({q:'True or false: Actions must follow the vessel SMS, the Master’s orders and company procedures.',options:[{v:'True',correct:true},{v:'False',correct:false}],why:'This requirement is stated in the reading passage.'});
-    return questions.slice(0,3);
+    const exam=normalize(c.exam?.reading_questions||[]),comp=normalize(c.comprehension||[]);
+    const merged=[...exam,...comp];
+    if(merged.length>=5)return merged.slice(0,5);
+    const sentences=String(c.reading||'').split(/(?<=[.!?])\s+/).filter(x=>x.length>35);
+    sentences.forEach((sentence,i)=>{if(merged.length<5)merged.push({q:'According to the reading, is this statement correct? “'+sentence+'”',options:[{v:'True',correct:true},{v:'False',correct:false}],why:'This statement is taken directly from the lesson reading.'});});
+    return merged.slice(0,5);
   }
   function makeGrammar(c){
+    const exam=normalize(c.exam?.grammar_questions||[]),quiz=normalize(c.quiz||[]);
+    const merged=[...exam,...quiz];
+    const examples=c.grammar?.examples||[];
+    examples.forEach((example,i)=>{
+      if(merged.length<5)merged.push({q:'Which sentence is an example of “'+(c.grammar?.title||'the grammar focus')+'”?',options:stableOptions(example,examples.filter((_,j)=>j!==i).concat((c.phrases||[]).map(p=>p.en))),why:'This sentence is one of the lesson examples for '+(c.grammar?.title||'the grammar focus')+'.'});
+    });
     const explanation=String(c.grammar?.explain||'');
-    const pieces=explanation.split(/(?<=[.!?])\s+/).filter(x=>x.length>20);
-    if(!pieces.length)return [];
-    const correct=pieces[0].replace(/[“”]/g,'"');
-    const pool=[correct,...(c.grammar.examples||[]).slice(0,3)];
-    return [{q:'Which statement is part of the grammar rule explained in this lesson?',options:stableOptions(correct,pool),why:correct}];
+    if(merged.length<5&&explanation)merged.push({q:'Which rule is explained in this lesson?',options:stableOptions(explanation,[String(c.grammar?.title||''),'Use an unrelated tense and omit the subject.','Avoid confirming the time or action.']),why:explanation});
+    return merged.slice(0,5);
   }
+  function lessonKey(mi,lesson){return 'm'+(mi+1)+'_l'+lesson.id;}
+  window.oeaSectionTestsPassed=function(mi,li){
+    const lesson=window.OEA_MODULES?.[mi]?.lessons?.[li];if(!lesson)return false;
+    const key=lessonKey(mi,lesson),scores=readScores();
+    return sections.every(id=>{const s=scores[key+'_'+id];return !!s&&s.total>0&&s.score/s.total>=.8;});
+  };
   window.renderOEASectionTests=function(mi,li){
-    const lesson=window.OEA_MODULES?.[mi]?.lessons?.[li];if(!lesson)return;const c=lesson.content||{};const key=`m${mi+1}_l${lesson.id}`;
+    const lesson=window.OEA_MODULES?.[mi]?.lessons?.[li];if(!lesson)return;
+    const c=lesson.content||{},key=lessonKey(mi,lesson);
     renderQuiz($('#c-vocab'),'vocabTest','Vocabulary',makeVocabulary(c),key);
     renderQuiz($('#c-dialogue'),'dialogueTest','Dialogue',makeDialogue(c),key);
     renderQuiz($('#c-reading'),'readingTest','Reading',makeReading(c),key);
     renderQuiz($('#c-grammar'),'grammarTest','Grammar',makeGrammar(c),key);
+    if(typeof window.refreshReviewGate==='function')window.refreshReviewGate();
   };
 })();
