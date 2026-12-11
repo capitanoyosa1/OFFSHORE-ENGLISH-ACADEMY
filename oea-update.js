@@ -232,7 +232,7 @@ function installTranslationParagraphs(){
 }
 function installCompletionMessage(){
  const gate=$('#reviewGate');
- if(gate)gate.textContent='Complete the lesson practice and online writing and speaking reviews. Then pass the comprehensive exam with at least 85% on its objective questions before marking this lesson as completed.';
+ if(gate)gate.textContent='Pass all five section tests with at least 80% and retest previously missed questions until each has two consecutive correct answers. Complete the online writing and speaking reviews, then pass the comprehensive exam with at least 85% on its objective questions before manually completing this lesson.';
 }
 function installRankObserver(){const el=$('#points');if(!el||el.dataset.oeaRankObserver==='1')return;el.dataset.oeaRankObserver='1';new MutationObserver(()=>updateRank()).observe(el,{childList:true,characterData:true,subtree:true});}
 function checkAndRefresh(){
