@@ -102,3 +102,40 @@ FOLLOW-UP STRUCTURAL AUDIT — ALL 128 LESSONS
 - 128/128 scenarios still use the same generic Chief Officer / current situation formula.
 - 64/128 reading passages still match repeated generic reporting / Master update / team check structures.
 - These counts establish the next priority: lesson-by-lesson instructional rewrite rather than further superficial word substitution. Do not mark the course complete based on zero exact phrase duplicates.
+
+
+COMPREHENSIVE CONTENT REPAIR PASS — 2026-12-11 (continued)
+- Rewrote all 128 lesson objectives and scenarios so they no longer use the same generic Chief Officer/current-situation template.
+- Rewrote all 128 reading passages with module-specific communication context: watch handover, crew supervision, platform/VHF, technicians, shore coordination, PA/passenger communication, emergencies, deck/safety inspections, DP, navigation, everyday conversation and Master interviews.
+- Rewrote all 128 six-line dialogues. Exact dialogue duplicate audit: 128 unique dialogues.
+- Rewrote all 512 phrase entries with lesson-specific wording and Spanish translations. Exact phrase duplicate audit: 512 unique phrases; no repeated phrase strings.
+- Replaced the generic vocabulary example pattern across all 640 terms. Latest audit found zero “was checked during/in …” mechanical examples.
+- Rewrote all 128 reading comprehension sets and matching comprehensive-exam reading question sets: 384 questions each. They now test the facts and communication requirements in the revised passages.
+- Rewrote lesson writing, speaking, dialogue-task and model-answer content for all 128 lessons: 640 speaking prompts, 768 dialogue exam turns and 640 Spanish writing prompts. Structure audit found no missing fields.
+- Replaced all 384 integrated grammar examples with grammar-focus-specific maritime examples and limited cumulative review lists to the five most recent focuses to avoid 127-item review overload.
+- Corrected lesson 7.2 “Man overboard”: replaced misplaced firefighting vocabulary with man-overboard marker, lifebuoy self-igniting light, lifebuoy smoke signal, lookout bearing and recovery sling; rewrote its reading and dialogue to match the lesson.
+- Removed additional normalized vocabulary duplicates: “fire hose coupling” vs “fire-hose coupling”, “alarm acknowledgement” repeated in two modules, and duplicate “read-back”. Final punctuation-normalized scan: 640 unique terms / 640 entries.
+- Corrected the remaining mechanical EPIRB battery example and standardized maritime acronyms (VHF, DP, PA, LSA, PSV, STCW, ECDIS, COLREGs, GNSS, SMCP).
+- Checked the SMCP reference notes already in the repository. Changed the PA phrase marker from non-standard “ANNOUNCEMENT” to the recognised “INFORMATION” marker. Lesson-specific collocations and scenarios remain original teaching material, not claimed as official IMO wording.
+- Added an “EXIT EXAM · CLEAR ANSWERS” control to the comprehensive exam. It confirms exit, clears the active attempt and returns to the lesson study sections. Existing manual lesson completion gate remains: five section tests at >=80% each plus completed online writing and speaking reviews.
+- Refreshed service-worker cache key to oea-course-v4-audit-repair-20261211g after the latest content changes.
+
+LATEST QUICK AUDIT RESULTS
+- 16 modules / 128 lessons / 640 lesson vocabulary entries / 512 phrase entries.
+- Exact and punctuation-normalized duplicate vocabulary terms: 0.
+- Exact duplicate phrases: 0; duplicate reading passages: 0; duplicate dialogues: 0.
+- Mechanical “was checked during/in” vocabulary examples: 0.
+- Generic objectives/scenarios/readings detected by the audit patterns: 0.
+- Grammar integrated examples: 384; cumulative review list maximum: 5.
+- Structure errors and missing task-field errors: 0.
+- All 128 lessons have 5 vocabulary terms, 4 phrases, 6 dialogue lines, 5 speaking prompts, 6 dialogue exam turns, 5 writing prompts, 3 comprehension questions and 3 matching exam reading questions.
+- 619 vocabulary entries still have no written phonetic hint in the pron field. Every vocabulary term is rendered with an audio Listen control in index.html; actual Android TTS quality and audio operation still require device testing. Do not fabricate phonetic spellings.
+- This is a static content/structure audit, not end-to-end browser or Android verification.
+
+REMAINING BEFORE V4 CAN BE DECLARED COMPLETE
+1. Review grammar explanations and examples lesson-by-lesson for depth, correctness and fit; the integrated examples have been repaired, but this does not prove all 128 grammar explanations are sufficiently deep.
+2. Cross-check the final lesson-specific phrases and external radio wording against the supplied SMCP manual and applicable radio procedures; the reference notes are present and used as guidance, but no line-by-line manual compliance sign-off has been completed.
+3. End-to-end test all lesson flows, section scoring, exam exit/reset, audio, microphone, instructor scenes and translation behavior in a browser and on Android.
+4. Verify offline install, service-worker update/cache, saved progress, reviews and retry behavior with real online/offline transitions.
+5. Verify images are present, non-repeating and semantically matched for modules, lessons and terms; verify instructor animation and requested realistic looping ship cover video.
+6. Run final regression and only then mirror to TEST repo, verify deployment, build and inspect the final ZIP. Keep production main and Pages unchanged until user approval.
