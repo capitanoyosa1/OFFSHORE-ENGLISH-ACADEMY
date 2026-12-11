@@ -2,11 +2,11 @@
    Cache V4.1: randomized answer positions, refreshed SMCP lesson notes and manual completion gate.
    Does not access or clear localStorage (progress, points, reviews or translations). */
 
-const CACHE = "oea-course-v4-section-tests-randomized-smcp-2";
+const CACHE = "oea-course-v4-section-tests-randomized-smcp-3";
 
 const MODULES = Array.from({ length: 16 }, (_, i) => "./course-data" + (i + 1) + ".js");
 const CORE = [
-  "./", "./index.html", "./manifest.webmanifest", "./assets/cover-ship.jpg",
+  "./", "./index.html", "./SMCP_REFERENCE_NOTES.txt", "./manifest.webmanifest", "./assets/cover-ship.jpg",
   "./assets/icon-192.png", "./assets/icon-512.png", "./oea-update.js",
   "./assessment-engine.js", "./js/oea-scene-enhancer.js",
   "./assets/assistant-radio.png", "./assets/assistant-radio-speaking.png",
