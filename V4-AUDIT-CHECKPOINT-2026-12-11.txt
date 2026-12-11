@@ -1084,3 +1084,11 @@ POINT 7 — BOUNDS CHECKS FOR PROGRESSION INDEXES — 2026-12-11 23:35 UTC
 - Commits: index navigation bounds 6d352bfd6466d77490e7302301ae0b8fcd9ac9fa; sw cache 9bf833edb85ecb5b7b387de7fa84a75a3106b3df; README cache df2812a9e7cc95f49b0efcff85069c91b903ac4a.
 - Current cache key: oea-course-v4-audit-repair-20261211ak.
 - Point 7 advances provisionally from 29% to 30%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — WRITING/SPEAKING REVIEW QUEUE ↔ COMPLETION GATE REGRESSION — 2026-12-11 23:34 UTC
+- Traced reviewState(), pendingReviews(), saveReview(), queueReview(), reviewIsDone() and flushPendingReviews() in index.html.
+- Verified the same lesson key (moduleIndex-lessonId) and review type are used when saving, queueing, syncing and checking writing/speaking completion. The gate requires status=done AND no newer pending item for that lesson/type, preventing an older successful review from unlocking a lesson after a newer answer is submitted.
+- Verified sync checks that each queued item is still the current submission before saving a result; queue removal is merged against the latest queue and matches key/type/created/value, so a newer submission is not erased by an older in-flight response. Failed network/save items remain pending and the gate remains closed.
+- This was a source-level concurrency/persistence audit; no real network interruption, localStorage quota or Android/browser test was run.
+- Point 7 advances provisionally from 32% to 34%. Points 5 and 6 remain 100% source/integration audit only; external Android/Chrome acceptance tests remain pending. Cache key remains aligned at oea-course-v4-audit-repair-20261211aj. Production main/Pages untouched; no final ZIP generated.
