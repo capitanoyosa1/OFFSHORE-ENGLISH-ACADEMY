@@ -99,7 +99,7 @@
     const cumulative=(c.grammar?.cumulative||[]).filter(x=>String(x)!==title);
     if(merged.length<5){
       const options=stableOptions(title,[...cumulative,'An unrelated grammar structure','A vocabulary topic only','A pronunciation rule'],title+'|focus');
-      merged.push({q:'Which grammar focus is taught in this lesson?',options,why:'The new grammar focus is '+title+'.'});
+      merged.push({q:'Which grammar focus is taught in this lesson: “'+title+'”?',options,why:'The new grammar focus is '+title+'.'});
     }
     if(merged.length<5&&explanation){
       const wrong=['It describes an unrelated tense and ignores the subject.','It replaces the need for a complete sentence.','It is a rule for spelling maritime equipment names.'];
