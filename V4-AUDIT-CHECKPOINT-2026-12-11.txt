@@ -173,3 +173,13 @@ SMCP / OPERATIONAL PHRASEOLOGY PASS — 2026-12-11 (BATCH 1)
 - Correction commits: course-data1.js 5a1f3d3afe216dde556200a1daf34087362b1666, subsequent handover correction 841442ba6fad9dc9c9a94192038c0aa7a56de13b; course-data2.js f2ce12ea8a433dee8d96649e93a322ecd9640782.
 - Static verification still required after this batch; Modules 3–16 phrase sets remain to be reviewed and rewritten. Do not mark SMCP validation complete. The supplied PDF is represented in the repository by reference notes; the complete 104-page source PDF was not present in this branch fetch, so this is a targeted alignment pass, not a line-by-line regulatory certification.
 - Working branch remains isolated; production main / GitHub Pages were not changed.
+
+
+READING / COMPREHENSION + OPERATIONAL PHRASEOLOGY REPAIR — MODULE 3 — 2026-12-11
+- Rebuilt all eight Module 3 readings around their actual lesson tasks: initial VHF call, platform approach, permission, cargo coordination, delay reporting, weather limits, standby and completion/departure.
+- Rewrote all 24 comprehension questions and aligned the comprehensive-exam reading questions to the same passage facts.
+- Replaced all 32 phrase entries with natural, task-specific bridge/platform communications and faithful Spanish translations; removed the previous mechanically inserted lesson-title wording.
+- Preserved the module's lesson structure and existing vocabulary/grammar/tasks.
+- Commit: 4fdb660887c2504c35053eee6f13aeef2f5df0bf.
+- Static re-fetch verification: {"lessons":8,"readingCount":8,"uniqueReadings":8,"phraseCount":32,"uniquePhrases":32,"comprehensionCounts":[3,3,3,3,3,3,3,3],"examReadingCounts":[3,3,3,3,3,3,3,3],"placeholderTranslations":0}.
+- Next batch: continue the same SMCP/natural-language and reading/question alignment review with Module 4, then proceed sequentially through the remaining modules. Do not mark the whole audit complete until all modules and device/offline/media tests pass.
