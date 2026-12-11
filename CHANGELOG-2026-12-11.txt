@@ -109,3 +109,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Rebuilt deck-operation dialogues, model reports, tasks and writing practice across all eight lessons.
 - Eight unique dialogues, model answers and tasks; 40 unique comprehension questions; 24 unique lesson quiz questions.
 - Commits: 9e1e9443, b10e2ed4.
+
+2026-12-11 — MODULE 09 CONTENT REPAIR
+- Replaced repeated DP model answers with eight topic-specific reports.
+- Expanded to 40 unique comprehension questions and 24 unique lesson quiz questions.
+- Commits: fd1dd1c3, 96b2150a.
