@@ -4,7 +4,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storeKey = 'oea_section_tests_v2';
-  const listen = (value,label='Listen') => { const encoded=encodeURIComponent(String(value??'')); return `<span class="audio-unit"><button type="button" class="action" data-speak="${esc(encoded)}">🔊 ${label}</button><button type="button" class="action" data-practice="${esc(encoded)}">🎙 Repeat</button><span class="practice-note"></span></span>`; };
+  const listen = (value,label='Listen',termMode=false) => { const encoded=encodeURIComponent(String(value??'')); return `<span class="audio-unit${termMode?' term-audio':''}"><button type="button" class="action" data-speak="${esc(encoded)}">🔊 ${label}</button><button type="button" class="action" data-practice="${esc(encoded)}">🎙 Repeat</button><span class="practice-note"></span></span>`; };
   function readScores(){ try{const value=JSON.parse(localStorage.getItem(storeKey)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch(_){return {}} }
   function writeScore(key,score,total){try{if(!Number.isInteger(score)||!Number.isInteger(total)||total<=0||score<0||score>total)return false;const all=readScores(),previous=all[key];const oldScore=Number(previous?.score),oldTotal=Number(previous?.total);if(Number.isInteger(oldScore)&&Number.isInteger(oldTotal)&&oldTotal>0&&oldScore>=0&&oldScore<=oldTotal&&oldScore/oldTotal>score/total)return true;all[key]={score,total,at:new Date().toISOString()};localStorage.setItem(storeKey,JSON.stringify(all));return true}catch(_){return false}}
   function stableOptions(correct, pool){const values=[...new Set([correct,...pool])].slice(0,4);let seed=[...String(correct)].reduce((n,ch)=>n+ch.charCodeAt(0),0);for(let i=values.length-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=seed%(i+1);[values[i],values[j]]=[values[j],values[i]];}return values.map(v=>({v,correct:v===correct}));}
@@ -12,7 +12,7 @@
     if(!panel || !questions.length)return;
     const box=document.createElement('section');box.className='section-test panel';box.innerHTML=`<h3>Section test · ${esc(title)}</h3><p class="muted">Answer each question and check your result. Your section score is saved on this device.</p>`;
     questions.forEach((q,i)=>{
-      const item=document.createElement('div');item.className='quizq';item.innerHTML=`<b>${i+1}. ${esc(q.q)}</b>${listen(q.audio||q.q,q.audio?'Listen to message':'Listen to question')}`;
+      const item=document.createElement('div');item.className='quizq';item.innerHTML=`<b>${i+1}. ${esc(q.q)}</b>${listen(q.audio||q.q,q.audio?'Listen to message':'Listen to question',id==='listeningTest')}`;
       q.options.forEach((o,j)=>{const row=document.createElement('div');const lab=document.createElement('label');lab.innerHTML=`<input type="radio" name="${id}_${i}" value="${j}"> ${esc(o.v)}`;row.appendChild(lab);row.insertAdjacentHTML('beforeend',listen(o.v,'Listen'));item.appendChild(row)});
       const fb=document.createElement('div');fb.className='feedback hidden';fb.id=`${id}_fb${i}`;item.appendChild(fb);box.appendChild(item);
     });
