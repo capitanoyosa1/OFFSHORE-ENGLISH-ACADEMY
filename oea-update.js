@@ -176,6 +176,13 @@ function installLessonLock(){
  const wrapped=function(){
   if(!unlocked(mi)){alert('This module is locked. Complete all eight lessons in the previous module first.');show('modules');return;}
   original.apply(this,arguments);
+  const mod=COURSE_MODULES[mi],d=typeof done==='function'?done():{},list=$('#lessonList');
+  if(!mod||!list)return;
+  [...list.querySelectorAll('[data-l]')].forEach((button,index)=>{
+   const previous=mod.lessons[index-1],isUnlocked=index===0||!!previous&&d[mi+'-'+previous.id]===true;
+   if(!isUnlocked){button.disabled=true;button.setAttribute('aria-disabled','true');button.title='Complete the previous lesson to unlock this one.';button.classList.add('oea-locked');if(!button.textContent.includes('🔒'))button.textContent+=' 🔒';}
+   else{button.disabled=false;button.removeAttribute('aria-disabled');button.removeAttribute('title');button.classList.remove('oea-locked');}
+  });
  };
  wrapped.__oeaLocked=true;window.lessons=wrapped;
 }
