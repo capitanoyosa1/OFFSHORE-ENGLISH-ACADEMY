@@ -117,3 +117,10 @@ PENDIENTE:
 - Cada lección tiene diálogos, lectura aplicada, ejemplos gramaticales y cinco preguntas de comprensión y quiz; los bancos de examen también tienen cinco preguntas por sección.
 - Verificación estática: 40 términos, 32 frases, 40 preguntas de comprensión y 40 preguntas de quiz sin duplicados literales; sin errores estructurales detectados.
 - Pendiente: revisión técnica final y pruebas en navegador/Android; continuar módulos 05–16.
+
+
+11 DEC 2026 — REESCRITURA PEDAGÓGICA MÓDULO 05
+- Se reescribieron las ocho lecciones de Communication with Shore Personnel con vocabulario propio sobre compras, consultas profesionales, despachos, demoras, logística, reuniones, comparativas y seguimiento.
+- Cada lección contiene diálogos, lectura, ejemplos gramaticales, práctica y cinco preguntas de comprensión y quiz; los bancos de examen se ajustaron a cinco preguntas por sección.
+- Verificación estática: 40 términos, 32 frases, 40 preguntas de comprensión y 40 preguntas de quiz sin duplicados literales dentro del módulo.
+- Pendiente: revisión técnica final y pruebas en navegador/Android; continuar módulos 06–16.
