@@ -756,3 +756,9 @@ POINT 5 — RE-TEST AFTER LOCAL STORAGE SAFEGUARDS — 2026-12-11
 - Current inline application scripts parsed successfully after the changes.
 - Commits verified in branch history: 60e50ea6dc16ab4c6055241b211bfaf5a8597a91; cc6b834ca899887e68433a7c349a65aa75e8a507; 283fd50536e6df1da99d8adf7850b845531d97ab.
 - No real-device test has been performed. Point 5 remains provisional at 84%; Android/Chrome PWA install/update, cold offline launch, real network review sync, and persistence across actual reload/update are still open.
+
+POINT 5 — ADDITIONAL SERVICE WORKER REGRESSION SIMULATIONS — 2026-12-11
+- Re-ran the current Service Worker with a corrected CacheStorage mock. Confirmed cache-first behavior returns a cached index.html without making another network request, and a successful same-origin runtime fetch is stored in the current cache for later offline use.
+- Simulated failure while adding a required CORE resource: the install promise rejects, so activation is not reached and the prior cache is not deleted. This preserves the previous working cache when a new required app shell cannot be installed.
+- Searched index.html, oea-update.js, assessment-engine.js, js/oea-scene-enhancer.js and sw.js for localStorage.clear()/removeItem() calls. None were found; the Service Worker and update scripts do not intentionally clear learner progress/reviews/translation data.
+- These are controlled simulations and source searches, not real browser/device persistence verification.
