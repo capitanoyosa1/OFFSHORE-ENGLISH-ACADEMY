@@ -1077,3 +1077,10 @@ POINT 7 — SECTION-TEST RENDERING AND PERSISTENCE-KEY ALIGNMENT — 2026-12-11 
 - Verified the persistence key written by assessment-engine.js (m{module}_l{lesson}_{testId}) exactly matches the key read by sectionTestStatus() in index.html. The gate reads the same oea_section_tests_v2 store and requires all five scores to meet the 80% threshold.
 - Verified score writes reject invalid/non-integer values and failed writes do not refresh the gate as if a pass had been saved. This check was source-level; no real localStorage interaction on Android/browser was run.
 - Point 7 advances provisionally from 30% to 32%. Points 5 and 6 remain 100% source/integration audit only; Android/Chrome acceptance remains outstanding. Cache key unchanged and aligned: oea-course-v4-audit-repair-20261211aj. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — BOUNDS CHECKS FOR PROGRESSION INDEXES — 2026-12-11 23:35 UTC
+- Hardened moduleUnlocked() and lessonUnlocked() to reject negative, fractional, non-integer and out-of-range module/lesson indexes before reading course arrays. This closes malformed navigation targets in addition to the native disabled controls and click-handler prerequisite checks.
+- Nine controlled cases passed: valid first module/lesson, negative and out-of-range module indexes, fractional module index, negative/out-of-range lesson indexes, later-module lock, and next-module unlock only after all eight previous lessons are complete.
+- Commits: index navigation bounds 6d352bfd6466d77490e7302301ae0b8fcd9ac9fa; sw cache 9bf833edb85ecb5b7b387de7fa84a75a3106b3df; README cache df2812a9e7cc95f49b0efcff85069c91b903ac4a.
+- Current cache key: oea-course-v4-audit-repair-20261211ak.
+- Point 7 advances provisionally from 29% to 30%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
