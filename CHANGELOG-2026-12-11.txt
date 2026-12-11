@@ -30,3 +30,18 @@ AUDIT FINDINGS STILL OPEN — DO NOT TREAT AS FIXED
 
 IMPORTANT
 This is an audit repair branch, not a declaration that V4 is complete or commercially launch-ready. The known content defects above must be repaired before calling the course complete.
+
+
+CONTENT REPAIR UPDATE — 2026-12-11
+- Supersedes earlier “still open” content findings where corrections are now recorded in V4-AUDIT-CHECKPOINT-2026-12-11.txt.
+- All 128 objectives, scenarios, readings and dialogues have been rewritten with lesson/module context.
+- All 512 phrase entries are lesson-specific, translated into Spanish and unique in the exact-string audit.
+- All 640 vocabulary examples have been reviewed for the identified mechanical template; final scan found zero remaining instances.
+- Vocabulary normalized duplicate audit: 640 unique terms across 640 entries. The man-overboard lesson vocabulary was corrected to its proper subject.
+- Reading comprehension and exam reading questions now match the revised reading passages (384 questions in each set).
+- Writing, speaking and roleplay prompts have been rewritten across all 128 lessons.
+- Grammar integrated examples have been replaced and cumulative review is capped at five recent focuses.
+- Comprehensive exam now has an exit control that clears the current attempt and returns to lesson study.
+- Service-worker cache key: oea-course-v4-audit-repair-20261211g.
+- Remaining tasks are listed in the checkpoint: grammar depth review, line-by-line SMCP cross-check, Android/browser/offline/media testing, image and cover-video verification, regression, test deployment and final ZIP.
+- This branch is still not production-ready and must not be merged to main yet.
