@@ -768,3 +768,8 @@ POINT 5 — WEB APP MANIFEST STATIC VALIDATION — 2026-12-11
 - Confirmed index.html links the manifest and registers ./sw.js.
 - This validates PWA metadata and referenced icon paths only. Browser installability criteria, actual install prompt and Android launcher behavior remain unverified on a real device.
 - Point 5 provisional progress: 85%. Remaining: real Chrome/Android install and update; cold offline launch and visual rendering; real network transition and LanguageTool queue sync; verify local learner data persists across actual app reload and service-worker replacement.
+
+POINT 5 — FULL COURSE DATA RUNTIME LOAD CHECK — 2026-12-11
+- Executed course-data1.js through course-data16.js sequentially in a V8 runtime with the expected window.OEA_MODULES array initialized. All sixteen scripts initialized successfully and populated 16 module objects with exactly eight lessons each (128 lessons total).
+- Confirmed index.html includes the 16 course-data scripts in numeric order before the main application script, with no async/defer attributes, preserving initialization order.
+- This verifies data-script initialization and loading order in a controlled JS runtime; it does not prove the browser's network/cache delivery on an Android device.
