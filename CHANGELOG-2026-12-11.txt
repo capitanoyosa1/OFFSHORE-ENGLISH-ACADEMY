@@ -119,3 +119,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Replaced repeated navigation model answers and expanded reading/quiz checks across all eight lessons.
 - Eight unique model reports; 40 unique comprehension questions; 24 unique lesson quiz questions.
 - Commits: 0737bcb3, b159bde7.
+
+2026-12-11 — MODULE 11 ASSESSMENT REPAIR
+- Expanded all eight PSV/offshore reading checks to five questions and replaced boilerplate lesson quizzes.
+- 40 unique comprehension questions; 24 unique quiz questions.
+- Commits: 06bf0287, c7db0dae.
