@@ -185,14 +185,14 @@ async function flushPendingReviews(){
     const response=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
     if(!response.ok)throw new Error('Review service unavailable');
     const data=await response.json();
+    const latestForItem=pendingReviews();
+    const isStillCurrent=latestForItem.some(current=>current.key===item.key&&current.type===item.type&&current.created===item.created&&current.value===item.value);
+    if(!isStillCurrent)continue;
     if(!recordLanguageErrors(item.key,item.type,data.matches||[],item.created))throw new Error('Could not persist language error tracking');
     const issues=(data.matches||[]).slice(0,12).map(m=>({message:m.message,context:m.context?.text||'',replacements:(m.replacements||[]).slice(0,3).map(x=>x.value)}));
     const summary=issues.length?issues.map((x,i)=>`${i+1}. ${x.message}\\nText: ${x.context}\\nSuggestions: ${x.replacements.join(' / ')||'Review manually'}`).join('\\n\\n'):'No major grammar or spelling issues were detected.';
     const note=(item.type==='speaking'?'Speech transcript received and checked for language only. Pronunciation and operational accuracy are not certified.\\n\\n':'')+summary;
-    // Do not let an older network response certify a newer replacement submission.
-    const latestForItem=pendingReviews();
-    const isStillCurrent=latestForItem.some(current=>current.key===item.key&&current.type===item.type&&current.created===item.created&&current.value===item.value);
-    if(!isStillCurrent)continue;
+    // The response was confirmed current before touching the error tracker.
     if(!saveReview(item.key,item.type,item.value,'done',note))throw new Error('Could not persist the completed review locally');
     completed.push(item);
    }catch(error){/* Keep failed items pending for the next online retry. */}
