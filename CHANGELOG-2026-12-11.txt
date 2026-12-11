@@ -129,3 +129,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Rebuilt passenger and personnel-transfer dialogues, model announcements and tasks across all eight lessons.
 - Eight unique dialogues, model answers and tasks; 40 unique comprehension questions; 24 unique lesson quiz questions.
 - Commits: 242ea4a5, 2ad7e0db.
+
+2026-12-11 — MODULE 13 CONTENT REPAIR
+- Rebuilt inspection and safety dialogues, model reports, tasks and writing practice across all eight lessons.
+- Eight unique dialogues, model reports and tasks; 40 unique comprehension questions; 24 unique lesson quiz questions.
+- Commits: 787ac82b, 483ce493.
