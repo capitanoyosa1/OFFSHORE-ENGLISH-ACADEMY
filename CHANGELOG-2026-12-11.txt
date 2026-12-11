@@ -54,3 +54,12 @@ GRAMMAR DEPTH UPDATE — 2026-12-11
 - Removed Markdown emphasis markers so the text renders cleanly in the app's tap-to-translate/audio presentation.
 - Service worker cache key: oea-course-v4-audit-repair-20261211h.
 - Latest static audit recorded in V4-AUDIT-CHECKPOINT-2026-12-11.txt. Full device, audio, image, SMCP and offline regression remains pending; do not merge to production.
+
+
+SMCP TARGETED CONTENT CORRECTIONS — 2026-12-11
+- Watch handover now teaches the SMCP handover exchange “You have the watch now” / “I have the watch now”.
+- Port approach now practises standard helm/engine orders and exact read-back.
+- Emergency reports vocabulary was replaced with report-specific terminology and aligned reading/assessments.
+- Urgent radio lessons now distinguish MAYDAY, PAN-PAN and SECURITE and practise Say again, Mistake/Correction, phonetic spelling, No information and Stand by.
+- Latest cache key: oea-course-v4-audit-repair-20261211i.
+- See the checkpoint for audit counts and outstanding manual/device regression tasks.
