@@ -282,3 +282,9 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-12 — POINT 7 SECTION 11: RANDOMIZED ANSWER OPTIONS PER ATTEMPT
 - Reconciled tracking: checkpoint had later 40–41% entries while changelog and visible session recorded Sections 9–10 at 54%; kept 54% as baseline.
 - Added a fresh random seed per comprehensive exam attempt. Simulated 30 seeds: 12 distinct option orders; correct answer index stayed accurate in every case. Cache key aligned at oea-course-v4-audit-repair-20261211at. Source-level simulation only. Section 11 complete; point 7 advanced 54% → 56%. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 12: GLOBAL EXAM WRITING PROMPT DEDUPLICATION
+- Replaced 297 repeated comprehensive-exam writing prompt entries across Modules 08–16 with lesson-specific prompts. Corrected a repeated first prompt in Module 10 Lessons 1–7 as well.
+- Re-audited 640 writing prompts: zero exact duplicates within either 8-module half or across all 16 modules. Re-audited 768 comprehensive dialogue turns: zero duplicates within either half and no cross-half possible match.
+- Updated course-data8.js–course-data16.js; Service Worker and README cache aligned at oea-course-v4-audit-repair-20261211ax. Static data audit only; human quality review and device testing remain separate. Section 12 complete; point 7 advanced 56% → 59%. Production main/Pages untouched; no final ZIP generated.
