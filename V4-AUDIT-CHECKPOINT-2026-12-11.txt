@@ -444,3 +444,11 @@ DETAILED CONTENT REPAIR — MODULE 13 (INSPECTIONS AND SAFETY) — 2026-12-11
 - Static checks: 40 unique comprehension questions, 24 unique quiz questions and exam reading bank aligned.
 - Commits: 787ac82b897e477287b3690fee9ae175a1df5680; 483ce493f695c979caa006e92285bdf459702187.
 - Continue Module 14. No production main or GitHub Pages changes.
+
+DETAILED CONTENT REPAIR — MODULE 14 (EVERYDAY CONVERSATION ON BOARD) — 2026-12-11
+- Rewrote all eight everyday conversation dialogues, tasks, model answers and writing tasks for mess-room conversation, daily routines, meetings, requests/offers, visitor small talk, explaining a workday, accent clarification and natural spoken updates.
+- Replaced the shared generic dialogue/model-answer pattern: 8 unique dialogues, 48 unique dialogue lines, 8 unique model answers and 8 unique tasks.
+- Added two reading-based comprehension questions per lesson, synchronized the exam reading bank and replaced boilerplate quizzes.
+- Static checks: 40 unique comprehension questions, 24 unique quiz questions and exam reading bank aligned.
+- Commits: b6375a191de77dbd40f98becd0120841d575e1fb; fb1c41aed7fbc22c36c2f0d761581a13c0afed47.
+- Continue Module 15. No production main or GitHub Pages changes.
