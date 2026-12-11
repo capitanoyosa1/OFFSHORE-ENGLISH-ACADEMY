@@ -86,7 +86,7 @@ function rankState(){
  const points=Math.max(0,Number(stats().points)||0);
  const unlockedCount=Math.min(rankLevels.length,Math.floor(points/RANK_POINTS));
  const currentIndex=Math.max(0,unlockedCount-1);
- const current=rankLevels[currentIndex];
+ const current=unlockedCount===0?'Candidate · Unranked':rankLevels[currentIndex];
  const next=rankLevels[unlockedCount]||null;
  const progress=unlockedCount>=rankLevels.length?100:Math.min(100,(points-unlockedCount*RANK_POINTS)/RANK_POINTS*100);
  return {points,unlockedCount,current,next,progress};
@@ -227,8 +227,9 @@ function installCompletionMessage(){
  const gate=$('#reviewGate');
  if(gate)gate.textContent='Complete the lesson practice and online writing and speaking reviews. Then pass the comprehensive exam with at least 85% on its objective questions before marking this lesson as completed.';
 }
+function installRankObserver(){const el=$('#points');if(!el||el.dataset.oeaRankObserver==='1')return;el.dataset.oeaRankObserver='1';new MutationObserver(()=>updateRank()).observe(el,{childList:true,characterData:true,subtree:true});}
 function checkAndRefresh(){
- addCSS();renderShip();awardParts();addAssistant();updateAssistant();installModuleLocks();installLessonLock();installTranslationParagraphs();installExamExit();installCompletionMessage();
+ addCSS();renderShip();awardParts();addAssistant();updateAssistant();installModuleLocks();installLessonLock();installTranslationParagraphs();installExamExit();installCompletionMessage();installRankObserver();
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('#oeaExitExam')){exitExam();return;}
