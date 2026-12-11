@@ -622,7 +622,7 @@ document.head.appendChild(oeaFullBubbleStyle);
   function readExamResult(key) {
     if (!key) return null;
     try {
-      return JSON.parse(localStorage.getItem(`oea_exam_${key}`) || "null");
+      return JSON.parse(localStorage.getItem(`oea_exam_v2_${key}`) || "null");
     } catch (_) {
       return null;
     }
@@ -648,7 +648,7 @@ document.head.appendChild(oeaFullBubbleStyle);
     };
 
     try {
-      localStorage.setItem(`oea_exam_${key}`, JSON.stringify(updated));
+      localStorage.setItem(`oea_exam_v2_${key}`, JSON.stringify(updated));
     } catch (_) {
       return null;
     }
