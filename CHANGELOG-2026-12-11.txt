@@ -199,3 +199,9 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Verified the active exam-exit button is injected by oea-update.js after #examContent receives exam questions; a delegated click handler routes it to exitExam().
 - Verified confirmation, clearing of unfinished attempt DOM/currentExamData, return to Vocabulary and restoration of lesson controls. The exit handler does not clear persistent exam scores, section scores, reviews, completed lessons, points or ship parts.
 - This was a source-level integration check, not a real browser/device click test. Point 7 advanced provisionally 22% → 24%. Points 5 and 6 remain 100% for source/integration audit; Android/Chrome acceptance tests remain outstanding. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-11 — POINT 7 COMPREHENSIVE EXAM TRANSLATION ISOLATION
+- Verified exam question text/options, dialogue prompts and writing prompts render as escaped plain text, without tap-to-translate word targets; explicit audio playback remains available.
+- Verified listening-test prompt audio uses term-audio mode and sw.js / README.txt cache keys match at oea-course-v4-audit-repair-20261211ah.
+- Static source check only; Android/Chrome UI acceptance remains pending. Point 7 advanced provisionally 24% → 26%. Points 5 and 6 remain 100% source/integration audit; production main/Pages untouched; no final ZIP generated.
