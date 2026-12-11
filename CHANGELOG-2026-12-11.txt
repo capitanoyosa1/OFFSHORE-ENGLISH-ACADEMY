@@ -104,3 +104,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Rebuilt maritime-emergency dialogues and reports; aligned all eight lessons to approved procedures and Master's authority.
 - Eight unique dialogues/model reports/tasks; 40 unique comprehension questions; 24 unique quiz questions.
 - Commits: 370e6133, 935079a4, 6e539fe9.
+
+2026-12-11 — MODULE 08 CONTENT REPAIR
+- Rebuilt deck-operation dialogues, model reports, tasks and writing practice across all eight lessons.
+- Eight unique dialogues, model answers and tasks; 40 unique comprehension questions; 24 unique lesson quiz questions.
+- Commits: 9e1e9443, b10e2ed4.
