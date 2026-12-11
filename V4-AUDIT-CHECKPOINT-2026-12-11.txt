@@ -938,3 +938,12 @@ POINT 7 — CROSS-FEATURE PERSISTENCE INTEGRATION — 2026-12-11 23:12 UTC
 - Verified source checks for each of the newly hardened persistence branches. The integration audit now advances provisionally from 5% to 8%.
 - Remaining integration scope includes runtime end-to-end lesson flow, state transitions after reload/update, exam/section score interactions, audio/microphone behavior, visual layout, and the device-only tests in Points 5 and 6.
 - Current progress: Point 5 88%; Point 6 98%; Point 7 8%. Production branch and Pages remain untouched; no final ZIP generated.
+
+POINT 7 — OFFLINE COMPREHENSIVE EXAM ↔ PENDING REVIEWS ↔ COMPLETION GATE — 2026-12-11 23:13 UTC
+- Traced the complete offline exam path. Found that the exam score was not stored in the offline submission branch. Pending writing/speaking reviews could later sync successfully, but the completion gate would remain blocked because no objective exam score existed.
+- Fixed index.html: offline exam submission now persists the objective score with a pendingReview marker, independently queues both writing and speaking answers, and reports success only when all three local writes succeed. If the score write fails but both answers are queued, the UI explicitly tells the learner to resubmit online; it does not imply the exam can unlock.
+- Confirmed flushPendingReviews() saves successful writing/speaking review statuses, removes only matching completed queue items, and calls refreshReviewGate() after synchronization. Thus a previously saved objective score can be combined with completed reviews after connectivity returns.
+- Commit index.html: b617083ca8dc6505bf0b83e02692456ac6206432.
+- Bumped Service Worker cache from ...u to oea-course-v4-audit-repair-20261211v and updated README.txt. Commits: sw.js 30794e7ab74d7bbfda096bcacb6c2c2d9f1e73df; README.txt 80d0acd9649d580822243bd750909c30f4eadf69.
+- Re-fetched index.html, sw.js, README.txt and checkpoint. Five integration checks passed: objective score saved offline; pending flag stored; both written/speaking queue writes checked; success requires both queue writes plus score persistence; review sync refreshes completion gate. Cache keys match exactly ...v.
+- Point 7 advances provisionally from 8% to 10%. Point 5 remains 88%; Point 6 remains 98%. No Android/browser runtime tests claimed. Production branch and GitHub Pages remain untouched; no final ZIP generated.
