@@ -579,3 +579,12 @@ PUNTO 7 — VALIDACIÓN ESTRUCTURAL CRUZADA DE LOS 128 EXÁMENES (2026-12-11)
 - Recuento estructural: 1,920 preguntas objetivas disponibles para el examen integral (vocabulario + gramática + lectura); 3,328 preguntas generadas para los cinco tests por sección. Ninguna lección tuvo menos de tres significados de vocabulario distintos para construir distractores.
 - Estado: prueba estructural de datos superada; todavía no equivale a interacción real de interfaz, revisión de contenido humano ni ejecución Android.
 - Se actualiza Punto 7 de 15% a 30%; promedio estimado de los siete puntos: 74.3% (100, 100, 100, 55, 50, 90, 30).
+
+
+PUNTO 7 — VALIDACIÓN DE RESPUESTAS, OPCIONES Y CAMPOS DE CONTENIDO (2026-12-11)
+- Nueva revisión de los 16 archivos de curso: 128 lecciones, 640 preguntas de gramática y 640 preguntas de lectura.
+- Todos los índices de respuesta correcta están dentro del rango de opciones; no se encontraron preguntas sin enunciado ni con menos de dos opciones en esos bancos.
+- Se verificaron todos los vocablos: los campos inglés, español y ejemplo están presentes. Todos los diálogos tienen estructura de interlocutor + intervención. Todas las lecciones tienen turnos de diálogo y prompts de escritura. Todos los quizzes de lección tienen preguntas, opciones y clave válida.
+- Resultado: cero anomalías estructurales en estas categorías. Esto no certifica la exactitud pedagógica de cada respuesta ni el comportamiento visual en navegador.
+- Punto 7 actualizado de 30% a 40%.
+- Corrección aritmética del promedio: la tabla anterior (100,100,100,55,50,90,30) suma 525, por lo que su promedio correcto era 75.0%, no 74.3%. La tabla actual (100,100,100,55,50,90,40) suma 535; promedio correcto 76.4%.
