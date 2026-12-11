@@ -55,7 +55,7 @@
   }
   function makeGrammar(c){
     const source=(c.exam&&c.exam.grammar_questions)||[];
-    return source.slice(0,6).map(q=>{
+    return source.slice(0,5).map(q=>{
       const options=q.opts||q.options||[];
       const correctIndex=Number.isInteger(q.a)?q.a:options.findIndex(x=>x===q.answer);
       const correct=options[correctIndex];
