@@ -570,3 +570,12 @@ ESTADO CONSOLIDADO DE AUDITORÍA — CHECKPOINT (2026-12-11, última actualizaci
 - Promedio aritmético estimado: 72.1%. Los porcentajes son avance de auditoría, no porcentaje de funcionamiento certificado; los puntos 4–6 mantienen pruebas físicas pendientes.
 - Última verificación de archivos: index.html blob adc72810cc059ee9df2ba7ab5eb87bf03d1fc90a; oea-update.js blob 1d2b6f5d20782513b104cf708e2bd78b54f2e6e2; assessment-engine.js blob 04fb1b24112f3cefad65aef934f962b4182633d3; checkpoint previo blob 6a206642eabd88817abd2e5f1af4358ef867d61a.
 - Rama única de auditoría: v4-audit-repair-2026-12-11. No modificar main ni publicar GitHub Pages antes del cierre y revisión final.
+
+
+PUNTO 7 — VALIDACIÓN ESTRUCTURAL CRUZADA DE LOS 128 EXÁMENES (2026-12-11)
+- Se cargaron en un entorno de prueba aislado los 16 archivos course-data1.js a course-data16.js, proporcionando un objeto window simulado; los 16 ejecutaron y cada uno registró exactamente un módulo con 8 lecciones.
+- Resultado total: 16 módulos, 128 lecciones. No faltan vocabulary, grammar_questions, reading_questions, dialogue_turns ni writing_prompts en ninguna lección.
+- Se comprobaron las preguntas de gramática y lectura: cada pregunta contiene opciones y una respuesta correcta identificable mediante índice `a` o respuesta coincidente. La evaluación exhaustiva no reportó preguntas sin clave de respuesta.
+- Recuento estructural: 1,920 preguntas objetivas disponibles para el examen integral (vocabulario + gramática + lectura); 3,328 preguntas generadas para los cinco tests por sección. Ninguna lección tuvo menos de tres significados de vocabulario distintos para construir distractores.
+- Estado: prueba estructural de datos superada; todavía no equivale a interacción real de interfaz, revisión de contenido humano ni ejecución Android.
+- Se actualiza Punto 7 de 15% a 30%; promedio estimado de los siete puntos: 74.3% (100, 100, 100, 55, 50, 90, 30).
