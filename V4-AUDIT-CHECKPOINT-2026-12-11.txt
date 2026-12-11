@@ -729,3 +729,9 @@ POINT 5 — SERVICE WORKER CONTROLLED INSTALL/OFFLINE SIMULATION — 2026-12-11
 - Missing offline asset simulation passed: when a non-cached same-origin resource was requested offline, the handler returned the intended 503 response.
 - These are controlled code-path simulations, not a real Chrome/Android Service Worker, browser cache, PWA installation, storage quota or device test.
 - Point 5 provisional progress raised to 75%. Remaining: real Android/browser installation and update, actual cold offline launch and rendering, live LanguageTool queue sync across disconnect/reconnect/failure, and progress/review/translation persistence across reload and update.
+
+POINT 5 — OFFLINE REVIEW QUEUE CONTROLLED LOGIC TESTS — 2026-12-11
+- Isolated the actual pending-review functions from the latest index.html and executed them in a controlled V8 harness with mock localStorage, navigator, fetch, document and timers.
+- Passed scenarios: successful review changes status to done and removes the queued item; failed network request preserves the item and pending status; malformed JSON is safely normalized to an empty queue; a stale response cannot overwrite a newer replacement submission; a distinct new task arriving during an active sync remains queued and schedules one follow-up pass; a failed original item does not cause an immediate retry loop.
+- All checks used the current source code and controlled mocks. They do not test real LanguageTool responses, browser storage quota, actual network interruption timing, or Android.
+- Point 5 provisional progress raised to 80%. Remaining: actual Chrome/Android PWA installation/update and cold offline launch; live writing/speaking queue sync over real network transitions; verify progress/reviews/translations persist after reload and service-worker update.
