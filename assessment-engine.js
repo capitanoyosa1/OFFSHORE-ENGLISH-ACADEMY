@@ -33,30 +33,51 @@
     const words=c.vocabulary||[];return words.map((w,i)=>({q:`What is the Spanish meaning of “${w.en}”?`,options:stableOptions(w.es,words.map(x=>x.es)),why:`“${w.en}” means “${w.es}”.`}));
   }
   function makeDialogue(c){
-    const lines=c.dialogue||[],speakers=[...new Set(lines.map(x=>x[0]))];
-    return lines.slice(0,Math.min(4,lines.length)).map(line=>({q:`Who says: “${line[1]}”`,options:stableOptions(line[0],speakers),why:`This line belongs to ${line[0]}.`}));
+    const lines=c.dialogue||[];
+    return lines.slice(0,6).map(line=>({
+      q:`Who says: “${line[1]}”`,
+      options:stableOptions(line[0],[...new Set(lines.map(x=>x[0]))]),
+      why:`This line belongs to ${line[0]}. Listen for the speaker and the operational role.`
+    }));
   }
   function makeReading(c){
-    const text=String(c.reading||'');const sentences=text.split(/(?<=[.!?])\s+/).filter(x=>x.length>35);
-    const questions=[];
-    if(sentences[0])questions.push({q:`True or false: ${sentences[0]}`,options:stableOptions('True',['False']),why:'This statement is taken directly from the reading passage.'});
-    const lower=text.toLowerCase();
-    if(lower.includes('instead of guessing'))questions.push({q:'True or false: If information is uncertain, the officer should guess to keep the operation moving.',options:stableOptions('False',['True']),why:'The passage says to report uncertainty instead of guessing.'});
-    else if(lower.includes('brief'))questions.push({q:'True or false: The passage recommends communication that is brief, factual and professional.',options:stableOptions('True',['False']),why:'The reading emphasizes brief, factual and professional communication.'});
-    if(lower.includes('sms'))questions.push({q:'True or false: Actions must follow the vessel SMS, the Master’s orders and company procedures.',options:[{v:'True',correct:true},{v:'False',correct:false}],why:'This requirement is stated in the reading passage.'});
-    return questions.slice(0,3);
+    const source=[...(c.comprehension||[]),...((c.exam&&c.exam.reading_questions)||[])];
+    return source.slice(0,6).map(q=>{
+      const options=q.opts||q.options||[];
+      const correctIndex=Number.isInteger(q.a)?q.a:options.findIndex(x=>x===q.answer);
+      const correct=options[correctIndex];
+      return {
+        q:q.q,
+        options:stableOptions(correct,options.filter((_,i)=>i!==correctIndex)),
+        why:q.why||'Use evidence from the reading passage.'
+      };
+    }).filter(q=>q.q&&q.options.some(x=>x.correct));
   }
   function makeGrammar(c){
-    const explanation=String(c.grammar?.explain||'');
-    const pieces=explanation.split(/(?<=[.!?])\s+/).filter(x=>x.length>20);
-    if(!pieces.length)return [];
-    const correct=pieces[0].replace(/[“”]/g,'"');
-    const pool=[correct,...(c.grammar.examples||[]).slice(0,3)];
-    return [{q:'Which statement is part of the grammar rule explained in this lesson?',options:stableOptions(correct,pool),why:correct}];
+    const source=[...((c.exam&&c.exam.grammar_questions)||[]),...(c.quiz||[])];
+    return source.slice(0,6).map(q=>{
+      const options=q.opts||q.options||[];
+      const correctIndex=Number.isInteger(q.a)?q.a:options.findIndex(x=>x===q.answer);
+      const correct=options[correctIndex];
+      return {
+        q:q.q,
+        options:stableOptions(correct,options.filter((_,i)=>i!==correctIndex)),
+        why:q.why||'Review the grammar explanation and compare the sentence structures.'
+      };
+    }).filter(q=>q.q&&q.options.some(x=>x.correct));
+  }
+  function makeListening(c){
+    const words=c.vocabulary||[];
+    return words.slice(0,5).map((w,i)=>({
+      q:`Listen to the maritime term “${w.en}”. What does it mean?`,
+      options:stableOptions(w.es,words.filter((_,j)=>j!==i).map(x=>x.es)),
+      why:`“${w.en}” means “${w.es}”. Listen again and repeat the term.`
+    }));
   }
   window.renderOEASectionTests=function(mi,li){
     const lesson=window.OEA_MODULES?.[mi]?.lessons?.[li];if(!lesson)return;const c=lesson.content||{};const key=`m${mi+1}_l${lesson.id}`;
     renderQuiz($('#c-vocab'),'vocabTest','Vocabulary',makeVocabulary(c),key);
+    renderQuiz($('#c-vocab'),'listeningTest','Listening',makeListening(c),key);
     renderQuiz($('#c-dialogue'),'dialogueTest','Dialogue',makeDialogue(c),key);
     renderQuiz($('#c-reading'),'readingTest','Reading',makeReading(c),key);
     renderQuiz($('#c-grammar'),'grammarTest','Grammar',makeGrammar(c),key);

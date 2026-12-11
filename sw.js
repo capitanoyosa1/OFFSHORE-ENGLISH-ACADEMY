@@ -1,8 +1,8 @@
 /* OFFSHORE ENGLISH ACADEMY — Service Worker
-   Cache v29: consolidated audit + corrected exam question wording + 85% exam approval.
+   Cache V4 audit repair: expanded section assessments, listening checks and current course assets.
    Does not access or clear localStorage (progress, points, reviews or translations). */
 
-const CACHE = "oea-course-v29-full-audit";
+const CACHE = "oea-course-v4-audit-repair-20261211";
 
 const MODULES = Array.from({ length: 16 }, (_, i) => "./course-data" + (i + 1) + ".js");
 const CORE = [
