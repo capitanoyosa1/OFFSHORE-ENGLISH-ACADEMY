@@ -1046,3 +1046,9 @@ POINT 7 — COMPREHENSIVE EXAM TRANSLATION ISOLATION — 2026-12-11 23:29 UTC
 - Verified sw.js and README.txt both carry the current cache key oea-course-v4-audit-repair-20261211ah after the latest exam-translation change. The branch remains isolated from main/Pages.
 - Source-level checks only; visual/interactive confirmation in Chrome Android remains outstanding.
 - Point 7 advances provisionally from 24% to 26%. Points 5 and 6 remain 100% for source/integration audit only; device acceptance tests remain pending. No final ZIP generated.
+
+POINT 7 — README / ACTIVE ASSESSMENT SPECIFICATION ALIGNMENT — 2026-12-11 23:32 UTC
+- Found stale README claims that the active dialogue test was speaker identification and that the reading section contained only three questions. The implemented assessment engine now uses five audio-sequence dialogue questions and five reading questions per lesson.
+- Updated README course totals and assessment section descriptions to match the current implementation. Added the comprehensive-exam translation lock and exit/discard behavior to the documented assessment rules.
+- Documentation update commit: 36c43d623f3010246589e83dfff6d5a95de89f4b. No runtime files changed; Service Worker cache remains oea-course-v4-audit-repair-20261211ah.
+- Point 7 advances provisionally from 26% to 27%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
