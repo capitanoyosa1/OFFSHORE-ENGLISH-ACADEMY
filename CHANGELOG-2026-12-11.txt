@@ -216,3 +216,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-11 — POINT 7 SECTION-TEST RENDERING / STORAGE KEY ALIGNMENT
 - Verified module data load order, lesson render invocation, all five section test IDs, and exact match between assessment-engine.js write keys and index.html gate read keys in oea_section_tests_v2.
 - Confirmed invalid score writes cannot count as passing results. Source-level check only; browser/device localStorage acceptance remains pending. Point 7 advanced provisionally 30% → 32%. Cache key remains aligned at oea-course-v4-audit-repair-20261211aj. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-11 — POINT 7 WRITING/SPEAKING REVIEW QUEUE INTEGRATION
+- Verified review key/type consistency across save, queue, sync and completion gate. A review passes only when marked done with no newer pending replacement.
+- Verified stale in-flight network responses cannot certify or delete a newer queued submission; failed items remain pending. Source-level concurrency/persistence check only; real network/device tests remain pending. Point 7 advanced provisionally 32% → 34%. Cache key remains oea-course-v4-audit-repair-20261211aj. Production main/Pages untouched; no final ZIP generated.
