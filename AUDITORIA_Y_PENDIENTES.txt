@@ -110,3 +110,10 @@ PENDIENTE:
 - Se incorporaron diálogos de ocho intervenciones, lecturas contextualizadas, frases de radio, práctica y preguntas específicas por lección.
 - Verificación estática: 40 términos, 32 frases, 40 preguntas de comprensión y 40 preguntas de quiz sin duplicados literales dentro del módulo.
 - Pendiente: revisión técnica final y pruebas en navegador/Android; continuar módulos 04–16.
+
+
+11 DEC 2026 — REESCRITURA PEDAGÓGICA MÓDULO 04
+- Se reescribieron las ocho lecciones de Workshops and Technicians con vocabulario técnico específico de recepción de técnicos, reparación, pruebas, hidráulica, repuestos, aislamiento, ensayos y cierre de mantenimiento.
+- Cada lección tiene diálogos, lectura aplicada, ejemplos gramaticales y cinco preguntas de comprensión y quiz; los bancos de examen también tienen cinco preguntas por sección.
+- Verificación estática: 40 términos, 32 frases, 40 preguntas de comprensión y 40 preguntas de quiz sin duplicados literales; sin errores estructurales detectados.
+- Pendiente: revisión técnica final y pruebas en navegador/Android; continuar módulos 05–16.
