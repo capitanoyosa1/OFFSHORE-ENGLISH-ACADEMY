@@ -1,0 +1,57 @@
+OFFSHORE ENGLISH ACADEMY — V4 AUDIT CHECKPOINT
+Date: 2026-12-11 (UTC)
+Working branch: v4-audit-repair-2026-12-11
+Repository: https://github.com/capitanoyosa1/OFFSHORE-ENGLISH-ACADEMY
+Production main / GitHub Pages: DO NOT MODIFY OR MERGE.
+Test repository: OFFSHORE-ENGLISH-ACADEMY-TEST exists; it is not yet a verified deployed test copy.
+
+PURPOSE
+Preserve all findings and work so a future session resumes here without restarting or asking the user to repeat approved requirements.
+
+USER INSTRUCTION
+Save every audit finding and every correction as work progresses. Resume from this checkpoint and continue until the complete audit is fixed, tested, and only then prepare final ZIP/test deployment.
+
+CURRENT BRANCH STATE
+- Base branch was V29 commit 82acfe092efc867113e3fa846b1df7940c21d249.
+- V4 branch includes prior assessment-engine.js/index.html/sw.js repair: five section tests (vocabulary, listening, dialogue, reading, grammar), threshold >=80% per section, writing and speaking review gates; lesson completion must not happen just by opening a lesson.
+- Syntax checks previously passed for assessment-engine.js, sw.js and inline index.html scripts.
+- 16 module files exist, 8 lessons each (128 lessons).
+- Modules 1–12: first-pass content rewrite committed to this branch. Replaced repeated vocabulary in lessons 5–8 with new lesson-specific vocabulary, rewrote example sentences, four phrases per lesson, reading passages, and grammar integrated examples where present. Lesson 8 vocabulary was replaced with additional topic-related terminology.
+- Modules 13–16: existing lessons 5–8 contain distinct vocabulary rather than the exact lesson 1–4 repeats; their phrase and reading contents were distinct by lesson in the spot-check. They have NOT yet had the same comprehensive quality rewrite as modules 1–12.
+- Latest observed branch head at checkpoint: 57131a967b409e926f65d9a515a0dc5a0e878c01 (verify branch head before next changes).
+
+IMPORTANT QUALITY CAVEAT
+The rewrite applied to modules 1–12 is a first-pass deduplication and template rewrite, NOT final pedagogical approval. Phrases/readings have structurally similar templates, some vocabulary-to-phrase collocations may be unnatural (e.g. “check for [term]”), and Spanish phrase translations are generic. Continue with a detailed maritime-English/SMCP review: natural operational phraseology, accurate Spanish equivalents, correct technical context, grammar explanations and practice, realistic dialogues, non-repeated examples and questions. Do not call the course complete yet.
+
+AUDIT FINDINGS TO CONTINUE
+1. Initial audit found repeated vocabulary: lessons 5–8 repeated lessons 1–4 within modules 1–12 (64 lessons). First-pass replacement has now been committed for modules 1–12. Re-audit for duplicates across all 128 lessons and across module glossary + lesson vocab.
+2. Many phrase sets and sentence examples were repeated boilerplate. Modules 1–12 have first-pass rewritten phrases/readings/examples; review naturalness, correctness, uniqueness and SMCP alignment. Audit modules 13–16 and all remaining phrase/dialogue/grammar examples.
+3. Reading passages had repeated boilerplate; module 1–12 first-pass rewrite done, but validate substantive usefulness and uniqueness. Check modules 13–16.
+4. Glossary duplicate terms were found in earlier audit (4 repeated terms in modules 1–8; 3 in modules 9–16). Re-audit the complete glossary and all lesson terms; avoid duplicate concepts as well as exact string duplicates.
+5. Images are incomplete: audit module/lesson/term image mappings and ensure image matches the exact maritime term; do not fabricate URLs or assume assets exist.
+6. Instructor/audio behavior not fully tested end-to-end. Verify speaker buttons (including icon-only buttons), audio state, instructor speech bubble show/hide/STOP, term playback shows term image rather than instructor, and speaking microphone online behavior.
+7. Android/offline behavior not fully tested. Verify PWA install, service-worker cache, all 16 course-data files, offline access and pending review behavior.
+8. Cover remains static; requested realistic looping moving ship/waves video. Pending.
+9. Previously reported V29 UI issues still require verification: underlined individual English word translation; readable bordered general translation; final exam exit clears answers and returns to lessons; manual lesson completion only; improve yellow cover text contrast.
+10. Confirm assessment engine score validity, reset behavior, no answer leakage/cheating in final exam, progress unlocks only after genuine mastery, ranks/ship-piece achievements do not overshadow learning.
+
+REQUIRED USER SPECIFICATION (already approved; do not ask again)
+- 16 modules / 128 lessons, ~6 months, progressive sequential unlocking.
+- Deep lessons, technical offshore maritime English + applied grammar; explain, demonstrate, guided practice, review and section assessments.
+- SMCP manual is an important reference for standardized maritime phraseology.
+- English-first interface; optional Spanish help/translation per section.
+- Dual instructor: teacher in lessons, demanding captain in simulations; track frequent errors and retest weak areas.
+- Audio for relevant text; mic speaking online; offline pending reviews.
+- Real varied matching images for modules, lessons and maritime terms.
+- Ship assembled part-by-part as modules are completed; deck and DP rank progressions.
+- Saudi Arabia Master interview preparation.
+- User has 25 years maritime experience, Chief Officer / sometimes Master on Tidewater PSV and fast passenger/cargo vessels; wants functional spoken English and confidence, not seamanship lessons.
+- Final deliverable should be one complete verified ZIP only after full audit, plus isolated test copy. Do not alter production main.
+
+NEXT ACTIONS
+A. Verify branch head and inspect commit history to confirm every module edit persisted.
+B. Re-audit exact and semantic duplicate vocabulary across all 16 modules, including glossary.
+C. Review and improve modules 1–16 lesson-by-lesson; avoid broad mechanical substitutions as final content.
+D. Review assessment engine/index/service worker/UI/audio/images/offline end-to-end.
+E. Update this checkpoint after each meaningful batch with commit hashes, findings, tests and unresolved issues.
+F. Only after full validation, mirror to OFFSHORE-ENGLISH-ACADEMY-TEST, verify test Pages, generate ZIP and validate ZIP contents. Keep production main untouched.
