@@ -40,7 +40,7 @@
     const style = document.createElement('style');
     style.id = 'oeaSceneDisplayRules';
     style.textContent = `
-      #oeaSpeakingBubble img{display:block!important;width:118px!important;height:82px!important;max-width:42%!important;max-height:110px!important;min-width:100px!important;min-height:0!important;flex:0 0 118px!important;object-fit:cover!important;object-position:center!important;background:#102d43!important;border-radius:8px!important;animation:none!important}
+      #oeaSpeakingBubble img{display:block!important;width:118px!important;height:82px!important;max-width:42%!important;max-height:110px!important;min-width:100px!important;min-height:0!important;flex:0 0 118px!important;object-fit:contain!important;object-position:center bottom!important;background:#102d43!important;border-radius:8px!important;animation:oeaTalk .55s ease-in-out infinite alternate!important}\n      #oeaSpeakingBubble.term-mode img{object-fit:cover!important;object-position:center!important;animation:none!important}
       @media(max-width:600px){#oeaSpeakingBubble img{max-width:98%!important;max-height:62vh!important}#oeaSpeakingBubble{padding:10px!important;gap:10px!important}}
     `;
     document.head.appendChild(style);
