@@ -30,7 +30,7 @@ Each section requires at least 80%. Missed questions are tracked locally as weak
 AUDIO AND INSTRUCTOR
 - English text-to-speech is available for lesson text and phrases.
 - STOP cancels playback and hides the speaking bubble.
-- The virtual instructor changes pose during normal phrase playback.
+- A full-body instructor panel remains visible in lesson view; normal phrase playback changes pose and opens the speaking bubble.
 - Vocabulary-term playback hides the instructor portrait and shows a topic-matched maritime scene. This is category-level imagery, not a unique photograph for every term.
 - Microphone recognition requires a supported browser, permission and internet connection.
 
