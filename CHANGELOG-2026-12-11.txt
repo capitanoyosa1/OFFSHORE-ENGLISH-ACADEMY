@@ -89,3 +89,8 @@ V4 GLOBAL AUDIT UPDATE — 2026-12-11
 - Rebuilt technician/maintenance communication and assessments across all eight lessons.
 - Eight distinct dialogues, model answers and tasks; 40 unique comprehension questions; 24 lesson quiz questions; exam reading bank synchronized.
 - Commit: 744d70990fd0f58fa83b3dc0ca19548696570ec2.
+
+2026-12-11 — MODULE 05 CONTENT REPAIR
+- Rebuilt ship-to-shore communications and assessments across all eight lessons.
+- Eight distinct dialogues, model answers and tasks; 40 unique comprehension questions; 24 lesson quiz questions; exam reading bank synchronized.
+- Commit: 4dc384e1727d50093926deea8d7882ca4bbba10d.
