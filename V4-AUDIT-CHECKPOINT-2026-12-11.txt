@@ -1256,3 +1256,12 @@ POINT 7 — STABLE LANGUAGE ERROR CATEGORIES — 2026-12-11 23:50 UTC
 - Commits: index stable rule grouping e97922da13fca6d8f56ad60bad5fa3d0fa1603d2; Service Worker cache a373347a584fd5f4edfec7b18ca367c6401d6bf0; README cache 96f973d7095752a2f23cbc6a67c460356092fdf6.
 - Current cache key: oea-course-v4-audit-repair-20261211au.
 - Point 7 advances provisionally from 42% to 43%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
+
+POINT 7 — VERSIONED QUESTION DENOMINATORS FOR SECTION AND FINAL EXAMS — 2026-12-11 23:52 UTC
+- Found stale-result risk after the assessment redesign: old Dialogue results could contain six questions and old Reading results three, while the current sections now contain five each. A previous perfect 6/6 or 3/3 could still satisfy a percentage-only 80% gate. Likewise, a corrupted/stale comprehensive result with a smaller denominator could satisfy 85%.
+- Updated scoreMeetsThreshold() to require the current denominator: exactly five questions for each section and exactly 15 objective questions for the comprehensive exam. The V29 evaluator rejects any comprehensive result whose total is not 15.
+- Updated assessment-engine writeScore() and the comprehensive best-score persistence logic to compare/retain a previous best only when its denominator matches the current version. An old 6/6 section score is replaced by the new five-question attempt instead of being preserved as a false pass.
+- Six executable cases passed: old 6/6 replaced by current 4/5; current 4/5 passes 80%; stale 6/6 rejected; 13/15 passes 85%; 5/5 cannot pass a 15-question exam; V29 rejects wrong comprehensive denominators.
+- Commits: index gate/score denominator 01f2d64a6347e6ae11c7c0f597f80e4eb0127c59; assessment engine 4e419d1f61bfe36cd9f7b727306da34f85bd2f6e; V29 evaluator 4b13f86c4a060b2a219f8a498774461649126874; README 6a04d12699650393b203bddde62ff0f968eb674c; SW cache 7439326e4c1675094b55189dfaafcb17fcd854de; README cache 7f1a4bcfe3dc20d79acafc7e72acc2f079f69dcf.
+- Current cache key: oea-course-v4-audit-repair-20261211av.
+- Point 7 advances provisionally from 43% to 44%. Points 5 and 6 remain 100% source/code audit complete; Android/Chrome acceptance remains external. Production main/Pages untouched; no final ZIP generated.
