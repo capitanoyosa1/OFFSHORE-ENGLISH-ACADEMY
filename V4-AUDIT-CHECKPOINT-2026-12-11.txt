@@ -1122,3 +1122,14 @@ POINT 7 — SECTION 1: RANKS, POINTS AND SHIP COMPONENT PERSISTENCE — 2026-12-
 - Verified ship reward refresh runs after the completion click and on app initialization/storage updates. Rank path remains 21 levels × 200 points = 4,200; 16 distinct module indexes represent the ship parts.
 - Source-level checks and deterministic logic review only; no actual device quota/full-storage test was run.
 - Section 1 complete. Point 7 advances from 34% to 36%. Cache key aligned at oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 2: SEQUENTIAL MODULE / LESSON UNLOCKS AND MANUAL COMPLETION GATE — 2026-12-11 23:42 UTC
+- Audited all 16 course-data files directly: every module contains exactly 8 lessons; total is 128 lessons, matching the progress denominator and sequential navigation model.
+- Verified moduleUnlocked() rejects non-integer/out-of-range indexes and permits a module only after every lesson in all prior modules is marked complete. lessonUnlocked() rejects invalid indexes, requires its module to be unlocked, and permits each lesson only after the immediately previous lesson is complete.
+- Verified the delegated [data-m] and [data-l] navigation handler rechecks these predicates before changing module/lesson state; visual disabled attributes are not the only protection. Module/lesson list renderers and oea-update.js lock wrappers also apply the same sequence.
+- Verified all data-show destinations are home/modules/lessons navigation only (no direct lesson destination); direct lesson selection goes through the guarded [data-l] handler.
+- Verified MARK LESSON AS COMPLETED is manual and confirmation-based; it requires five section tests at >=80%, completed writing and speaking reviews, and a comprehensive exam at >=85%. Pending/offline reviews cannot satisfy the gate. A second guard in oea-update.js blocks completion if the comprehensive exam pass record is absent/invalid.
+- Deterministic navigation boundary review: initially only Module 01 / Lesson 01 is available; after completing all 8 lessons in a module the next module opens; a later module remains locked; lesson n+1 remains locked until lesson n is complete; invalid/negative/fractional indexes are rejected.
+- Source-level and data-shape audit only; no Android/browser UI acceptance test claimed.
+- Section 2 complete. Point 7 advances from 36% to 38%. Current cache key remains oea-course-v4-audit-repair-20261211an. Production main/Pages untouched; no final ZIP generated.
