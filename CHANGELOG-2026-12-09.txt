@@ -100,3 +100,9 @@ V4 UPDATE — 11 DECEMBER 2026
 - Reescritura de las ocho lecciones de Workshops and Technicians, con lenguaje técnico de mantenimiento y coordinación con ingenieros y técnicos.
 - Evaluaciones específicas con cinco preguntas por lección; se eliminaron los duplicados literales dentro del módulo.
 - Caché del Service Worker actualizada para publicar los módulos 01–04 revisados.
+
+
+11 DEC 2026 — MÓDULO 05 REESCRITO
+- Reescritura de las ocho lecciones de Communication with Shore Personnel, con mensajes profesionales, referencias de compra, documentos logísticos y seguimiento de pendientes.
+- Preguntas de comprensión y quiz específicas por lección, sin duplicados literales.
+- Caché del Service Worker actualizada para publicar los módulos 01–05 revisados.
