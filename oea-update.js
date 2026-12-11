@@ -11,8 +11,8 @@ const scenes = {
   engine: ['assets/assistant-engine.png','assets/assistant-engine-thinking.png','assets/assistant-engine.png'],
   platform: ['assets/assistant-platform.png','assets/assistant-platform.png','assets/assistant-encouraging.png']
 };
-const getParts = () => { try { return JSON.parse(localStorage.getItem(PARTS_KEY)||'[]'); } catch(_) { return []; } };
-const setParts = a => localStorage.setItem(PARTS_KEY, JSON.stringify([...new Set(a)].sort((x,y)=>x-y)));
+const getParts = () => { try { const value=JSON.parse(localStorage.getItem(PARTS_KEY)||'[]'); return Array.isArray(value)?[...new Set(value.filter(x=>Number.isInteger(x)&&x>=0&&x<16))].sort((x,y)=>x-y):[]; } catch(_) { return []; } };
+const setParts = a => { try { const clean=Array.isArray(a)?[...new Set(a.filter(x=>Number.isInteger(x)&&x>=0&&x<16))].sort((x,y)=>x-y):[]; localStorage.setItem(PARTS_KEY,JSON.stringify(clean)); return true; } catch(_) { return false; } };
 const allLessonsDone = idx => {
   const d = typeof done === 'function' ? done() : {};
   const mod = COURSE_MODULES[idx];
