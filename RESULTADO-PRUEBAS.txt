@@ -1,38 +1,34 @@
-OFFSHORE ENGLISH ACADEMY — RESULTADO DE AUDITORÍA Y PRUEBAS
-Release: OEA-MASTER-AUDIT-2026-R2
-Fecha: 10 de diciembre de 2026
+OFFSHORE ENGLISH ACADEMY — RESULTADO DE PRUEBAS ESTÁTICAS
+Fecha: 11 de diciembre de 2026
+Rama: v4-audit-repair-2026-12-11
+Estado: comprobaciones estáticas parciales; NO equivale a una prueba integral.
 
-PRUEBAS AUTOMÁTICAS SUPERADAS
-- 20 archivos JavaScript externos: node --check sin errores.
-- 2 bloques JavaScript inline de index.html: node --check sin errores.
-- HTML: 32 identificadores revisados, sin IDs duplicados.
-- Referencias locales src/href de HTML: 0 archivos ausentes.
-- 44 rutas de caché del Service Worker (34 CORE + 10 opcionales): 0 archivos ausentes.
-- manifest.webmanifest: JSON válido.
-- Service Worker: identificador de caché v28 presente.
-- Service Worker: no contiene operaciones para borrar localStorage ni IndexedDB.
-- Datos de curso: 16 módulos, 128 lecciones, 384 preguntas de quiz, 397 preguntas de gramática, 384 preguntas de lectura, 768 turnos de diálogo y 640 consignas de escritura.
-- Índices de respuestas objetivas: 0 fuera de rango en las colecciones comprobadas.
-- Linter de las plantillas defectuosas identificadas: 0 coincidencias restantes.
-- Pruebas de regresión: tokenización de similitud speaking, intento de quiz con cero aciertos y recompensa única superadas.
-- Nuevas entregas speaking: requieren revisión LanguageTool en línea; sin conexión o ante fallo del servicio quedan pendientes. Los registros previos se conservan.
-- Portada assets/cover-ship.jpg: SHA-256 idéntico al archivo de origen.
+COMPROBACIONES REALIZADAS EN ESTA SESIÓN
+- 16 módulos y 128 lecciones parseados desde los 16 archivos course-data*.js.
+- 640 términos de lección y 640 términos normalizados únicos; 0 grupos duplicados.
+- 512 frases y 512 cadenas únicas.
+- 128 lecturas y 128 diálogos únicos.
+- 128 objetivos y 128 escenarios únicos.
+- 640 preguntas de gramática: exactamente cinco por lección.
+- 384 preguntas de lectura: exactamente tres por lección.
+- 0 diferencias entre comprehension y exam.reading_questions en las 128 lecciones.
+- 0 campos esenciales ausentes en la revisión estática.
+- 16 imágenes de tarjeta de módulo verificadas como existentes y únicas.
+- Service Worker: caché dinámica para los 16 módulos; identificador actual oea-course-v4-audit-repair-20261211l.
+- Hooks estáticos comprobados: burbuja de audio, modo de reproducción de términos, ocultación al finalizar y STOP.
+- Se comprobó que los documentos de auditoría y la rama separada reflejan las tareas pendientes.
 
-CAMBIOS INCLUIDOS
-- Corrección de similarity(): tokenización por espacios y comparación de términos únicos.
-- Un intento de quiz con cero aciertos no consume la recompensa de puntos; un intento con aciertos puede obtenerla una vez.
-- Las nuevas entregas de speaking requieren LanguageTool; si no se completa la revisión, esa entrega permanece pendiente.
-- Correcciones editoriales en módulo 14, lecciones 1 y 8.
-- Corrección de frases generadas en el glosario de módulos y de puntuación en respuestas modelo.
-- Service Worker v28 para sustituir cachés anteriores de OEA sin borrar datos locales.
-- Retirada de js/oea-instructor.js, duplicado sin conexión activa con index.html.
-- Instrucciones de instalación reescritas para desplegar el paquete completo sin insertar scripts duplicados.
-
-LÍMITES Y PRUEBAS PENDIENTES EN EL DISPOSITIVO
-- No se certificó una sesión funcional completa en Chrome Android. El intento de ejecutar Chromium headless en este entorno no terminó dentro del límite de ejecución.
-- Micrófono, permisos, reconocimiento de voz, voz TTS del dispositivo, MyMemory, LanguageTool, instalación PWA y modo offline deben comprobarse en el dominio publicado y en el teléfono.
-- El 85% se calcula sobre las preguntas objetivas de vocabulario, gramática y lectura. Los turnos de speaking y las respuestas escritas son obligatorios y pasan por revisión de idioma online, pero no tienen puntuación semántica automática.
-- El reconocimiento de voz no es análisis fonético ni certifica pronunciación.
+NO EJECUTADO / NO CERTIFICADO
+- No se ejecutó node --check en esta sesión.
+- No se ejecutó Chrome/Chromium ni un recorrido automatizado de la interfaz.
+- No se probó el micrófono físico, permisos Android, TTS real, reconocimiento de voz ni voz inglesa instalada.
+- No se probó instalación PWA ni desconexión real después de instalar.
+- No se verificó en dispositivo la carga de todas las imágenes ni el comportamiento de la burbuja.
+- No se realizó revisión semántica humana completa de las 128 lecciones ni auditoría normativa línea por línea del manual SMCP.
+- No hay imágenes únicas para cada lección o término; el audio de términos muestra una escena por categoría.
+- La portada continúa estática; el video de buque y olas no está implementado.
+- 619 campos de pronunciación de vocabulario permanecen vacíos.
+- La revisión de writing/speaking y speech recognition requiere conexión.
 
 RESULTADO
-Las comprobaciones estáticas, de integridad de datos y las pruebas de regresión enumeradas finalizaron correctamente. Este resultado no equivale a una certificación completa en dispositivo ni garantiza que no exista ningún defecto no detectado.
+Las comprobaciones estáticas indicadas finalizaron sin duplicados exactos en términos, frases, objetivos, escenarios, lecturas o diálogos. Los tests de gramática y lectura tienen cantidades coherentes y alineación estática. La aplicación NO está certificada para producción ni para lanzamiento comercial hasta completar las pruebas pendientes y el control humano.
