@@ -4,9 +4,9 @@
   const $=(s,root=document)=>root.querySelector(s);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const storeKey='oea_section_tests_v2';
-  const sections=['vocabTest','dialogueTest','readingTest','grammarTest'];
+  const sections=['vocabTest','dialogueTest','listeningTest','readingTest','grammarTest'];
   const listen=(value,label='Listen')=>{const encoded=encodeURIComponent(String(value??''));return '<span class="audio-unit"><button type="button" class="action" data-speak="'+esc(encoded)+'">🔊 '+esc(label)+'</button><button type="button" class="action" data-practice="'+esc(encoded)+'">🎙 Repeat</button><span class="practice-note"></span></span>';};
-  function readScores(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(_){return {};}}
+  function readScores(){try{const legacy=JSON.parse(localStorage.getItem('oea_section_tests_v1')||'{}');const current=JSON.parse(localStorage.getItem(storeKey)||'{}');return {...legacy,...current};}catch(_){return {};}}
   function writeScore(key,score,total){try{const all=readScores();all[key]={score,total,at:new Date().toISOString(),version:2};localStorage.setItem(storeKey,JSON.stringify(all));return true;}catch(_){return false;}}
   function seededShuffle(items,seedText){
     const values=items.slice();
@@ -32,7 +32,7 @@
       if(!opts||answer<0||answer>=opts.length)return;
       const values=opts.map((v,i)=>({v:String(v),correct:i===answer}));
       const shuffled=seededShuffle(values,sig+'|'+values.map(x=>x.v).join('|'));
-      out.push({q:String(q.q),options:shuffled,why:String(q.why||'Review the lesson explanation and confirm the operational meaning.')});
+      out.push({q:String(q.q),options:shuffled,why:String(q.why||'Review the lesson explanation and confirm the operational meaning.'),listenText:q.listenText?String(q.listenText):''});
     });
     return out;
   }
@@ -44,7 +44,7 @@
     box.innerHTML='<h3>Section test · '+esc(title)+'</h3><p class="muted">Answer all five questions. A score of 80% or higher is required. You may review and retake this test.</p>';
     questions.forEach((q,i)=>{
       const item=document.createElement('div');item.className='quizq';
-      item.innerHTML='<b>'+ (i+1)+'. '+esc(q.q)+'</b>'+listen(q.q,'Listen to question');
+      item.innerHTML='<b>'+ (i+1)+'. '+esc(q.q)+'</b>'+listen(q.q,'Listen to question')+(q.listenText?'<div class="listening-prompt"><b>Listening passage</b>'+listen(q.listenText,'Play passage')+'</div>':'');
       q.options.forEach((o,j)=>{const row=document.createElement('div'),lab=document.createElement('label');lab.innerHTML='<input type="radio" name="'+id+'_'+i+'" value="'+j+'"> '+esc(o.v);row.appendChild(lab);row.insertAdjacentHTML('beforeend',listen(o.v,'Listen'));item.appendChild(row);});
       const fb=document.createElement('div');fb.className='feedback hidden';fb.id=id+'_fb'+i;item.appendChild(fb);box.appendChild(item);
     });
@@ -68,8 +68,18 @@
   }
   function makeVocabulary(c){return normalize((c.vocabulary||[]).map(w=>({q:'What is the Spanish meaning of “'+w.en+'”?',opts:[w.es,...(c.vocabulary||[]).filter(x=>x!==w).map(x=>x.es)],a:0,why:'“'+w.en+'” means “'+w.es+'”.'})));}
   function makeDialogue(c){
-    const lines=c.dialogue||[],speakers=[...new Set(lines.map(x=>x[0]))];
-    return lines.slice(0,5).map(line=>({q:'Who says: “'+line[1]+'”',options:stableOptions(line[0],speakers,line[1]),why:'This line belongs to '+line[0]+'.'}));
+    const lines=c.dialogue||[],speakers=[...new Set(lines.map(x=>String(x[0]||'').trim()).filter(Boolean))];
+    const fallback=['Master','Chief Officer','Second Officer','DPO','Chief Engineer','Bosun','Able Seafarer','Platform Control','Shore Base'];
+    return normalize(lines.slice(0,5).map((line,i)=>{
+      const correct=String(line[0]||'Speaker');
+      const pool=[...speakers,...fallback].filter(x=>x!==correct);
+      return {q:'Who says: “'+line[1]+'”',options:stableOptions(correct,pool,String(i)+'|'+line[1]),why:'This line belongs to '+correct+'.'};
+    }));
+  }
+  function makeListening(c){
+    const passage=String(c.reading||'').trim();
+    const source=normalize(c.comprehension||c.exam?.reading_questions||[]).slice(0,5);
+    return source.map(q=>({...q,listenText:passage}));
   }
   function makeReading(c){
     const exam=normalize(c.exam?.reading_questions||[]),comp=normalize(c.comprehension||[]);
@@ -80,14 +90,28 @@
     return merged.slice(0,5);
   }
   function makeGrammar(c){
-    const exam=normalize(c.exam?.grammar_questions||[]),quiz=normalize(c.quiz||[]);
-    const merged=[...exam,...quiz];
-    const examples=c.grammar?.examples||[];
-    examples.forEach((example,i)=>{
-      if(merged.length<5)merged.push({q:'Which sentence is an example of “'+(c.grammar?.title||'the grammar focus')+'”?',options:stableOptions(example,examples.filter((_,j)=>j!==i).concat((c.phrases||[]).map(p=>p.en))),why:'This sentence is one of the lesson examples for '+(c.grammar?.title||'the grammar focus')+'.'});
-    });
+    const merged=normalize([...(c.exam?.grammar_questions||[]),...(c.quiz||[])]).slice(0,5);
+    const title=String(c.grammar?.title||'the grammar focus');
     const explanation=String(c.grammar?.explain||'');
-    if(merged.length<5&&explanation)merged.push({q:'Which rule is explained in this lesson?',options:stableOptions(explanation,[String(c.grammar?.title||''),'Use an unrelated tense and omit the subject.','Avoid confirming the time or action.']),why:explanation});
+    const cumulative=(c.grammar?.cumulative||[]).filter(x=>String(x)!==title);
+    if(merged.length<5){
+      const options=stableOptions(title,[...cumulative,'An unrelated grammar structure','A vocabulary topic only','A pronunciation rule'],title+'|focus');
+      merged.push({q:'Which grammar focus is taught in this lesson?',options,why:'The new grammar focus is '+title+'.'});
+    }
+    if(merged.length<5&&explanation){
+      const wrong=['It describes an unrelated tense and ignores the subject.','It replaces the need for a complete sentence.','It is a rule for spelling maritime equipment names.'];
+      merged.push({q:'Which explanation matches the grammar focus “'+title+'”?',options:stableOptions(explanation,wrong,title+'|rule'),why:explanation});
+    }
+    const examples=c.grammar?.integratedExamples||c.grammar?.examples||[];
+    if(merged.length<5&&examples.length){
+      const example=String(examples[0]);
+      const distractors=[...(c.phrases||[]).map(p=>p.en),...(c.dialogue||[]).slice(0,4).map(x=>x[1])].filter(x=>x&&x!==example);
+      merged.push({q:'Which sentence is included as an integrated example for “'+title+'”?',options:stableOptions(example,distractors,title+'|integrated'),why:'This sentence is included in the lesson examples for '+title+'.'});
+    }
+    while(merged.length<5&&explanation){
+      const n=merged.length+1;
+      merged.push({q:'Which statement should guide your use of “'+title+'” in onboard communication (check '+n+')?',options:stableOptions(explanation,['Use the structure without checking its meaning.','Ignore the subject and verb agreement.','Replace clear instructions with incomplete phrases.'],title+'|use|'+n),why:explanation});
+    }
     return merged.slice(0,5);
   }
   function lessonKey(mi,lesson){return 'm'+(mi+1)+'_l'+lesson.id;}
@@ -101,6 +125,7 @@
     const c=lesson.content||{},key=lessonKey(mi,lesson);
     renderQuiz($('#c-vocab'),'vocabTest','Vocabulary',makeVocabulary(c),key);
     renderQuiz($('#c-dialogue'),'dialogueTest','Dialogue',makeDialogue(c),key);
+    renderQuiz($('#c-listening'),'listeningTest','Listening',makeListening(c),key);
     renderQuiz($('#c-reading'),'readingTest','Reading',makeReading(c),key);
     renderQuiz($('#c-grammar'),'grammarTest','Grammar',makeGrammar(c),key);
     if(typeof window.refreshReviewGate==='function')window.refreshReviewGate();
