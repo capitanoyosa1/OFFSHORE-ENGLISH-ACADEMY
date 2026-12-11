@@ -1060,3 +1060,12 @@ POINT 7 — STRICT INTEGER SCORE RECORDS AND NAVIGATION EVENT GUARDS — 2026-12
 - Commits: index score integer validation 6fa937ea5c488e64e4706455fd276dab4f36eea2; V29 integer validation a5f509b9b0679b0bf3d4df5ef35af4dad274ef2e; index navigation guard f6b70740b6d60cc6d28081516033f00fa3391a7f; sw cache a54a0ba6b3fc847bdba6ac947476f98f012a7a4e; README cache 09892d377e3d19cb26c942379d0f9520eae91f61.
 - Current cache key: oea-course-v4-audit-repair-20261211aj.
 - Point 7 advances provisionally from 27% to 29%. Points 5 and 6 remain 100% source/code audit complete; external Android/Chrome acceptance tests remain outstanding. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — POST-SUBMISSION EXIT STATE, INTEGER SCORE RECORDS AND NAVIGATION EVENT GUARDS — 2026-12-11 23:32 UTC
+- Found an integration gap: after a successful online exam submission, the injected “EXIT EXAM · DISCARD ATTEMPT” control remained visible even though the attempt was already submitted. Updated index.html so successful submission removes that discard control; starting a fresh exam resets the insertion guard so the control is injected again for the new attempt. Unfinished/offline attempts retain the exit control.
+- Verified the new-attempt reset and post-success removal are present in the current branch source. Verified oea-update.js still injects the control only once, routes clicks to exitExam(), and preserves the stored exam/section scores, reviews, completion records, points and ship parts when discarding only the active attempt.
+- Cross-checked the latest integer-score hardening: section score writes and comprehensive exam score records require integer score/total values within valid bounds. Cross-checked the navigation event handler revalidates moduleUnlocked() and lessonUnlocked() before changing the selected module/lesson, rather than relying only on disabled visual controls.
+- Verified sw.js and README.txt cache keys are aligned at oea-course-v4-audit-repair-20261211aj.
+- Source-level checks only; no real Chrome/Android click, storage, offline or device test is claimed.
+- Point 7 advances provisionally from 27% to 30%. Points 5 and 6 remain 100% for source/integration audit only; Android/Chrome acceptance tests remain outstanding. Production main and GitHub Pages remain untouched; no final ZIP generated.
