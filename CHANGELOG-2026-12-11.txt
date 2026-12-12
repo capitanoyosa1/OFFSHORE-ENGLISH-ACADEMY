@@ -348,3 +348,10 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Simulated assessment-engine.js question generators against all 128 lessons: exactly 3,200 questions generated (25 per lesson, five in each of the five sections).
 - All generated questions had prompt/explanation text, 3 or 4 distinct options and exactly one correct answer. Reading questions use three options; Vocabulary/Listening/Dialogue/Grammar use four.
 - No missing or malformed generated questions found. Source/data simulation only, not browser click-through or human validation of all explanations. Section 23 complete; point 7 advanced 78% → 80%. Cache key oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 24: MANUAL COMPLETION / SEQUENTIAL UNLOCK / REWARD GATE
+- Verified only the explicit completion button writes oea_done; lesson viewing alone cannot complete a lesson.
+- Completion requires all five section tests >=80%, all weak points mastered, writing and speaking reviews done, and comprehensive exam >=85%. Offline pending reviews cannot unlock.
+- Confirmed module and lesson sequence locks are rechecked in the delegated navigation handler. 20-point reward is idempotent and cannot be awarded twice if completion storage must be retried.
+- Source-level review only; no device/localStorage acceptance run. Section 24 complete; point 7 advanced 80% → 82%. Cache key oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
