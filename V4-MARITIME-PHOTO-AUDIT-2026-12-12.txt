@@ -1,0 +1,59 @@
+OFFSHORE ENGLISH ACADEMY — V4 MARITIME PHOTO AUDIT
+Date: 2026-12-12
+Working branch: v4-audit-repair-2026-12-11
+Scope: exact maritime meaning first; photograph selection second.
+
+NON-NEGOTIABLE IMAGE RULES
+- Real photographs only; no drawings, cartoons, AI illustrations, generic stock art, or decorative images.
+- Each term must have a term-specific image selected from its maritime meaning and onboard context.
+- Do not rotate/randomize images on repeated audio taps. The same term must resolve to the same approved asset.
+- Store approved assets locally in the PWA so the image remains available offline after the course is downloaded.
+- Record source, author, license, original page, and the meaning/context represented.
+- Never assign an image solely because its filename or broad category seems related.
+
+FIRST FOUR TERMS — MEANING AND IMAGE TARGETS
+
+1. WATCH
+Meaning/context: a period of duty; in this lesson, navigational bridge watchkeeping. Image target: a deck/navigation officer physically on the bridge, looking out through bridge windows toward the sea. Do not use a generic person looking through a window or a generic bridge-console shot.
+Candidate photograph: “Officer in the Bridge of a Cruise Ship, 2025” by Julian Lupyan.
+Source: https://commons.wikimedia.org/wiki/File:Officer_in_the_Bridge_of_a_Cruise_Ship,_2025.jpg
+License shown on source page: CC0 1.0.
+Status: source/license verified; visual suitability must be inspected at full resolution before approval.
+
+2. HANDOVER
+Meaning/context: formal transfer of the navigational watch, including position, movement, draft, traffic, weather, equipment, standing orders and items requiring attention; not merely passing a sheet of paper.
+Image target: two bridge officers of equivalent operational level reviewing the watch handover together at a chart table/logbook, with bridge equipment visible.
+Candidate photograph: “The bridge crew discuss navigation details” (U.S. Navy, 16 Feb 2011).
+Source: https://commons.wikimedia.org/wiki/File:US_Navy_110216-N-7293M-005_The_bridge_crew_discuss_navigation_details.jpg
+License shown on source page: Public Domain Mark / U.S. Navy work.
+Status: source/license verified; image is a navigation discussion, not conclusively a formal watch handover. Use only if approved as a contextual image; otherwise find a more exact handover photograph.
+
+3. BRIEFING
+Meaning/context: an officer gives a planned operational/safety briefing to a group of sailors and communicates instructions before an activity.
+Image target: one identifiable officer addressing several crew members aboard a vessel; avoid classroom/office scenes.
+Candidate photograph: “Sailors receive safety brief aboard ship” (U.S. Navy, 10 Sep 2012), Senior Chief Boatswain's Mate Klaus Moser briefing the underway replenishment detail.
+Source: https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_Sailors_receive_safety_brief_aboard_ship..jpg
+License shown on source page: Public Domain Mark / U.S. Navy work (page also records a Flickr CC-BY-2.0 review note; retain the Commons source page with the asset).
+Status: strong semantic match; inspect and approve final crop before use.
+
+4. UNDERWAY
+Meaning/context: a vessel is not at anchor, made fast to shore, or aground. In ordinary visual teaching, show a real vessel making way at sea, with visible water/wake; do not use a drawing.
+Image target: full vessel underway at sea. Prefer a modern merchant/offshore vessel matching the academy's operational setting when a properly licensed photograph is available.
+Candidate photograph: “USS Seminole (AKA-104) underway at sea” (U.S. Navy, early 1960s).
+Source: https://commons.wikimedia.org/wiki/File:USS_Seminole_(AKA-104)_underway_at_sea,_circa_in_the_early_1960s.jpg
+License shown on source page: Public Domain Mark / U.S. Navy work.
+Status: real photograph and semantic match, but visually dated and not preferred for final academy imagery. Search for a modern merchant/offshore vessel photograph before approval.
+
+SMCP REFERENCE
+IMO SMCP Part B, B1/1 “Handing over the watch”, including B1/1.1 briefing on position, movement and draft and B1/1.13 handing/taking over the watch. The IMO describes SMCP as standardized safety-related verbal communication for ship-to-ship, ship-to-shore and onboard communication.
+Official IMO overview: https://www.imo.org/en/ourwork/safety/pages/standardmarinecommunicationphrases.aspx
+Supplemental accessible SMCP text used to locate the relevant sections:
+https://apibarra.pt/wp-content/uploads/2020/06/Vocabulario-Standard.pdf
+https://nedland.es/documents/15.-IMO%20STANDARD%20MARINE%20COMMUNICATION%20PHRASES.pdf
+
+IMPLEMENTATION STATUS
+- This audit record documents researched candidates and semantic requirements only.
+- The four candidate images have NOT yet been installed as local application assets.
+- No application code or deployed preview is claimed corrected by this record.
+- Do not mark the image task complete until the assets are downloaded, checked, committed locally, mapped deterministically to the relevant terms, included in the service-worker cache, and verified on Android/offline.
+- Extend this exact source/meaning/license audit to all 640 lesson terms and any glossary terms that need their own image.
