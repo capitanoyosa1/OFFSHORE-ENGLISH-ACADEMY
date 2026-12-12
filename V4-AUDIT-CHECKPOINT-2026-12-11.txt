@@ -1415,3 +1415,10 @@ POINT 7 — SECTION 29: OFFLINE REVIEW QUEUE RECONNECTION / RETRY TRIGGERS — 2
 - Verified each queued record is tied to lesson key, review type, unique attempt ID and submitted text. Before applying a network response, the synchronizer rechecks that the same attempt is still current, preventing a late response from overwriting a newer submission.
 - Verified failed network/service/storage attempts remain pending for retry; successful items are removed by matching the exact attempt identity, while a newer submission created during a running sync is scheduled for a subsequent pass. A per-tab running guard prevents overlapping sync loops.
 - No code change required from this source-level review. Multi-tab concurrency, background suspension, real network loss/recovery and Android persistence still require device acceptance. Section 29 complete. Point 7 advances from 90% to 92%. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 30: RECURRING LANGUAGE-ERROR MASTERY STATE MACHINE — 2026-12-12
+- Audited recordLanguageErrors(), languageErrorStatus() and reviewIsDone() as one progression gate. Each review attempt is processed once using its attempt ID; a repeated retry does not double-count the same LanguageTool response.
+- A previously observed issue resets its clean streak and remains unmastered when it appears again. An absent issue increments the clean streak and becomes mastered only after two consecutive clean reviews. Newly observed issue types start unmastered with a zero clean streak.
+- The lesson review gate treats a review as complete only when its saved status is done, no same-type pending item remains, and every recorded issue type is mastered. This matches the stated two-consecutive-clean-review rule at source level.
+- No code change required. Human assessment of whether LanguageTool rule IDs/messages represent meaningful maritime-English errors, and live retry/storage acceptance, remain open. Section 30 complete. Point 7 advances from 92% to 94%. Production main/Pages untouched; no final ZIP generated.
