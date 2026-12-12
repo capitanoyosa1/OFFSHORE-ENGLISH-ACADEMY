@@ -1369,3 +1369,11 @@ POINT 7 — SECTION 23: FULL 3,200-QUESTION SECTION-TEST GENERATION SIMULATION �
 - Every generated question had non-empty prompt and explanation, 3 or 4 distinct options, and exactly one option marked correct. Reading contributes three options per question (640 questions); the other four sections contribute four options per question (2,560 questions).
 - No missing section or malformed generated question found in either half (1,600 generated questions per 8 modules).
 - Section 23 complete. Point 7 advances from 78% to 80%. This is a source/data simulation of the generator, not a browser click-through or human validation of every answer explanation. Cache key remains oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 24: MANUAL LESSON COMPLETION / PROGRESSION / REWARD GATE — 2026-12-12 00:32 UTC
+- Verified the only write to oea_done occurs in the explicit MARK LESSON AS COMPLETED button handler; opening or viewing a lesson does not mark it complete.
+- Completion requires all five section tests at >=80%, no unresolved weak-point mastery items, completed writing and speaking reviews, and a saved comprehensive exam result at >=85% (15 objective questions). Offline/pending reviews do not unlock completion.
+- Verified module unlocking requires every lesson in all previous modules to be complete; within a module, only the next sequential lesson unlocks after the prior lesson is complete. Delegated navigation also rechecks these guards before changing the lesson.
+- Verified the 20-point completion reward is recorded once via completionAwards; if saving the completion flag fails after points save, retry does not award duplicate points.
+- Section 24 complete. Point 7 advances from 80% to 82%. Source-level gate review only; no browser/localStorage quota/device acceptance run. Cache key remains oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
