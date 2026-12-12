@@ -355,3 +355,11 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Completion requires all five section tests >=80%, all weak points mastered, writing and speaking reviews done, and comprehensive exam >=85%. Offline pending reviews cannot unlock.
 - Confirmed module and lesson sequence locks are rechecked in the delegated navigation handler. 20-point reward is idempotent and cannot be awarded twice if completion storage must be retried.
 - Source-level review only; no device/localStorage acceptance run. Section 24 complete; point 7 advanced 80% → 82%. Cache key oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
+
+
+V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 25
+- Isolated the active comprehensive exam data in a lexical variable instead of exposing it as window.currentExamData.
+- Exit confirmation still clears the active attempt without saving a pass; full submission still requires all 15 objective answers plus dialogue, speaking and writing responses.
+- This is a reduction in accidental global exposure, not tamper-proof exam security: client-delivered course data and answer logic remain inspectable.
+- Updated Service Worker cache key to oea-course-v4-audit-repair-20261212a; existing learner localStorage keys remain unchanged.
+- Source-level review only; Android/browser and offline/online acceptance remains pending. Point 7: 84%.
