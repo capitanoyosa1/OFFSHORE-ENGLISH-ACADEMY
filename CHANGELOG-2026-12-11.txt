@@ -309,3 +309,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-12 — POINT 7 SECTION 16: VOCABULARY EXAMPLE / TRANSLATION UNIQUENESS
 - Checked all 640 maritime vocabulary examples and 640 Spanish translations across 128 lessons. No exact duplicate within either 8-module half or across all modules; possible Bloom candidates were exact-checked as false positives.
 - Combined with the prior scan, all 640 English lesson terms, examples and Spanish translations are unique by exact text. Dedicated per-term imagery and complete pronunciation coverage remain separate open requirements. Section 16 complete; point 7 advanced 65% → 67%. Cache key oea-course-v4-audit-repair-20261211ay. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 17: GRAMMAR EXPLANATION COVERAGE / UNIQUENESS
+- Verified all 128 lessons have a grammar title and explanation (276–539 characters). No exact duplicate explanation within either 8-module half or across all modules.
+- Confirmed 384 integrated examples and 256 grammar examples have no exact duplicates after correction. Section 17 complete; point 7 advanced 67% → 69%. Exact coverage/uniqueness only, not human correctness sign-off. Cache key oea-course-v4-audit-repair-20261211ay. Production main/Pages untouched; no final ZIP generated.
