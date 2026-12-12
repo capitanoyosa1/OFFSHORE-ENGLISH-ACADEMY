@@ -24,7 +24,7 @@
   // Empty until a photograph has passed visual, rights and local-asset review.
   // Keys are exact normalized English vocabulary headwords; never use lesson fallback.
   const TERM_IMAGES = Object.freeze({});
-  const normalizeTerm = value => String(value || '').trim().toLowerCase().replace(/\\s+/g, ' ');
+  const normalizeTerm = value => String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
 
   function getLessonText() {
     return [
