@@ -363,3 +363,9 @@ V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 25
 - This is a reduction in accidental global exposure, not tamper-proof exam security: client-delivered course data and answer logic remain inspectable.
 - Updated Service Worker cache key to oea-course-v4-audit-repair-20261212a; existing learner localStorage keys remain unchanged.
 - Source-level review only; Android/browser and offline/online acceptance remains pending. Point 7: 84%.
+
+
+V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 26
+- Inventoried localStorage use across the active application scripts. No localStorage.clear() or removeItem() calls were found.
+- Recorded the existing namespaces for lesson completion, points, reviews, pending work, language-error tracking, section tests, comprehensive exams, quiz rewards, translations and ship-part rewards. No progress key was renamed or cleared.
+- Service Worker cache updates remain separate from learner localStorage. Source-level inventory only; browser quota, Android eviction and update/restore acceptance remain pending. Point 7: 86%.
