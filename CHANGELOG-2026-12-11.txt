@@ -391,3 +391,8 @@ V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 29
 V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 30
 - Verified the language-error tracker is idempotent per attempt, resets a recurring issue's clean streak, and requires two consecutive reviews without that issue before mastery.
 - Lesson review completion requires saved done status, no pending item and zero unresolved tracked issue types. No code change required; human relevance review and device acceptance remain pending. Point 7: 94%.
+
+
+V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 31
+- Fixed weak-point history being keyed only by question index. Mastery now follows a content identity (prompt + audio + sorted options); changed/legacy-unidentified items restart clean, and obsolete question positions are discarded from the active mastery set.
+- Section scores and all learner progress keys remain intact; the two-consecutive-correct rule remains. Updated Service Worker cache and README to oea-course-v4-audit-repair-20261212c. Device acceptance remains pending. Point 7: 96%.
