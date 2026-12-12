@@ -1322,3 +1322,10 @@ POINT 7 — SECTION 17: GRAMMAR EXPLANATION COVERAGE / DUPLICATE CHECK — 2026-
 - No exact duplicate grammar explanation was found within Modules 01–08 or Modules 09–16; cross-half membership check returned no possible duplicate.
 - All lessons retain three integrated grammar examples, now with no exact duplicates across all 384 examples. The separate grammar.examples set contains 256 examples, also with no exact duplicates.
 - Section 17 complete. Point 7 advances from 67% to 69%. Exact coverage/uniqueness checks only; no full human grammar correctness sign-off. Cache key remains oea-course-v4-audit-repair-20261211ay. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 18: TERM-IMAGE / PRONUNCIATION ASSET INVENTORY — 2026-12-12 00:20 UTC
+- Audited all 640 lesson vocabulary records: 0/640 have a dedicated image/imageUrl/img field; 21/640 have a non-empty written pronunciation field and 619/640 are blank.
+- Audited the current repository asset tree: 39 image assets total, consisting of instructor poses, cover/icon/scene imagery and 16 module photos. No individual term-image library or term-image mapping exists; index.html and oea-update.js contain no termImage/wordImage/vocabularyImage mapping hooks.
+- Audio playback remains available through speech synthesis, so blank written pronunciation is not the same as missing audio. The specific requested feature of a correct individual image for each maritime term remains unimplemented and must not be reported as complete.
+- Section 18 inventory complete. Point 7 advances from 69% to 70% for this verified gap assessment. Dedicated term imagery remains an open implementation item. Production main/Pages untouched; no final ZIP generated.
