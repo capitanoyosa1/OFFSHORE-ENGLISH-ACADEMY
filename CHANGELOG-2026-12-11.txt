@@ -298,3 +298,9 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-12 — POINT 7 SECTION 14: READING COMPREHENSION QUESTION UNIQUENESS
 - Checked 640 comprehension question prompts across 128 lessons. No exact duplicate within either 8-module half or across all 16 modules; the one cross-half Bloom candidate was exact-checked as a false positive.
 - Reconfirmed question text, distinct options and valid answer-index structure. Exact uniqueness/structure only, not full pedagogical quality review. Section 14 complete; point 7 advanced 61% → 63%. Cache key oea-course-v4-audit-repair-20261211ax. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 15: GRAMMAR EXAMPLE DEDUPLICATION
+- Replaced 45 repeated integrated-example occurrences from 23 repeated text patterns across Modules 01–08 with lesson-specific grammar examples.
+- Re-audited 384 integrated examples and 256 grammar examples across all 128 lessons; no exact duplicates within either half or across all modules. All lessons retain three integrated examples.
+- Cache key and README aligned at oea-course-v4-audit-repair-20261211ay. Exact-string uniqueness only, not human quality sign-off. Section 15 complete; point 7 advanced 63% → 65%. Production main/Pages untouched; no final ZIP generated.
