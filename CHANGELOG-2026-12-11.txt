@@ -381,3 +381,8 @@ V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 28
 - Audited module completion → ship-part reward → rank display. Ship parts are derived from all lessons complete, deduplicated and retried from saved completion state on startup/navigation after a storage failure.
 - Confirmed career ranks use 200-point thresholds but do not unlock course modules; academic progression remains sequential and separate.
 - No code change required; device/storage acceptance remains pending. Point 7: 90%.
+
+
+V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 29
+- Verified pending review sync runs at online startup and on reconnection; responses are applied only if their exact attempt is still current, failures remain queued, and newer attempts receive a later retry.
+- No code change required. Real network interruption, background suspension, multi-tab and Android persistence acceptance remain pending. Point 7: 92%.
