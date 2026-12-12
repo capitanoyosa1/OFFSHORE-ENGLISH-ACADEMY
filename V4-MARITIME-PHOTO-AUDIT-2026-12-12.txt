@@ -313,3 +313,15 @@ LIMITATIONS / NEXT ACCEPTANCE GATES:
 
 - Follow-up static review caught and corrected an escaping issue in the whitespace normalizer used for exact vocabulary keys. The normalizer now collapses actual whitespace with the JavaScript expression replace(/\s+/g, ' ').
 - Normalizer correction commit: b55a53ad311fb1a07faf28e6c045d729c75e83d0.
+
+
+STRICT CIVILIAN-VESSEL FILTER — SUPERSEDES EARLIER CANDIDATES (2026-12-12)
+
+The project requirement is civilian commercial maritime/offshore imagery only. The following earlier research candidates are explicitly REJECTED and must never be installed or mapped:
+- WATCH: USS Ronald Reagan / U.S. Navy bridge-team photograph — REJECTED (military vessel/personnel).
+- HANDOVER: USS Bainbridge / Italian Navy officers — REJECTED (military personnel/vessel).
+- BRIEFING: U.S. Coast Guard cutter crew briefing — REJECTED (Coast Guard imagery is excluded by the user's strict civilian-only rule).
+- Earlier USS Seminole and other U.S. Navy examples — REJECTED.
+These entries remain in the historical research notes only; they are not approved candidates.
+
+The civilian offshore supply vessel “OSV Harvey Condor.jpg” (GuavaTrain, own work, CC0 1.0) remains a candidate for UNDERWAY only, pending successful local binary acquisition, asset inspection after download, and app/offline verification. Do not infer that it has been installed.
