@@ -396,3 +396,8 @@ V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 30
 V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 31
 - Fixed weak-point history being keyed only by question index. Mastery now follows a content identity (prompt + audio + sorted options); changed/legacy-unidentified items restart clean, and obsolete question positions are discarded from the active mastery set.
 - Section scores and all learner progress keys remain intact; the two-consecutive-correct rule remains. Updated Service Worker cache and README to oea-course-v4-audit-repair-20261212c. Device acceptance remains pending. Point 7: 96%.
+
+
+V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 32
+- Strengthened the weak-question identity fingerprint to include the correct-answer mapping as well as prompt, audio and option text. Changed answer keys can no longer inherit mastery from an earlier course version.
+- Preserved saved scores and progress keys. Updated Service Worker cache and README to oea-course-v4-audit-repair-20261212d. Browser/device acceptance remains pending. Point 7: 98%.
