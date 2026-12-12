@@ -162,3 +162,39 @@ STATUS
 - The Navy and Coast Guard candidates recorded earlier are now explicitly REJECTED by user requirement.
 - No new merchant-marine photographs have yet been committed as application assets.
 - No application code or deployed visual correction is claimed.
+
+
+THIRD RESEARCH PASS — VISUAL INSPECTION AND REJECTIONS (2026-12-12)
+
+1. WATCH — candidate review:
+- The 2025 Julian Lupyan cruise-ship file is CC0 1.0, but its inspected preview shows a person behind an exterior bridge/superstructure window. It does not clearly show an officer on the navigation bridge looking out to sea. REJECT as a term-specific WATCH image despite the valid license.
+- “IMG CONSTBRG 4604.JPG” shows an officer on the bridge of the commercial passenger ship Constellation; the Commons description identifies the foreground person as a Second Officer on watch and an AB standing lookout in the background. The inspected photograph is genuinely a bridge watch scene, but it is quite dark and visually weak for a polished vocabulary card.
+- Source: https://commons.wikimedia.org/wiki/File:IMG_CONSTBRG_4604.JPG
+- Author: Nad7080; own work; CC BY-SA 3.0 (or GFDL, per Commons file page).
+- Status: technically relevant fallback only; not approved for final use pending image-quality review and a better merchant-marine alternative.
+
+2. HANDOVER — candidate review:
+- The Commons file “Third Deck Officers Handover on board of Soviet cargo ship Sarny on 16 of November 1987” is NOT a photograph of two officers conducting a handover. The inspected image is a scan of two Russian-language handover documents/forms. REJECT for the requested image, even though its title names third deck officers and the page lists CC BY-SA 3.0.
+- Source: https://commons.wikimedia.org/wiki/File:Third_Deck_Officers_Handover_on_board_of_Soviet_cargo_ship_Sarny_on_16_of_November_1987.jpg
+- Do not use this image as a visual depiction of two officers or imply it shows a face-to-face handover.
+- Status: no approved HANDOVER photo yet. Continue searching for a real merchant-vessel bridge photograph with two same-rank officers visibly reviewing/transferring the watch. Equal rank must be supported by visible insignia or reliable source caption/context.
+
+3. BRIEFING — new merchant/offshore candidate:
+- CHIRP Maritime Annual Digest 2022–2023, page 52 (PDF page index corresponding to printed page 52): actual photograph of six offshore vessel crew members in red coveralls and hard hats on deck, with one crew member facing the group and gesturing as if explaining a procedure.
+- Source: https://maritimesafetyinnovationlab.org/wp-content/uploads/2023/04/CHIRP-Maritime-MFB-Annual-Digest-2022-2023.pdf#page=52
+- Visual context is a strong offshore crew briefing/toolbox-talk match; no military or coast guard content.
+- Copyright: CHIRP Charitable Trust copyright notice appears in the document; no open reuse license identified.
+- Status: NOT APPROVED for app packaging unless reuse permission is obtained. Do not extract and redistribute based only on public PDF access.
+
+4. BRIEFING — additional possible source:
+- Swire Pacific Offshore Sustainable Development Report 2019, printed page 67, includes a photograph captioned as crew on board the Pacific Valkyrie incorporating the Get Home Safe poster/booklet into the morning Toolbox Talks.
+- Source: https://ctrl.sg/pdf/SPO-report-2019.pdf#page=67
+- The photo is a strong merchant/offshore context match, but the report does not establish an open image license.
+- Status: NOT APPROVED for app packaging without permission.
+
+IMPLEMENTATION STATUS UPDATE
+- No newly inspected image in this pass has met both semantic and reuse requirements for final application integration.
+- The CC0 cruise-ship WATCH candidate was visually rejected as insufficiently clear; the Constellation watch photo is only a low-quality fallback.
+- The apparent same-rank HANDOVER photo was actually a scan of documents, so HANDOVER remains unresolved.
+- The CHIRP and Swire briefing photographs are promising real offshore scenes but cannot be redistributed without confirmed permission.
+- No binary image has been added; no code or service-worker cache has been changed; no deployment has been run. Continue to preserve the original main branch.
