@@ -314,3 +314,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-12 — POINT 7 SECTION 17: GRAMMAR EXPLANATION COVERAGE / UNIQUENESS
 - Verified all 128 lessons have a grammar title and explanation (276–539 characters). No exact duplicate explanation within either 8-module half or across all modules.
 - Confirmed 384 integrated examples and 256 grammar examples have no exact duplicates after correction. Section 17 complete; point 7 advanced 67% → 69%. Exact coverage/uniqueness only, not human correctness sign-off. Cache key oea-course-v4-audit-repair-20261211ay. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 18: TERM-IMAGE / PRONUNCIATION INVENTORY
+- Audited 640 lesson terms: 0 have individual image fields; 21 have written pronunciation guidance and 619 are blank. Repository contains 39 image assets (instructor, cover, scenes and module photos), with no individual term-image library or mapping.
+- TTS remains available; blank written pronunciation is not a missing audio feature. Correct per-term imagery remains unimplemented/open. Section 18 inventory complete; point 7 advanced 69% → 70%. Production main/Pages untouched; no final ZIP generated.
