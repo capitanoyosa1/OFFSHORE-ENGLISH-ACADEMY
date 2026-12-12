@@ -1353,3 +1353,11 @@ POINT 7 — SECTION 21: PWA MANIFEST / SERVICE WORKER SCOPE / OFFLINE NAVIGATION
 - Verified the active Service Worker claims clients on activation, uses the current versioned cache, handles same-origin GET requests cache-first, and serves cached index.html for offline navigation requests.
 - Combined with the previous mandatory scene-cache change, all runtime asset references are included in the install precache; external network-dependent services remain unavailable offline by design.
 - Section 21 complete. Point 7 advances from 74% to 76%. This is source/config validation only; actual Android install, standalone launch, update and offline navigation still require device acceptance. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 22: SCRIPT DEPENDENCY / TRANSLATION / SPEAKING TRANSCRIPT PATH — 2026-12-12 00:28 UTC
+- Verified index.html loads course-data1.js through course-data16.js sequentially, with no duplicate script references. The main inline app runtime follows the course data; oea-update.js, scene enhancer and assessment-engine.js are loaded before the browser's load/DOMContentLoaded interaction window. assessment-engine.js defines section-test rendering before the learner can open a lesson.
+- Verified Listen/Repeat buttons emit data-speak/data-practice controls handled by delegated listeners; word tap translation uses the local module/lesson dictionary first, then the saved translation cache, then online translation, with an explicit offline-missing message.
+- Verified Start Speaking uses English SpeechRecognition to fill the speaking-answer textarea, supports manual typing if recognition is unavailable, and refuses microphone recognition offline. submitSpeaking queues typed/transcribed answers offline and keeps the lesson locked pending online LanguageTool review.
+- Confirmed the UI correctly discloses that speech recognition/transcript similarity is not phonetic pronunciation scoring. Do not describe this as acoustic pronunciation assessment; that remains an advanced capability gap.
+- Section 22 complete. Point 7 advances from 76% to 78%. Source-level interaction-path check only; browser microphone/voice availability remains device-dependent. Cache key remains oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
