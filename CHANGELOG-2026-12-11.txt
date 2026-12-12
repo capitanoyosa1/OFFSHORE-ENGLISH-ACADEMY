@@ -324,3 +324,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 2026-12-12 — POINT 7 SECTION 19: REQUIRED OFFLINE SCENE CACHE
 - Changed Service Worker install from best-effort OPTIONAL_SCENES fetching to mandatory cache.addAll([...CORE, ...OPTIONAL_SCENES]); the PWA can no longer silently install without its listed lesson scene images.
 - Verified all directly listed CORE/OPTIONAL paths exist; module image and 16 course-data arrays remain included through CORE spreads. Cache key and README aligned at oea-course-v4-audit-repair-20261211az. Static checks only; Android offline acceptance remains pending. Section 19 complete; point 7 advanced 70% → 72%. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 20: RUNTIME ASSET / OFFLINE PRECACHE CROSS-CHECK
+- Cross-checked 34 unique runtime image/media references against the repository and mandatory Service Worker precache lists: zero missing files and zero uncached references.
+- Confirmed all 16 module-card photos are unique and cached; all 16 course-data scripts and module image arrays are included in CORE. File/config check only; device image decoding/offline test remains pending. Section 20 complete; point 7 advanced 72% → 74%. Cache key oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
