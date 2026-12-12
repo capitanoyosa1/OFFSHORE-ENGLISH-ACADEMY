@@ -85,3 +85,39 @@ IMPLEMENTATION DECISION
 REFERENCE NOTES
 - IMO SMCP B1/1 covers handing over the watch, including briefing on position, movement and draft; B1/1.13 addresses handing and taking over the watch.
 - Wikimedia Commons reuse guidance recommends downloading files for reuse and retaining compliance with each file's license/attribution terms.
+
+SECOND PHOTO RESEARCH PASS — FOUR STRONGER, VISUALLY CHECKED CANDIDATES (2026-12-12)
+
+A. WATCH — preferred candidate
+File: “US Navy 070420-N-2959L-071 Assistant Navigator Lt. Joseph Levy looks out the bridge windows of USS Ronald Reagan (CVN 76) while his watch team works to ensure a safe pull in to homeport.jpg”
+Source page: https://commons.wikimedia.org/wiki/File:US_Navy_070420-N-2959L-071_Assistant_Navigator_Lt._Joseph_Levy_looks_out_the_bridge_windows_of_USS_Ronald_Reagan_(CVN_76)_while_his_watch_team_works_to_ensure_a_safe_pull_in_to_homeport.jpg
+Author: U.S. Navy photo by MC2 Dominique M. Lasco.
+License: Public domain (U.S. federal government work), confirmed on Commons file page.
+Visual check: actual photograph inspected. It shows the bridge team, a uniformed officer in the foreground looking toward the bridge windows, and other watchkeepers at the chart table. This is a real bridge-watch scene and substantially closer to the requested “officer on the bridge looking out to sea” than a generic bridge photograph.
+Status: preferred candidate; still requires local download, crop review and app integration.
+
+B. HANDOVER — preferred candidate
+File/page: “The USS Bainbridge ... [Image 4 of 5]”
+Source page: https://www.dvidshub.net/image/7400769/uss-bainbridge-scheduled-deployment-us-naval-forces-europe-area-operations-employed-us
+Photo ID: 7400769; 17 July 2022; U.S. Navy photo by PO1 Elexia Morelos.
+License: marked PUBLIC DOMAIN on DVIDS; comply with DVIDS copyright page restrictions.
+Description: two Italian Navy Ensigns conduct a watch turnover in the pilot house. Both officers are the same rank. The actual image was inspected; it shows the two officers together at the bridge console during the turnover.
+Status: preferred semantic match for watch handover. It does not visibly show a paper being passed, so do not describe it as a literal document exchange. If the exact paper-passing action remains mandatory, keep searching rather than mislabel this photo.
+
+C. BRIEFING — preferred candidate
+Source page: https://www.news.uscg.mil/Doing-Business/Photos/igphoto/2003405142/
+Photo: 240222-G-G0020-8740.JPG; U.S. Coast Guard photo, 22 February 2024, aboard USCGC Oliver Henry.
+License/source: official U.S. Coast Guard photo page; full-size file hosted on media.defense.gov. Confirm the source page and photo credit in the attribution record; check DVIDS/DoD visual-information reuse terms before packaging.
+Visual check: image inspected. A uniformed Coast Guard member in safety gear addresses a group of crew on the vessel's deck and gestures while explaining launch/recovery procedures. Strong match for an officer giving a practical briefing to sailors.
+Status: preferred semantic candidate; reuse terms must be checked before local packaging.
+
+D. UNDERWAY — preferred candidate
+File: “OSV Harvey Condor.jpg”
+Source page: https://commons.wikimedia.org/wiki/File:OSV_Harvey_Condor.jpg
+Author: GuavaTrain; own work; photographed 18 November 2026.
+License: CC0 1.0, confirmed on Commons file page.
+Visual check: actual photograph inspected. It shows a modern offshore supply vessel afloat and moving in Port Fourchon, with water visible around the hull. This is a real offshore vessel, not a drawing, and is more relevant to the academy's vessel context than the earlier 1960s warship candidate.
+Status: preferred candidate; crop/visual treatment and local integration still pending.
+
+IMPORTANT IMPLEMENTATION BLOCKER
+The image sources and candidate photographs have been inspected in the web viewer, but the binary image downloads could not be transferred into the repository from this execution environment. Therefore none of these four images has been committed as an application asset, none is yet in the service-worker cache, and no deployed visual fix is claimed. Do not use a remote hotlink as a substitute for the offline asset requirement.
