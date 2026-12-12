@@ -1408,3 +1408,10 @@ POINT 7 — SECTION 28: SHIP COMPONENT / COURSE COMPLETION / RANK STATE CONSISTE
 - Verified ship components are derived from all lessons in a module being complete, previous-module completion is required, part indexes are restricted to 0–15, and Set-based normalization prevents duplicate components. A failed component write leaves the existing saved array intact and emits a storage warning; later startup/navigation refreshes retry the derivation from oea_done.
 - Verified career rank thresholds are point-based (200 points per rank) and explicitly do not control sequential course unlocks. This keeps gamified rank progress separate from academic progression.
 - No source change required: the inspected reward paths are internally consistent at source level. Real storage-quota recovery and cross-tab/device behavior remain untested. Section 28 complete. Point 7 advances from 88% to 90%. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 29: OFFLINE REVIEW QUEUE RECONNECTION / RETRY TRIGGERS — 2026-12-12
+- Traced pending writing/speaking review synchronization from queue creation through reconnection. The application invokes flushPendingReviews() on startup when already online and from the browser online event after connectivity returns.
+- Verified each queued record is tied to lesson key, review type, unique attempt ID and submitted text. Before applying a network response, the synchronizer rechecks that the same attempt is still current, preventing a late response from overwriting a newer submission.
+- Verified failed network/service/storage attempts remain pending for retry; successful items are removed by matching the exact attempt identity, while a newer submission created during a running sync is scheduled for a subsequent pass. A per-tab running guard prevents overlapping sync loops.
+- No code change required from this source-level review. Multi-tab concurrency, background suspension, real network loss/recovery and Android persistence still require device acceptance. Section 29 complete. Point 7 advances from 90% to 92%. Production main/Pages untouched; no final ZIP generated.
