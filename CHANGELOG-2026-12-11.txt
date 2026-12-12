@@ -375,3 +375,9 @@ V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 27
 - Corrected the exit-exam handler to clear the private lexical currentExamData introduced in section 25; it previously cleared only the now-unused window property.
 - Preserved confirmation, active exam DOM reset, examMode reset and existing progress storage. No learner progress keys changed.
 - Updated Service Worker cache key and README to oea-course-v4-audit-repair-20261212b. Device/browser acceptance remains pending. Point 7: 88%.
+
+
+V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 28
+- Audited module completion → ship-part reward → rank display. Ship parts are derived from all lessons complete, deduplicated and retried from saved completion state on startup/navigation after a storage failure.
+- Confirmed career ranks use 200-point thresholds but do not unlock course modules; academic progression remains sequential and separate.
+- No code change required; device/storage acceptance remains pending. Point 7: 90%.
