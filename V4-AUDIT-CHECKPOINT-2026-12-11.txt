@@ -1401,3 +1401,10 @@ POINT 7 — SECTION 27: EXAM EXIT MUST CLEAR PRIVATE ATTEMPT STATE — 2026-12-1
 - Fixed the exit handler to clear the lexical currentExamData binding as well as the legacy window property and examMode flag. The existing confirmation, DOM clearing and no-pass-save behavior remain unchanged.
 - Bumped the Service Worker cache to oea-course-v4-audit-repair-20261212b and aligned README. No learner localStorage key or saved progress was changed.
 - Source-level cross-script check; browser memory inspection, Android navigation and fresh-exam restart acceptance still require device testing. Section 27 complete. Point 7 advances from 86% to 88%. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 28: SHIP COMPONENT / COURSE COMPLETION / RANK STATE CONSISTENCY — 2026-12-12
+- Traced the completion-to-reward path across index.html and oea-update.js: the completion handler persists the lesson flag, then the completion click refreshes ship rewards; startup and lesson/module navigation also rerun awardParts().
+- Verified ship components are derived from all lessons in a module being complete, previous-module completion is required, part indexes are restricted to 0–15, and Set-based normalization prevents duplicate components. A failed component write leaves the existing saved array intact and emits a storage warning; later startup/navigation refreshes retry the derivation from oea_done.
+- Verified career rank thresholds are point-based (200 points per rank) and explicitly do not control sequential course unlocks. This keeps gamified rank progress separate from academic progression.
+- No source change required: the inspected reward paths are internally consistent at source level. Real storage-quota recovery and cross-tab/device behavior remain untested. Section 28 complete. Point 7 advances from 88% to 90%. Production main/Pages untouched; no final ZIP generated.
