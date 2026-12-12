@@ -1393,3 +1393,11 @@ POINT 7 — SECTION 26: LOCAL STORAGE NAMESPACE / NON-DESTRUCTIVE PROGRESS PRESE
 - Identified the persistent state namespaces used by the active flow: oea_done, oea_stats, oea_reviews, oea_pending, oea_language_errors_v1, oea_section_tests_v2, oea_exam_v2_<lesson>, oea_quiz_awarded_v1, oea_translation_cache_v1, oea_word_translations_v1 and oea_ship_parts_v1. Service Worker cache updates do not access localStorage.
 - Confirmed the exam hardening patch did not rename, clear or migrate any learner-progress namespace. Existing course progress, points, reviews, weak-point history, exam results, translation cache and ship-part rewards remain on their existing keys.
 - Section 26 complete as a source-level storage-preservation inventory. This does not simulate browser quota failures, Android storage eviction, private browsing or real restore after an app update. Point 7 advances from 84% to 86%. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 27: EXAM EXIT MUST CLEAR PRIVATE ATTEMPT STATE — 2026-12-12
+- Rechecked the dedicated EXIT EXAM action against the earlier section-25 change that moved currentExamData out of window and into a private top-level lexical binding.
+- Found a cross-script integration defect: the exit handler in oea-update.js still assigned only window.currentExamData=null. After section 25, that no longer cleared the actual lexical currentExamData variable, so the discarded attempt's question/answer-key data remained resident in memory until another exam replaced it.
+- Fixed the exit handler to clear the lexical currentExamData binding as well as the legacy window property and examMode flag. The existing confirmation, DOM clearing and no-pass-save behavior remain unchanged.
+- Bumped the Service Worker cache to oea-course-v4-audit-repair-20261212b and aligned README. No learner localStorage key or saved progress was changed.
+- Source-level cross-script check; browser memory inspection, Android navigation and fresh-exam restart acceptance still require device testing. Section 27 complete. Point 7 advances from 86% to 88%. Production main/Pages untouched; no final ZIP generated.
