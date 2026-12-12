@@ -261,3 +261,27 @@ FINAL STATUS FOR THIS WORK SESSION:
 - UNDERWAY has a strong CC0 commercial OSV candidate, not yet installed.
 - WATCH, HANDOVER and BRIEFING have no approved redistributable exact-match image.
 - The requested visual correction is NOT COMPLETE and must not be represented as deployed or verified.
+
+
+SCOPE CLARIFICATION — COMPLETE MARITIME VOCABULARY (2026-12-12)
+
+The user has clarified that the image audit and eventual repair must cover the complete maritime vocabulary inventory, not only the four example terms WATCH, HANDOVER, BRIEFING and UNDERWAY.
+
+A direct scan of course-data1.js through course-data16.js on branch v4-audit-repair-2026-12-11 confirms:
+- 16 course modules.
+- 9 lessons in each module (144 lessons total).
+- 40 vocabulary entries per module.
+- 640 vocabulary entries in total.
+- 640 distinct English vocabulary headwords in the scanned vocabulary arrays (no duplicate headwords detected by case-insensitive exact comparison).
+
+Acceptance criteria apply to all 640 entries:
+1. Each maritime term must resolve through a deterministic, explicit term-to-image mapping; never infer or rotate an image from a broad keyword match.
+2. The photograph must accurately depict the meaning and context of that exact term. A photo of a generic ship is not a valid substitute for a specific tool, space, action, person, item of PPE, machinery component, document or operation.
+3. Use authentic photographs from merchant shipping, commercial vessels, offshore operations, ports, shipboard departments and related civilian maritime work only.
+4. Absolutely exclude Navy/Armada, military, Coast Guard and armed-forces imagery, personnel, ships and exercises.
+5. Avoid reusing the same photograph for unrelated terms. Reuse is acceptable only where the same real subject genuinely illustrates more than one closely related term and the mapping is explicitly reviewed.
+6. Audio replay must not change the image associated with a term.
+7. All approved images must be locally stored, rights-cleared for redistribution in the commercial app, included in the offline/service-worker cache, and verified on Android/offline.
+8. Track every entry in a 640-row audit register with term, module, lesson, intended meaning, candidate/source, license/permission, visual-match decision, asset filename, and status. Unapproved terms remain visibly pending; do not fill gaps with invented or semantically incorrect photos.
+
+This count is based on the vocabulary arrays in the 16 course-data files on the isolated audit branch. It is not a claim that 640 photographs have been sourced or approved. No application image assets or code were changed by this scope clarification. Main remains untouched.
