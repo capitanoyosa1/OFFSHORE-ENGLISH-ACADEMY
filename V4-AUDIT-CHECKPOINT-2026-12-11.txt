@@ -1345,3 +1345,11 @@ POINT 7 — SECTION 20: FULL RUNTIME ASSET ↔ MANDATORY OFFLINE CACHE CROSS-CHE
 - Verified the 16 module-card photos are all distinct; the Service Worker includes all 16 module images and the 16 course-data scripts through CORE spreads. All listed scene and module assets exist in the repository.
 - This confirms file existence and precache configuration, not image decoding/rendering or offline behavior on an actual phone.
 - Section 20 complete. Point 7 advances from 72% to 74%. Cache key remains oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 21: PWA MANIFEST / SERVICE WORKER SCOPE / OFFLINE NAVIGATION — 2026-12-12 00:26 UTC
+- Parsed manifest.webmanifest and verified start_url './', scope './', display 'standalone', and both 192/512 PNG icon declarations. Both icon assets exist in the repository.
+- Verified index.html registers './sw.js' with default directory scope, matching the GitHub Pages project subpath and manifest scope.
+- Verified the active Service Worker claims clients on activation, uses the current versioned cache, handles same-origin GET requests cache-first, and serves cached index.html for offline navigation requests.
+- Combined with the previous mandatory scene-cache change, all runtime asset references are included in the install precache; external network-dependent services remain unavailable offline by design.
+- Section 21 complete. Point 7 advances from 74% to 76%. This is source/config validation only; actual Android install, standalone launch, update and offline navigation still require device acceptance. Production main/Pages untouched; no final ZIP generated.
