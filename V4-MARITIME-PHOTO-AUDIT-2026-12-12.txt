@@ -226,3 +226,38 @@ C. “OSV HOS Running Buck.jpg”
 - Status: additional valid alternative; visual review/local integration pending.
 
 No military or Coast Guard material is included in these candidates. The US flag visible on Fast Giant is a civil vessel registry/flag detail; the vessel is described by the source as an offshore supply vessel owned by a commercial offshore operator, not a military vessel.
+
+
+FIFTH RESEARCH PASS — FINAL CANDIDATE GATE (2026-12-12)
+
+WATCH — final decision on currently inspected options:
+- “Officer in the Bridge of a Cruise Ship, 2025” by Julian Lupyan has a verified CC0 1.0 license and a commercial cruise-ship context, but its Commons page/caption does not establish that the officer is actually looking out from the navigation bridge toward the sea. The available inspected visual did not satisfy the requested exact action. Do not approve solely on title/license; keep rejected for this specific term pending a more exact visual match.
+- “Officer standing on the navigation bridge, looking aft” (Q.S.T.S. Lusitania, circa 1905–1907), by Bedford Lemere & Co., is a real historical merchant passenger-ship photograph and its Commons page says “No known copyright restrictions.” However, the source explicitly requests citation to SMU DeGolyer Library and notes that a high-resolution version may be obtained for a fee. Its old archival appearance is not appropriate as the polished modern course image. Do not package without rights/quality review.
+- Source: https://commons.wikimedia.org/wiki/File:Officer_standing_on_the_navigation_bridge,_looking_aft_(8891974290).jpg
+- Result: no WATCH photo approved yet.
+
+HANDOVER:
+- Search pass did not locate a merchant-marine image meeting all three gates simultaneously: (1) two deck officers aboard a commercial vessel, (2) same rank demonstrable from visible insignia or reliable caption/context, and (3) rights permitting redistribution in a commercial app.
+- No substitute image is approved. Do not use the earlier thesis figure without permission and rank verification.
+
+BRIEFING:
+- Search pass did not locate an openly licensed, clearly merchant/offshore deck toolbox talk photograph that can be redistributed commercially. CHIRP and Swire report candidates remain permission-required and are not approved.
+- No substitute image is approved.
+
+UNDERWAY:
+- “OSV Fast Giant.jpg” remains the strongest candidate from the prior pass: actual offshore supply vessel in the Gulf of Mexico; creator GuavaTrain; CC0 1.0; commercial operator context. Source: https://commons.wikimedia.org/wiki/File:OSV_Fast_Giant.jpg
+- Additional CC0 OSV candidates (Kylie Williams and HOS Running Buck) remain alternatives. These are merchant/offshore vessels, not military.
+
+BINARY TRANSFER / IMPLEMENTATION BLOCKER:
+- Direct original-file links were exposed by the web viewer, but the current execution environment still refused the binary download (“URL not viewed in conversation” / inaccessible upload.wikimedia.org). No image bytes were obtained.
+- GitHub text-file APIs cannot safely upload JPEG bytes. No image asset has been created or committed.
+- Without local approved photo files, the term registry cannot be completed truthfully, the service-worker precache cannot be validated, and Android/offline behavior cannot be tested.
+- The current scene enhancer still uses broad keyword-based SCENES and the audio click handler can force a scene re-evaluation via pendingClick. The intended stable term-to-image registry remains unimplemented because the correct local images are not yet available.
+- No application source file, course data, or service worker was modified in this pass. No preview deployment was run. The isolated audit branch is the only branch updated; main remains untouched.
+
+FINAL STATUS FOR THIS WORK SESSION:
+- Research/audit documentation updated.
+- Merchant-only and same-rank constraints retained as hard acceptance criteria.
+- UNDERWAY has a strong CC0 commercial OSV candidate, not yet installed.
+- WATCH, HANDOVER and BRIEFING have no approved redistributable exact-match image.
+- The requested visual correction is NOT COMPLETE and must not be represented as deployed or verified.
