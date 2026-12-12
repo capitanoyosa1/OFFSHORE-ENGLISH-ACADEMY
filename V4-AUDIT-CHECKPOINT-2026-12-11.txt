@@ -1307,3 +1307,11 @@ POINT 7 — SECTION 15: GRAMMAR EXAMPLE / INTEGRATED EXAMPLE DEDUPLICATION — 2
 - Re-scanned all 256 grammar examples: 126 in Modules 01–08 and 130 in Modules 09–16; no duplicate within either half and no cross-half possible match.
 - All 128 lessons retain their three integrated examples. Updated course-data1.js through course-data8.js; refreshed Service Worker and README to oea-course-v4-audit-repair-20261211ay.
 - Section 15 complete. Point 7 advances from 63% to 65%. Exact-string uniqueness audit only; no human pedagogical sign-off or device test. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 16: VOCABULARY EXAMPLE / SPANISH TRANSLATION UNIQUENESS — 2026-12-12 00:16 UTC
+- Audited all 640 maritime vocabulary entries across the 128 lessons for duplicate English example sentences and duplicate Spanish translations.
+- Modules 01–08: 320 examples and 320 translations, no duplicates within the half. Modules 09–16: 320 examples and 320 translations, no duplicates within the half.
+- Cross-half membership check found no possible duplicate English example. Two Spanish translation candidates were exact-checked and were false positives; no exact duplicate remains across all 640 examples or all 640 translations.
+- Combined with previous scans, all 640 lesson English terms, 640 vocabulary examples and 640 Spanish translations are unique by exact text. This does not claim each vocabulary item already has its own dedicated image or that every pronunciation field is populated.
+- Section 16 complete. Point 7 advances from 65% to 67%. Cache key remains oea-course-v4-audit-repair-20261211ay. Production main/Pages untouched; no final ZIP generated.
