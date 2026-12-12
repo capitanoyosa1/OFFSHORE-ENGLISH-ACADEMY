@@ -335,3 +335,10 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Verified manifest start_url/scope './', standalone display, 192/512 icons and icon file existence. Confirmed index registers './sw.js' at matching project scope.
 - Verified Service Worker activation/client claim, versioned cache, same-origin GET cache-first behavior and cached index fallback for offline navigation. Runtime assets are now mandatory in precache.
 - Static configuration check only; Android installation/standalone/offline acceptance remains pending. Section 21 complete; point 7 advanced 74% → 76%. Cache key oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 22: SCRIPT / TRANSLATION / SPEAKING FLOW
+- Verified 16 course-data scripts load sequentially before lesson interaction, with no duplicate script references; assessment engine is available before learners open lessons.
+- Verified audio Listen/Repeat event routing, local dictionary → cached translation → online fallback, and offline missing-translation messaging.
+- Verified microphone speech recognition fills the speaking answer field, manual typing fallback exists, offline speaking answers can be queued, and online LanguageTool review is required to unlock. UI accurately discloses that this is transcript/grammar review, not phonetic scoring.
+- Section 22 complete; point 7 advanced 76% → 78%. Source-only; actual browser microphone/voice support remains device-dependent. Cache key oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
