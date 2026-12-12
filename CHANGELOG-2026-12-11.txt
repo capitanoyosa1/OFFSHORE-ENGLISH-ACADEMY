@@ -342,3 +342,9 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Verified audio Listen/Repeat event routing, local dictionary → cached translation → online fallback, and offline missing-translation messaging.
 - Verified microphone speech recognition fills the speaking answer field, manual typing fallback exists, offline speaking answers can be queued, and online LanguageTool review is required to unlock. UI accurately discloses that this is transcript/grammar review, not phonetic scoring.
 - Section 22 complete; point 7 advanced 76% → 78%. Source-only; actual browser microphone/voice support remains device-dependent. Cache key oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 23: FULL SECTION-TEST GENERATION SIMULATION
+- Simulated assessment-engine.js question generators against all 128 lessons: exactly 3,200 questions generated (25 per lesson, five in each of the five sections).
+- All generated questions had prompt/explanation text, 3 or 4 distinct options and exactly one correct answer. Reading questions use three options; Vocabulary/Listening/Dialogue/Grammar use four.
+- No missing or malformed generated questions found. Source/data simulation only, not browser click-through or human validation of all explanations. Section 23 complete; point 7 advanced 78% → 80%. Cache key oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
