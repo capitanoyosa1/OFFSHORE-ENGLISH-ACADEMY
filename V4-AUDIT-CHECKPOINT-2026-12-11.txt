@@ -1361,3 +1361,11 @@ POINT 7 — SECTION 22: SCRIPT DEPENDENCY / TRANSLATION / SPEAKING TRANSCRIPT PA
 - Verified Start Speaking uses English SpeechRecognition to fill the speaking-answer textarea, supports manual typing if recognition is unavailable, and refuses microphone recognition offline. submitSpeaking queues typed/transcribed answers offline and keeps the lesson locked pending online LanguageTool review.
 - Confirmed the UI correctly discloses that speech recognition/transcript similarity is not phonetic pronunciation scoring. Do not describe this as acoustic pronunciation assessment; that remains an advanced capability gap.
 - Section 22 complete. Point 7 advances from 76% to 78%. Source-level interaction-path check only; browser microphone/voice availability remains device-dependent. Cache key remains oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 23: FULL 3,200-QUESTION SECTION-TEST GENERATION SIMULATION — 2026-12-12 00:30 UTC
+- Reproduced assessment-engine.js stableOptions() and all five question generators against all 128 lesson data objects.
+- Generated exactly 25 questions per lesson: 5 Vocabulary, 5 Listening, 5 Dialogue, 5 Reading and 5 Grammar = 3,200 questions total.
+- Every generated question had non-empty prompt and explanation, 3 or 4 distinct options, and exactly one option marked correct. Reading contributes three options per question (640 questions); the other four sections contribute four options per question (2,560 questions).
+- No missing section or malformed generated question found in either half (1,600 generated questions per 8 modules).
+- Section 23 complete. Point 7 advances from 78% to 80%. This is a source/data simulation of the generator, not a browser click-through or human validation of every answer explanation. Cache key remains oea-course-v4-audit-repair-20261211az. Production main/Pages untouched; no final ZIP generated.
