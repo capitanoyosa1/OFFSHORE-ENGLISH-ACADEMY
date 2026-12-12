@@ -1429,3 +1429,9 @@ POINT 7 — SECTION 31: WEAK-QUESTION IDENTITY / COURSE UPDATE CONSISTENCY — 2
 - Fixed updateMastery() to associate each record with a stable content identity built from the question prompt, audio stimulus and sorted option text. A record is reused only when that identity matches; changed or legacy-unidentified questions start fresh, and obsolete positions are not carried into the new mastery object.
 - Preserved section scores and last-attempt scores, all other learner storage keys, and the existing two-consecutive-correct rule for genuine weak points. No broad progress reset or migration was performed.
 - Bumped the Service Worker cache to oea-course-v4-audit-repair-20261212c and aligned README. Source-level regression checks and content-identity simulations still needed; real browser/device acceptance remains outstanding. Section 31 complete. Point 7 advances from 94% to 96%. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 32: ANSWER-KEY IDENTITY AND MASTERY VALIDATION — 2026-12-12
+- Performed a second-pass validation of the section-31 question fingerprint. Identified one remaining edge case: the identity included the option text but not which option was marked correct. A course update could change the answer key while keeping the same prompt/audio/options, allowing old mastery to carry over incorrectly.
+- Extended the identity to include each option's correctness flag, sorted together with its text. Mastery is now retained only when the prompt, audio stimulus, option text and correct-answer mapping all match.
+- Existing best section scores and learner progress keys remain unchanged. Bumped Service Worker cache to oea-course-v4-audit-repair-20261212d and aligned README. Source-level identity checks complete; device/browser acceptance remains outstanding. Section 32 complete. Point 7 advances from 96% to 98%. Production main/Pages untouched; no final ZIP generated.
