@@ -401,3 +401,9 @@ V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 31
 V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 32
 - Strengthened the weak-question identity fingerprint to include the correct-answer mapping as well as prompt, audio and option text. Changed answer keys can no longer inherit mastery from an earlier course version.
 - Preserved saved scores and progress keys. Updated Service Worker cache and README to oea-course-v4-audit-repair-20261212d. Browser/device acceptance remains pending. Point 7: 98%.
+
+
+V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 33 / POINT 7 COMPLETE
+- Final cross-file check confirmed assessment generator keys match the completion gate; all five section tests (5 questions each, >=80% plus mastery), writing/speaking review states, pending queue, 15-question comprehensive exam (>=85%), manual confirmation, idempotent points, and sequential locks are aligned.
+- Confirmed the active assessment engine is precached and exit-exam cleanup clears private attempt state. Point 7 source audit: 100%.
+- Android/browser end-to-end, microphone, offline/online, quota, multi-tab and update/restore acceptance remain pending. Production main/Pages untouched; no final ZIP generated.
