@@ -121,3 +121,44 @@ Status: preferred candidate; crop/visual treatment and local integration still p
 
 IMPORTANT IMPLEMENTATION BLOCKER
 The image sources and candidate photographs have been inspected in the web viewer, but the binary image downloads could not be transferred into the repository from this execution environment. Therefore none of these four images has been committed as an application asset, none is yet in the service-worker cache, and no deployed visual fix is claimed. Do not use a remote hotlink as a substitute for the offline asset requirement.
+
+USER REQUIREMENT UPDATE — MERCHANT MARINE ONLY (2026-12-12)
+The user explicitly requires:
+- NO Navy, armed forces, military vessels, coast guard, naval personnel, naval exercises or military photographs anywhere in this academy's maritime vocabulary imagery.
+- Use merchant marine / commercial shipping / offshore industry only (merchant cargo ships, passenger ships, offshore supply vessels, commercial crew and officers).
+- HANDOVER must visibly show TWO MERCHANT-MARINE DECK OFFICERS OF THE SAME RANK handing over the watch. Both must be represented as peers; rank insignia/epaulettes should match where visible. The scene should show the outgoing and relieving officer exchanging/reviewing the watch information at a bridge chart table/logbook. Do not use a Master handing over to a Chief Officer, a senior officer briefing a junior, or two officers whose rank equality cannot be established.
+- Reject all earlier military/Navy/Coast Guard candidates in this audit, including the U.S. Navy bridge/watch photos, U.S. Navy briefing photo, U.S. Coast Guard briefing photo and U.S. Navy ship underway photo. They must never be integrated in the application, even if public domain.
+
+MERCHANT-MARINE RESEARCH — CURRENT CANDIDATES
+1. WATCH:
+- Candidate: “Officer in the Bridge of a Cruise Ship, 2025” by Julian Lupyan.
+- Source: https://commons.wikimedia.org/wiki/File:Officer_in_the_Bridge_of_a_Cruise_Ship,_2025.jpg
+- Commercial passenger vessel / merchant marine context; photographer's own work; CC0 1.0.
+- Candidate remains subject to full-resolution visual inspection for the requested action (officer looking toward the sea) and crop approval. This replaces the Navy candidate and is the only currently acceptable watch candidate in this record.
+
+2. HANDOVER:
+- Search located a thesis figure titled “OOW changing over watch as per company SMS checklist” (two uniformed maritime officers at a bridge chart table reviewing a checklist/logbook):
+  https://www.theseus.fi/bitstream/handle/10024/868024/Thesis-%20Handing%20over%20Navigation%20watch%20at%20sea%20by%20Mohammed%20Mozumder.pdf?sequence=2#page=2
+- The visual description is close to the required merchant bridge watch handover, but the publication's image reuse rights are not established, and equal rank is not conclusively verified from available text. NOT APPROVED for app use.
+- Keep searching for an openly licensed or permission-cleared merchant-marine photograph showing two officers with matching rank insignia. If no such photo is found, do not substitute a naval image or a mismatched-rank scene. Report the blocker honestly.
+
+3. BRIEFING:
+- Reject the prior Navy and Coast Guard briefing photographs.
+- Search results include commercial merchant-marine stock photography, but no specific openly licensed image with verified reuse rights has yet been approved.
+- Continue looking for a merchant ship/offshore officer briefing a group of merchant crew aboard a commercial vessel. Must not be a classroom illustration or generic corporate meeting.
+
+4. UNDERWAY:
+- Candidate: “OSV Harvey Condor.jpg” by GuavaTrain.
+- Source: https://commons.wikimedia.org/wiki/File:OSV_Harvey_Condor.jpg
+- Real offshore supply vessel underway; own work; CC0 1.0.
+- This is a merchant/offshore vessel and is an acceptable semantic candidate, subject to final visual/crop check.
+
+WATCHKEEPING CONTEXT
+- IMO SMCP B1/1 remains the reference for the communication content of watch handover; the imagery itself must depict merchant marine officers only.
+- A watch handover is a formal transfer of responsibility between the outgoing and relieving officer. The relieving officer must be fully briefed and understand the navigational situation before accepting the watch.
+- Source for merchant watch handover procedure located during this search: https://assets.eu.ctfassets.net/jchk06tdml2i/6Jswvno7jDSn4ayVD9kOxu/59100454047299edd36dac3f1dc1cf6e/Guidances_GTM_web.pdf#page=189
+
+STATUS
+- The Navy and Coast Guard candidates recorded earlier are now explicitly REJECTED by user requirement.
+- No new merchant-marine photographs have yet been committed as application assets.
+- No application code or deployed visual correction is claimed.
