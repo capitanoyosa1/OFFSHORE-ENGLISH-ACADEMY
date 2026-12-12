@@ -285,3 +285,28 @@ Acceptance criteria apply to all 640 entries:
 8. Track every entry in a 640-row audit register with term, module, lesson, intended meaning, candidate/source, license/permission, visual-match decision, asset filename, and status. Unapproved terms remain visibly pending; do not fill gaps with invented or semantically incorrect photos.
 
 This count is based on the vocabulary arrays in the 16 course-data files on the isolated audit branch. It is not a claim that 640 photographs have been sourced or approved. No application image assets or code were changed by this scope clarification. Main remains untouched.
+
+
+THIRD IMPLEMENTATION PASS — COMPLETE REGISTER AND FAIL-CLOSED TERM DISPLAY (2026-12-12)
+
+Verified inventory:
+- Parsed course-data1.js through course-data16.js from this branch.
+- 16 modules; 640 vocabulary records; 640 unique English headwords; 0 exact duplicate headwords.
+- Created V4-MARITIME-PHOTO-REGISTER-640-2026-12-12.csv. Every entry is PENDING and includes fields for source, author, license, local asset path and visual approval. This is an inventory, not evidence that images have been sourced.
+
+Code change committed to js/oea-scene-enhancer.js:
+- Added an explicit TERM_IMAGES registry, intentionally empty until approved local assets exist.
+- Term playback now performs exact normalized-headword lookup only.
+- If no approved mapping exists, the term image is hidden; it no longer falls back to a generic lesson scene or technical-explanation.jpg.
+- Replaying [data-speak] while the bubble is in term mode no longer marks the scene as pending/reselectable.
+- Instructor/lesson scene behavior remains on its separate branch.
+
+Commit for register: 441b4ce57e71f7d5481abb17e00a24d801e265b3
+Commit for scene-enhancer change: 6319bfdc903d33047e6db6a9bd843081fc17ed24
+
+LIMITATIONS / NEXT ACCEPTANCE GATES:
+- No photograph binaries have been committed as vocabulary assets in this pass.
+- TERM_IMAGES remains empty by design; term photographs will remain hidden until approved assets are mapped.
+- Service-worker precache has not yet been expanded for term photos because there are no approved local term-photo assets to cache.
+- Runtime/browser/Android/offline tests have not yet been run; do not claim these fixes are deployment-verified.
+- Next work: source and rights-check genuinely civilian commercial maritime photos, inspect every candidate against each term, then add local assets and deterministic mappings in controlled batches.
