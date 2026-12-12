@@ -1299,3 +1299,11 @@ POINT 7 — SECTION 14: READING COMPREHENSION QUESTION UNIQUENESS — 2026-12-12
 - No duplicate comprehension question text was found within either half. One cross-half Bloom candidate was exact-checked and was a false positive; no exact duplicate remains across all 640 comprehension questions.
 - All questions had already passed the separate structure check for non-empty question text, distinct answer options and valid correct-answer index.
 - Section 14 complete. Point 7 advances from 61% to 63%. This confirms exact-string uniqueness and answer-key structure, not full pedagogical quality review. Cache key remains oea-course-v4-audit-repair-20261211ax. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 15: GRAMMAR EXAMPLE / INTEGRATED EXAMPLE DEDUPLICATION — 2026-12-12 00:14 UTC
+- Scanned all grammar.examples and grammar.integratedExamples in 128 lessons. Found 23 repeated integrated-example text strings concentrated in Modules 01–08; 45 repeated occurrences were replaced with lesson-specific examples matched to the grammar focus and maritime context.
+- Re-scanned all 384 integrated examples: 192 in Modules 01–08 and 192 in Modules 09–16; no duplicate within either half and no cross-half possible match.
+- Re-scanned all 256 grammar examples: 126 in Modules 01–08 and 130 in Modules 09–16; no duplicate within either half and no cross-half possible match.
+- All 128 lessons retain their three integrated examples. Updated course-data1.js through course-data8.js; refreshed Service Worker and README to oea-course-v4-audit-repair-20261211ay.
+- Section 15 complete. Point 7 advances from 63% to 65%. Exact-string uniqueness audit only; no human pedagogical sign-off or device test. Production main/Pages untouched; no final ZIP generated.
