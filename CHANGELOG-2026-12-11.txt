@@ -304,3 +304,8 @@ PUNTO 3 — CERRADO (2026-12-11)
 - Replaced 45 repeated integrated-example occurrences from 23 repeated text patterns across Modules 01–08 with lesson-specific grammar examples.
 - Re-audited 384 integrated examples and 256 grammar examples across all 128 lessons; no exact duplicates within either half or across all modules. All lessons retain three integrated examples.
 - Cache key and README aligned at oea-course-v4-audit-repair-20261211ay. Exact-string uniqueness only, not human quality sign-off. Section 15 complete; point 7 advanced 63% → 65%. Production main/Pages untouched; no final ZIP generated.
+
+
+2026-12-12 — POINT 7 SECTION 16: VOCABULARY EXAMPLE / TRANSLATION UNIQUENESS
+- Checked all 640 maritime vocabulary examples and 640 Spanish translations across 128 lessons. No exact duplicate within either 8-module half or across all modules; possible Bloom candidates were exact-checked as false positives.
+- Combined with the prior scan, all 640 English lesson terms, examples and Spanish translations are unique by exact text. Dedicated per-term imagery and complete pronunciation coverage remain separate open requirements. Section 16 complete; point 7 advanced 65% → 67%. Cache key oea-course-v4-audit-repair-20261211ay. Production main/Pages untouched; no final ZIP generated.
