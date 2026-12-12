@@ -21,6 +21,10 @@
   let lastSrc = '';
   let lastMode = '';
   let pendingClick = false;
+  // Empty until a photograph has passed visual, rights and local-asset review.
+  // Keys are exact normalized English vocabulary headwords; never use lesson fallback.
+  const TERM_IMAGES = Object.freeze({});
+  const normalizeTerm = value => String(value || '').trim().toLowerCase().replace(/\\s+/g, ' ');
 
   function getLessonText() {
     return [
@@ -62,21 +66,34 @@
     if (!phrase) return;
     const mode = bubble.classList.contains('term-mode') ? 'term' : 'instructor';
     const modeChanged = mode !== lastMode;
-    if (phrase !== lastPhrase || pendingClick || modeChanged) {
-      const lesson = getLessonText();
-      const src = chooseScene(lesson, phrase);
+    if (phrase !== lastPhrase || (mode === 'instructor' && pendingClick) || modeChanged) {
       lastPhrase = phrase;
       lastMode = mode;
       pendingClick = false;
-      if (src !== lastSrc || modeChanged) {
-        lastSrc = src;
-        if (mode === 'term') {
+      if (mode === 'term') {
+        // Fail closed: an unapproved term never inherits a broad lesson scene.
+        const termKey = normalizeTerm(phrase);
+        const src = TERM_IMAGES[termKey];
+        bubble.style.backgroundImage = '';
+        if (!src) {
+          img.removeAttribute('src');
+          img.style.visibility = 'hidden';
+          img.alt = 'No approved photograph is assigned to this maritime term yet.';
+          lastSrc = '';
+          return;
+        }
+        if (src !== lastSrc || modeChanged) {
+          lastSrc = src;
           img.onerror = () => { img.onerror = null; img.style.visibility = 'hidden'; };
           img.onload = () => { img.style.visibility = 'visible'; };
           img.src = src;
-          img.alt = 'Maritime term context image';
-          bubble.style.backgroundImage = '';
-        } else {
+          img.alt = 'Approved photograph for the maritime term ' + termKey;
+          img.style.visibility = 'visible';
+        }
+      } else {
+        const src = chooseScene(getLessonText(), phrase);
+        if (src !== lastSrc || modeChanged) {
+          lastSrc = src;
           bubble.style.backgroundImage = `linear-gradient(90deg, rgba(16,45,67,.94), rgba(16,45,67,.78)), url("${src}")`;
           bubble.style.backgroundSize = 'cover';
           bubble.style.backgroundPosition = 'center';
@@ -88,7 +105,9 @@
   observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'], characterData: true });
   document.addEventListener('click', event => {
     if (event.target.closest('[data-speak]')) {
-      pendingClick = true;
+      const bubble = document.getElementById('oeaSpeakingBubble');
+      // Replaying a vocabulary term must not trigger a new scene/image selection.
+      if (!bubble?.classList.contains('term-mode')) pendingClick = true;
       requestAnimationFrame(applyScene);
       setTimeout(applyScene, 100);
       setTimeout(applyScene, 260);
