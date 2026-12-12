@@ -197,6 +197,8 @@ function installExamExit(){
 function exitExam(){
  if(!confirm('Exit this exam? All answers in this unfinished attempt will be discarded. You will return to the lesson material and must start a new attempt. Previously completed lessons and earned ship parts will remain.'))return;
  const exam=$('#examContent');if(exam){exam.replaceChildren();delete exam.dataset.oeaExit;}
+ // Clear the private lexical exam data as well as the legacy window property.
+ if(typeof currentExamData!=='undefined')currentExamData=null;
  window.currentExamData=null;
  if(typeof examMode!=='undefined')examMode=false;
  $('#tabs')?.classList.remove('hidden');
