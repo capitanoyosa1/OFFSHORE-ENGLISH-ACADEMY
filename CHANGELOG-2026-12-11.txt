@@ -369,3 +369,9 @@ V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 26
 - Inventoried localStorage use across the active application scripts. No localStorage.clear() or removeItem() calls were found.
 - Recorded the existing namespaces for lesson completion, points, reviews, pending work, language-error tracking, section tests, comprehensive exams, quiz rewards, translations and ship-part rewards. No progress key was renamed or cleared.
 - Service Worker cache updates remain separate from learner localStorage. Source-level inventory only; browser quota, Android eviction and update/restore acceptance remain pending. Point 7: 86%.
+
+
+V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 27
+- Corrected the exit-exam handler to clear the private lexical currentExamData introduced in section 25; it previously cleared only the now-unused window property.
+- Preserved confirmation, active exam DOM reset, examMode reset and existing progress storage. No learner progress keys changed.
+- Updated Service Worker cache key and README to oea-course-v4-audit-repair-20261212b. Device/browser acceptance remains pending. Point 7: 88%.
