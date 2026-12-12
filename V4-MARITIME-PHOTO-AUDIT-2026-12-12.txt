@@ -198,3 +198,31 @@ IMPLEMENTATION STATUS UPDATE
 - The apparent same-rank HANDOVER photo was actually a scan of documents, so HANDOVER remains unresolved.
 - The CHIRP and Swire briefing photographs are promising real offshore scenes but cannot be redistributed without confirmed permission.
 - No binary image has been added; no code or service-worker cache has been changed; no deployment has been run. Continue to preserve the original main branch.
+
+
+FOURTH RESEARCH PASS — OFFSHORE UNDERWAY OPTIONS (2026-12-12)
+
+UNDERWAY — additional CC0 merchant/offshore candidates verified:
+A. “OSV Fast Giant.jpg”
+- Source: https://commons.wikimedia.org/wiki/File:OSV_Fast_Giant.jpg
+- Description: offshore supply vessel Fast Giant underway in the Gulf of Mexico, approximately 100 miles off Texas; owned by Edison Chouest Offshore.
+- Author: GuavaTrain, own work, 28 May 2024.
+- License: CC0 1.0, confirmed on Commons page.
+- Visual check: inspected preview; full offshore supply vessel clearly visible on open water with wake/waterline. Strong direct semantic match for UNDERWAY and relevant to the academy's offshore vessel context.
+- Status: preferred candidate for UNDERWAY pending local download, crop/quality check and integration.
+
+B. “OSV Kylie Williams.jpg”
+- Source: https://commons.wikimedia.org/wiki/File:OSV_Kylie_Williams.jpg
+- Description: offshore supply vessel Kylie Williams underway near Morgan City/Amelia, Louisiana; owned by Aries Marine Corporation.
+- Author: GuavaTrain, own work, 20 March 2024.
+- License: CC0 1.0, confirmed on Commons page.
+- Status: additional valid alternative; visual review/local integration pending.
+
+C. “OSV HOS Running Buck.jpg”
+- Source: https://commons.wikimedia.org/wiki/File:OSV_HOS_Running_Buck.jpg
+- Description: offshore supply vessel HOS Running Buck underway on Bayou Lafourche in Port Fourchon, Louisiana; owned by Hornbeck Offshore Services.
+- Author: GuavaTrain, own work, 1 June 2024.
+- License: CC0 1.0, confirmed on Commons page.
+- Status: additional valid alternative; visual review/local integration pending.
+
+No military or Coast Guard material is included in these candidates. The US flag visible on Fast Giant is a civil vessel registry/flag detail; the vessel is described by the source as an offshore supply vessel owned by a commercial offshore operator, not a military vessel.
