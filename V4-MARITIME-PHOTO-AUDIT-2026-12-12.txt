@@ -310,3 +310,6 @@ LIMITATIONS / NEXT ACCEPTANCE GATES:
 - Service-worker precache has not yet been expanded for term photos because there are no approved local term-photo assets to cache.
 - Runtime/browser/Android/offline tests have not yet been run; do not claim these fixes are deployment-verified.
 - Next work: source and rights-check genuinely civilian commercial maritime photos, inspect every candidate against each term, then add local assets and deterministic mappings in controlled batches.
+
+- Follow-up static review caught and corrected an escaping issue in the whitespace normalizer used for exact vocabulary keys. The normalizer now collapses actual whitespace with the JavaScript expression replace(/\s+/g, ' ').
+- Normalizer correction commit: b55a53ad311fb1a07faf28e6c045d729c75e83d0.
