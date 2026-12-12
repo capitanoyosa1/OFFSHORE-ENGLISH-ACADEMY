@@ -386,3 +386,8 @@ V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 28
 V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 29
 - Verified pending review sync runs at online startup and on reconnection; responses are applied only if their exact attempt is still current, failures remain queued, and newer attempts receive a later retry.
 - No code change required. Real network interruption, background suspension, multi-tab and Android persistence acceptance remain pending. Point 7: 92%.
+
+
+V4 AUDIT REPAIR — 12 DECEMBER 2026 · SECTION 30
+- Verified the language-error tracker is idempotent per attempt, resets a recurring issue's clean streak, and requires two consecutive reviews without that issue before mastery.
+- Lesson review completion requires saved done status, no pending item and zero unresolved tracked issue types. No code change required; human relevance review and device acceptance remain pending. Point 7: 94%.
