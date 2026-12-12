@@ -1329,3 +1329,11 @@ POINT 7 — SECTION 18: TERM-IMAGE / PRONUNCIATION ASSET INVENTORY — 2026-12-1
 - Audited the current repository asset tree: 39 image assets total, consisting of instructor poses, cover/icon/scene imagery and 16 module photos. No individual term-image library or term-image mapping exists; index.html and oea-update.js contain no termImage/wordImage/vocabularyImage mapping hooks.
 - Audio playback remains available through speech synthesis, so blank written pronunciation is not the same as missing audio. The specific requested feature of a correct individual image for each maritime term remains unimplemented and must not be reported as complete.
 - Section 18 inventory complete. Point 7 advances from 69% to 70% for this verified gap assessment. Dedicated term imagery remains an open implementation item. Production main/Pages untouched; no final ZIP generated.
+
+
+POINT 7 — SECTION 19: MAKE ALL LESSON SCENE IMAGES REQUIRED FOR OFFLINE INSTALL — 2026-12-12 00:22 UTC
+- Found ten scene images were in OPTIONAL_SCENES and fetched best-effort after CORE cache.addAll(). This could silently leave a lesson scene unavailable offline even when the PWA install appeared successful.
+- Changed Service Worker installation to cache.addAll([...CORE, ...OPTIONAL_SCENES]) and removed the best-effort optional fetch loop. A new install now succeeds only when all required course, module and scene assets are cached; this avoids silently incomplete offline installs.
+- Verified all 27 directly listed assets from CORE/OPTIONAL_SCENES exist in the repository tree, with no missing paths. MODULE_IMAGES and the 16 course-data files remain included through the CORE spreads.
+- Bumped cache key to oea-course-v4-audit-repair-20261211az and aligned README.txt. Static source/tree validation only; actual offline install still needs Chrome Android acceptance.
+- Section 19 complete. Point 7 advances from 70% to 72%. Production main/Pages untouched; no final ZIP generated.
