@@ -57,3 +57,31 @@ IMPLEMENTATION STATUS
 - No application code or deployed preview is claimed corrected by this record.
 - Do not mark the image task complete until the assets are downloaded, checked, committed locally, mapped deterministically to the relevant terms, included in the service-worker cache, and verified on Android/offline.
 - Extend this exact source/meaning/license audit to all 640 lesson terms and any glossary terms that need their own image.
+
+CODE AUDIT — ROOT CAUSE FOUND (2026-12-12)
+Files inspected on the working branch:
+- js/oea-scene-enhancer.js
+- index.html
+- sw.js
+- course-data1.js
+
+Findings:
+1. The current scene enhancer has a generic SCENES keyword list (bridge, safety, engine, deck, platform, radio, etc.). It does not contain a term-to-photo dictionary for individual vocabulary entries.
+2. In term playback mode, applyScene() still calls chooseScene(lesson, phrase). If the spoken word does not match a narrow keyword rule, the code falls back to a broad lesson-level scene or assets/technical-explanation.jpg. This explains why a term can display a related-but-wrong generic image.
+3. The click handler sets pendingClick for every [data-speak] click. The intended behaviour must instead be deterministic: a given vocabulary item must always resolve to the same approved image; replaying audio must not rotate, reselect or replace that image.
+4. sw.js caches the 16 module photographs and a set of broad scene photographs. It does not yet cache a dedicated four-image vocabulary set for WATCH, HANDOVER, BRIEFING and UNDERWAY.
+5. course-data1.js contains the vocabulary entries watch, handover, logbook and briefing in its later lesson content, and underway among the bridge/navigation terminology. The exact vocabulary objects and their lesson IDs must be mapped by stable keys, not by matching arbitrary fragments of the spoken phrase.
+6. Existing module photographs (including 02_navigation-watch.jpg and 03_safety-briefing.jpg) are candidates only. Their visual contents have not been inspected in this audit session; filenames are not proof of semantic match and they are NOT approved as term images.
+
+IMPLEMENTATION DECISION
+- Do not point the term player at a generic SCENES item.
+- Add an explicit, stable term-image registry keyed by normalized vocabulary term (and, where necessary, lesson/module ID).
+- Add a term-specific image only after inspecting the actual photograph and confirming its source, license and semantic match.
+- Make the term image persist unchanged through repeated audio playback; change only when a different vocabulary item is selected.
+- Add every approved local image path to the service-worker precache list and verify cache installation succeeds.
+- Do not use remote hotlinks as the offline solution. Wikimedia Commons recommends downloading and hosting the approved file locally for control and reliability; licensing/attribution requirements still apply.
+- No application code was changed in this audit step. No preview deployment was run. main remains untouched.
+
+REFERENCE NOTES
+- IMO SMCP B1/1 covers handing over the watch, including briefing on position, movement and draft; B1/1.13 addresses handing and taking over the watch.
+- Wikimedia Commons reuse guidance recommends downloading files for reuse and retaining compliance with each file's license/attribution terms.
