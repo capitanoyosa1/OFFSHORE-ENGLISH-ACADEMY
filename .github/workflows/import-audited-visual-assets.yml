@@ -1,0 +1,65 @@
+name: Import audited OEA visual assets
+on:
+  push:
+    branches:
+      - integration-audited-v4
+    paths:
+      - ".github/workflows/import-audited-visual-assets.yml"
+  workflow_dispatch:
+    inputs:
+      confirm_import:
+        description: "Type IMPORT to copy audited visual assets from the test repository"
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  import:
+    if: ${{ github.event_name == 'push' || inputs.confirm_import == 'IMPORT' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: integration-audited-v4
+          fetch-depth: 0
+      - name: Check out audited source assets
+        uses: actions/checkout@v4
+        with:
+          repository: capitanoyosa1/OFFSHORE-ENGLISH-ACADEMY-TEST
+          ref: image-inventory-audit-2026-12-15
+          path: source-assets
+          fetch-depth: 1
+      - name: Validate and copy approved visual batches
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="source-assets/assets"
+          test -d "$src/generated_batches"
+          png_count=$(find "$src/generated_batches" -type f -name '*.png' | wc -l)
+          test "$png_count" -eq 643
+          mkdir -p assets
+          rm -rf assets/generated_batches assets/module-photos assets/terms
+          cp -a "$src/generated_batches" assets/generated_batches
+          cp -a "$src/module-photos" assets/module-photos
+          cp -a "$src/terms" assets/terms
+          for f in 01_mesa_de_cartas.jpg 02_controles_de_proa.jpg 03_consola_dp.jpg 04_socaire.jpg 05_cubierta.jpg 06_departamento_de_maquinas.jpg 07_cocina.jpg 08_instruccion_general_monitor.jpg; do
+            test -s "$src/$f"
+            cp "$src/$f" "assets/$f"
+          done
+          copied=$(find assets/generated_batches -type f -name '*.png' | wc -l)
+          test "$copied" -eq 643
+          echo "Validated and copied $copied approved batch images."
+      - name: Commit visual assets to integration branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/generated_batches assets/module-photos assets/terms assets/01_mesa_de_cartas.jpg assets/02_controles_de_proa.jpg assets/03_consola_dp.jpg assets/04_socaire.jpg assets/05_cubierta.jpg assets/06_departamento_de_maquinas.jpg assets/07_cocina.jpg assets/08_instruccion_general_monitor.jpg
+          if git diff --cached --quiet; then
+            echo "No visual asset changes to import."
+            exit 0
+          fi
+          git commit -m "Import approved visual assets and batches 13-38"
+          git push origin HEAD:integration-audited-v4
