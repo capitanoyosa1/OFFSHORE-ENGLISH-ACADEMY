@@ -39,3 +39,11 @@ Track each term as pending, generated, reviewed, rejected, or user-approved. Nev
 - In Captain-to-Captain handover, both people must be Captains/Masters of the same rank and position: the outgoing Captain and incoming Captain. The exchange is strictly between those two Captains; do not depict a junior officer as the person receiving or handing over command.
 - Show both Captains in their correct Captain attire: black uniform and Captain's cap, with matching rank insignia. The instructor or other crew may appear only as observers/supporting participants when appropriate, not as one of the two people exchanging command.
 - The current handover draft with two white-shirted officers is not approved and must be replaced.
+
+## 8. Captain versus deck-officer scene placement
+
+- The Captain character (black formal Captain's uniform and white Captain's cap) is shown in the bridge for command, navigation, bridge-management, and Captain-specific scenes.
+- On open decks and other working deck areas, depict deck officers (Chief Officer/First Officer, Second Officer, Third Officer) in the appropriate officer uniform or operational PPE for the task. Do not place the Captain character in deck-work scenes by default.
+- If a deck scene requires an officer leading or supervising, choose the appropriate deck-officer career stage of the user and/or the instructor as an officer, matching rank to responsibility.
+- This is a scene-placement rule, not an absolute ban: include the Captain on deck only when the real procedure or scenario specifically requires the Master to be there.
+- Preserve the established visual identity and rank distinctions: black Captain's suit and cap for Captain scenes on the bridge; white officer uniforms for deck-officer scenes, with task-appropriate PPE when working.
