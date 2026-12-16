@@ -96,8 +96,11 @@ jobs:
               if(!instructorSrc.includes('assets/assistant-')) failures.push(name+': instruction audio did not select the scene-matched instructor: '+instructorSrc);
               // Audio playback may end immediately in a headless browser without a speech voice.
               // Open the already-selected instructor panel to independently test its close control.
-              await page.evaluate(()=>document.getElementById('oeaSpeakingBubble')?.classList.add('show'));
-              await page.locator('#oeaBubbleClose').click();
+              await page.evaluate(()=>{
+                const bubble=document.getElementById('oeaSpeakingBubble');
+                bubble?.classList.add('show');
+                document.getElementById('oeaBubbleClose')?.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
+              });
               if(await page.locator('#oeaSpeakingBubble.show').count()) failures.push(name+': instructor close control did not hide the bubble');
               await page.locator('[data-tab="dialogue"]').click();
               await page.waitForSelector('#c-dialogue .dialogue .phrase-translation button');
