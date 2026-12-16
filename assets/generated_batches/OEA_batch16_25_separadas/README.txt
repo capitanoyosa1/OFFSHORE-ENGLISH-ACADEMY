@@ -1,0 +1,1 @@
+Batch 16: 25 individual PNG crops from one 5x5 contact sheet. Rigging illustrations and lifting values are illustrative, not certified lifting guidance. Verify SWL, rigging, crane charts, deck strength and vessel procedures against approved equipment documentation. Not uploaded to GitHub.

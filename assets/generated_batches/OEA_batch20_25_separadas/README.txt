@@ -1,0 +1,1 @@
+Batch 20: 25 individual PNG crops from one 5x5 contact sheet. Transfer capacities, rates, tank quantities and cargo acceptance examples are illustrative only, not approved Saavedra Tide procedures or equipment ratings. Validate against cargo manuals, tank plans and company procedures. Not uploaded to GitHub.

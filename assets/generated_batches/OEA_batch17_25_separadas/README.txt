@@ -1,0 +1,1 @@
+Batch 17: 25 individual PNG crops from a 5x5 generated contact sheet. DP values, weather criteria, load readings, alarms and equipment states are illustrative and not vessel-specific operating limits or approved DP guidance. Validate against Saavedra Tide's actual manuals and FMEA. Not uploaded to GitHub.

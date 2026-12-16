@@ -1,0 +1,1 @@
+Batch 18: 25 individual PNG crops from one 5x5 contact sheet. Navigation and DP values are illustrative only; no operational limits or settings for Saavedra Tide are implied. Verify actual DP FMEA, manuals, radar/ARPA configuration and bridge procedures before use. Not uploaded to GitHub.

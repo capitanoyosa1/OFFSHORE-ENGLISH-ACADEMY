@@ -1,0 +1,1 @@
+Batch 31: 25 individual PNG crops from one 5x5 contact sheet. Illustrative training visuals only. Gauge readings, hydraulic pressure, stock status, ETA/ETD, approvals and maintenance status are not actual Saavedra Tide data or operational instructions. Verify all technical values and procedures against vessel manuals and company SMS. Not uploaded to GitHub.

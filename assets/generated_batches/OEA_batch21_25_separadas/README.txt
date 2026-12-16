@@ -1,0 +1,1 @@
+Batch 21: 25 individual PNG crops from a single 5x5 contact sheet. Tank/valve/pressure ratings, cargo compatibility, transfer rates and procedures are illustrative, not vessel-specific or approved operating limits. Validate against cargo manuals, hose certificates, tank plans and company procedures. Not uploaded to GitHub.

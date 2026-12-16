@@ -1,0 +1,26 @@
+﻿manifest_row,term,png_file,source
+842,operational picture,operational-picture.png,cropped from 5x5 generated sheet
+843,emergency debrief,emergency-debrief.png,cropped from 5x5 generated sheet
+844,fog signal,fog-signal.png,cropped from 5x5 generated sheet
+845,echo-sounder trace,echo-sounder-trace.png,cropped from 5x5 generated sheet
+846,gyro error,gyro-error.png,cropped from 5x5 generated sheet
+847,compass deviation card,compass-deviation-card.png,cropped from 5x5 generated sheet
+848,parallel index line,parallel-index-line.png,cropped from 5x5 generated sheet
+849,station-keeping margin,station-keeping-margin.png,cropped from 5x5 generated sheet
+850,weathervaning mode,weathervaning-mode.png,cropped from 5x5 generated sheet
+851,position excursion,position-excursion.png,cropped from 5x5 generated sheet
+852,environmental force imbalance,environmental-force-imbalance.png,cropped from 5x5 generated sheet
+853,motor current spike,motor-current-spike.png,cropped from 5x5 generated sheet
+854,propeller pitch demand,propeller-pitch-demand.png,cropped from 5x5 generated sheet
+855,thrust loss,thrust-loss.png,cropped from 5x5 generated sheet
+856,thruster unavailable alarm,thruster-unavailable-alarm.png,cropped from 5x5 generated sheet
+857,offset limit,offset-limit.png,cropped from 5x5 generated sheet
+858,drive-off alert,drive-off-alert.png,cropped from 5x5 generated sheet
+859,drift-off warning,drift-off-warning.png,cropped from 5x5 generated sheet
+860,reference rejection,reference-rejection.png,cropped from 5x5 generated sheet
+861,consequence analysis,consequence-analysis.png,cropped from 5x5 generated sheet
+862,redundancy group,redundancy-group.png,cropped from 5x5 generated sheet
+863,blackout recovery,blackout-recovery.png,cropped from 5x5 generated sheet
+864,bus-tie breaker,bus-tie-breaker.png,cropped from 5x5 generated sheet
+865,thruster allocation,thruster-allocation.png,cropped from 5x5 generated sheet
+866,motion reference unit,motion-reference-unit.png,cropped from 5x5 generated sheet
