@@ -9,6 +9,7 @@
   // Exact vocabulary visuals: original offline diagrams, not generic scene substitutes.
   // Add mappings only when the visual directly teaches the named term.
   const TERM_IMAGES = Object.freeze({
+    ...(window.OEA_TERM_IMAGE_MAP || {}),
     'wheelhouse': 'assets/terms/watch-merchant-bridge.jpg',
     'underway': 'assets/terms/underway-fast-giant.jpg',
     'offshore supply vessel': 'assets/terms/offshore-supply-vessel-harvey-condor.jpg',
@@ -23,7 +24,7 @@
     'fire main': 'assets/terms/fire-main-photo.jpg',
     'radar overlay': 'assets/terms/radar-overlay-bulk-carrier.jpg',
     'radar range scale': 'assets/terms/radar-range-scale-merchant-tanker.jpg'
-  });;
+  });
 
   function normalize(value) {
     return String(value || '').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
