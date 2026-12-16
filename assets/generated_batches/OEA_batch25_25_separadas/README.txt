@@ -1,1 +1,0 @@
-Batch 25: 25 individual PNG crops from one 5x5 contact sheet. Dates, task status, risk ratings and survey findings are fictional examples, not Saavedra Tide records or approved risk/maintenance guidance. Validate maintenance intervals, safety equipment and class requirements against vessel records and statutory documentation. Not uploaded to GitHub.

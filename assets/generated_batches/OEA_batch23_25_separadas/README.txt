@@ -1,1 +1,0 @@
-Batch 23: 25 individual PNG crops from one 5x5 contact sheet. Sea-state thresholds, bow angles, speed/transfer criteria and communication channels are illustrative, not Saavedra Tide operating limits. Verify approved vessel procedures, weather criteria and transfer risk assessment. Not uploaded to GitHub.

@@ -1,1 +1,0 @@
-Batch 24: 25 PNG crops from one 5x5 contact sheet. The passenger capacity number, hydrostatic test pressure, service dates/intervals and equipment specifications shown are invented for illustration and must not be treated as actual vessel data or maintenance guidance. Validate with vessel safety equipment certificates and approved manuals. Not uploaded to GitHub.

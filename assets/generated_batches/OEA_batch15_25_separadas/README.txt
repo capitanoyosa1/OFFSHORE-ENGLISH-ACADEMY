@@ -1,1 +1,0 @@
-Batch 15: 25 individual PNG crops. Illustrations are training aids, not approved emergency plans or medical procedures. Validate equipment, ship layout and response methods against the vessel's official manuals. Not uploaded to GitHub.

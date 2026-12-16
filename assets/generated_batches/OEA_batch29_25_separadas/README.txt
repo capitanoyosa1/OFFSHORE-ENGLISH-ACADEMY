@@ -1,1 +1,0 @@
-Batch 29: 25 PNG crops from one 5x5 contact sheet. Risk ratings, incident records, corrective action dates and competency assessments are illustrative training examples, not approved SMS documents or actual Saavedra Tide records. Validate procedures with company SMS and vessel documentation. Not uploaded to GitHub.

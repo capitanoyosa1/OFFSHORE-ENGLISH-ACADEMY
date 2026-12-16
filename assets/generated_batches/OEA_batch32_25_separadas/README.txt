@@ -1,1 +1,0 @@
-Batch 32: 25 individual PNG crops from one 5x5 contact sheet. Illustrative training images only. Alarm, muster, PPE, gas readings, emergency towing, bilge suction and medical/casualty arrangements are not approved Saavedra Tide procedures or equipment specifications. Verify against vessel SMS, emergency plans, manuals and actual equipment. Not uploaded to GitHub.

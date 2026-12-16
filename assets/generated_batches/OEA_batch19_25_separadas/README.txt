@@ -1,1 +1,0 @@
-Batch 19: 25 individual PNG crops from one 5x5 contact sheet. Chart depths, UKC, speeds, sound signal intervals, visibility and coordinates are illustrative only and are not navigation instructions for Saavedra Tide. Validate with official charts, passage plan, company procedures and bridge manuals. Not uploaded to GitHub.

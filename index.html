@@ -276,9 +276,11 @@ function lessonAssessmentPassed(k){
   const sectionsPassed=ids.every(id=>{
     const result=sections[sectionKey+'_'+id];
     const score=Number(result?.score), total=Number(result?.total);
+    const mastery=result?.mastery && typeof result.mastery==='object' ? Object.values(result.mastery) : [];
+    const weakPointsMastered=mastery.every(item=>item && item.mastered===true);
     return Number.isInteger(score) && Number.isInteger(total) &&
       total>0 && total<=5 && score>=0 && score<=total &&
-      score/total>=0.8;
+      score/total>=0.8 && weakPointsMastered;
   });
   const examPassed=exam && exam.passed===true &&
     Number(exam.passMark)===85 && Number(exam.total)>0 &&
@@ -294,7 +296,7 @@ $('#done').onclick=()=>{
   const r=reviewState()[k]||{};
 
   if(!lessonAssessmentPassed(k)){
-    alert('Pass all five section tests (80% minimum each) and the comprehensive exam (85% minimum).');
+    alert('Pass all five section tests (80% minimum each), master every recorded weak point, and pass the comprehensive exam (85% minimum).');
     return;
   }
 

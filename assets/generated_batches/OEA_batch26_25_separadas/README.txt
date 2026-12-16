@@ -1,1 +1,0 @@
-Batch 26: 25 PNG crops from one 5x5 contact sheet. Certificate IDs, inspection due dates, work/rest hours, roster and crew accommodation data are fictional examples, not Saavedra Tide records or statutory compliance evidence. Validate maintenance and rest-hour requirements against approved manuals, company SMS and applicable regulations. Not uploaded to GitHub.
