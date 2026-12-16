@@ -1,0 +1,81 @@
+name: OEA browser compatibility
+on:
+  push:
+    branches: [integration-audited-v4]
+    paths:
+      - "index.html"
+      - "oea-update.js"
+      - "assessment-engine.js"
+      - "sw.js"
+      - "course-data*.js"
+      - "js/**"
+      - ".github/workflows/browser-compatibility.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integration-audited-v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright browsers
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Run mobile and desktop browser smoke tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/oea-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node <<'NODE'
+          const { chromium, webkit } = require('playwright');
+          (async()=>{
+            const failures=[];
+            for(const [name,engine] of [['Chromium/Android viewport',chromium],['WebKit/iPhone viewport',webkit]]){
+              const browser=await engine.launch({headless:true});
+              const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              const page=await context.newPage();
+              page.on('pageerror',e=>failures.push(name+' pageerror: '+e.message));
+              await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+              await page.locator('#enter').click();
+              await page.locator('[data-m="0"]').click();
+              await page.locator('[data-l="0"]').click();
+              await page.waitForSelector('#done');
+              const opened=await page.evaluate(()=>({
+                title:document.title,
+                sectionTests:!!document.querySelector('#c-vocab') && !!document.querySelector('#c-grammar'),
+                doneLabel:document.querySelector('#done')?.textContent,
+                horizontalOverflow:document.documentElement.scrollWidth>document.documentElement.clientWidth
+              }));
+              if(!opened.sectionTests) failures.push(name+': lesson sections not rendered');
+              if(opened.horizontalOverflow) failures.push(name+': horizontal overflow on mobile viewport');
+              if((await page.locator('#done').innerText()).includes('COMPLETED')) failures.push(name+': opening lesson marked it completed');
+              const start=page.locator('#startComprehensiveExam');
+              if(await start.count()){
+                await start.click();
+                await page.waitForSelector('#exitComprehensiveExam');
+                const exits=await page.locator('#examContent #exitComprehensiveExam').count();
+                if(exits!==1) failures.push(name+': expected exactly one exam exit control, found '+exits);
+                page.once('dialog',d=>d.accept());
+                await page.locator('#exitComprehensiveExam').click();
+                if(await page.locator('#exitComprehensiveExam').count()) failures.push(name+': exit did not clear exam attempt');
+                if(!(await page.locator('#startComprehensiveExam').count())) failures.push(name+': exam cannot be restarted after exit');
+              } else failures.push(name+': comprehensive exam start control missing');
+              await browser.close();
+              console.log(name+': '+JSON.stringify(opened));
+            }
+            if(failures.length){console.error(failures.join('\n'));process.exit(1);}
+            console.log('Browser smoke tests passed in Chromium and WebKit mobile viewports.');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
