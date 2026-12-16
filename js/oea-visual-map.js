@@ -114,6 +114,10 @@
     const mainTerm = mainMeaning?.dataset?.term || window.oeaLastMeaningTerm || '';
     if (mainMeaning && !mainMeaning.classList.contains('hidden')) addImage(mainMeaning, mainTerm);
     document.querySelectorAll('.module-word-meaning').forEach(node => {
+      if (node.classList.contains('hidden')) {
+        node.querySelectorAll('.oea-term-image').forEach(image => image.remove());
+        return;
+      }
       const term = node.dataset.term || node.closest('.word')?.querySelector('[data-word]')?.dataset.word || '';
       addImage(node, term);
     });
