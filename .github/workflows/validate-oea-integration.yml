@@ -10,6 +10,7 @@ on:
       - "sw.js"
       - "course-data*.js"
       - "js/oea-visual-map.js"
+      - "js/oea-term-image-map.js"
       - ".github/workflows/validate-oea-integration.yml"
   workflow_dispatch:
 permissions:
@@ -28,7 +29,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for f in assessment-engine.js oea-update.js sw.js js/oea-scene-enhancer.js js/oea-visual-map.js course-data*.js; do
+          for f in assessment-engine.js oea-update.js sw.js js/oea-scene-enhancer.js js/oea-term-image-map.js js/oea-visual-map.js course-data*.js; do
             node --check "$f"
           done
       - name: Validate course structure and assessment gates
@@ -78,12 +79,22 @@ jobs:
           const html=fs.readFileSync('index.html','utf8');
           const sw=fs.readFileSync('sw.js','utf8');
           const map=fs.readFileSync('js/oea-visual-map.js','utf8');
-          if(!html.includes('js/oea-visual-map.js')) throw new Error('Visual mapper is not loaded by the app');
-          if(!sw.includes('js/oea-visual-map.js')) throw new Error('Visual mapper is not cached offline');
+          const termMapSource=fs.readFileSync('js/oea-term-image-map.js','utf8');
+          const vm=require('vm');
+          const sandbox={window:{}};
+          vm.runInNewContext(termMapSource,sandbox,{filename:'js/oea-term-image-map.js'});
+          const termMap=sandbox.window.OEA_TERM_IMAGE_MAP||{};
+          if(Object.keys(termMap).length!==643) throw new Error('Expected 643 exact term mappings, got '+Object.keys(termMap).length);
+          if(!html.includes('js/oea-term-image-map.js')) throw new Error('Exact term image map is not loaded by the app');
+          if(html.indexOf('js/oea-term-image-map.js')>html.indexOf('js/oea-visual-map.js')) throw new Error('Exact term image map must load before the visual mapper');
+          if(!sw.includes('js/oea-term-image-map.js')) throw new Error('Exact term image map is not cached offline');
+          if(!map.includes('window.OEA_TERM_IMAGE_MAP')) throw new Error('Visual mapper does not consume exact term mappings');
+          const missing=Object.values(termMap).filter(p=>!fs.existsSync(p));
+          if(missing.length) throw new Error('Missing exact term image files: '+missing.join(', '));
           const refs=[...map.matchAll(/['"](assets\/[^'"]+)['"]/g)].map(x=>x[1]);
-          const missing=[...new Set(refs)].filter(p=>!fs.existsSync(p));
-          if(missing.length) throw new Error('Missing mapped visual files: '+missing.join(', '));
-          console.log('Verified 643 final batch PNGs and '+refs.length+' existing visual references.');
+          const missingLegacy=[...new Set(refs)].filter(p=>!fs.existsSync(p));
+          if(missingLegacy.length) throw new Error('Missing legacy visual files: '+missingLegacy.join(', '));
+          console.log('Verified '+Object.keys(termMap).length+' exact term mappings, all image files present, and '+refs.length+' legacy visual references.');
           NODE
       - name: Verify every offline core asset and PWA entry point
         shell: bash
