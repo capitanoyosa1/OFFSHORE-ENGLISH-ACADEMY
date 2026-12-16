@@ -52,6 +52,16 @@ jobs:
               await page.locator('[data-m="0"]').click();
               await page.locator('[data-l="0"]').click();
               await page.waitForSelector('#done');
+              // An unanswered section attempt must still be saved and tracked as weak points.
+              await page.locator('.section-test').first().locator('button.primary').click();
+              const unansweredSaved=await page.evaluate(()=>{
+                const lesson=COURSE_MODULES[mi].lessons[li];
+                const key='m'+(mi+1)+'_l'+lesson.id+'_vocabTest';
+                const result=JSON.parse(localStorage.getItem('oea_section_tests_v2')||'{}')[key];
+                const items=Object.values(result?.mastery||{});
+                return {score:result?.score,total:result?.total,items:items.length,allIncorrect:items.length===5&&items.every(x=>x.lastOutcome==='incorrect'&&x.incorrect>=1)};
+              });
+              if(unansweredSaved.score!==0||unansweredSaved.total!==5||!unansweredSaved.allIncorrect) failures.push(name+': unanswered section questions were not persisted as weak points: '+JSON.stringify(unansweredSaved));
               const opened=await page.evaluate(()=>({
                 title:document.title,
                 sectionTests:!!document.querySelector('#c-vocab') && !!document.querySelector('#c-grammar'),
