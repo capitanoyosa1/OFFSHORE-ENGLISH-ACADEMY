@@ -126,6 +126,34 @@ jobs:
                   return {correct:r?.correct,total:r?.total,passMark:r?.passMark,passed:r?.passed,percent:r?.percent};
                 });
                 if(graded.passMark!==85||graded.passed!==true||graded.correct!==setup.required) failures.push(name+': 85% exam pass-boundary calculation failed: '+JSON.stringify(graded));
+
+                // One fewer correct answer must fail the 85% objective threshold.
+                await page.locator('[data-tab="exam"]').click();
+                await page.locator('#startComprehensiveExam').click();
+                await page.waitForSelector('#submitComprehensiveExam');
+                const belowSetup=await page.evaluate(()=>{
+                  const data=window.currentExamData;
+                  const qs=[...(data?.vocab||[]),...(data?.grammar||[]),...(data?.reading||[])];
+                  const required=Math.ceil(qs.length*0.85);
+                  qs.forEach((q,i)=>{
+                    const selected=i<required-1?q.a:(q.a===0?1:0);
+                    const prefix=i<(data.vocab||[]).length?'ev':i<(data.vocab||[]).length+(data.grammar||[]).length?'eg':'er';
+                    const local=i<(data.vocab||[]).length?i:i<(data.vocab||[]).length+(data.grammar||[]).length?i-data.vocab.length:i-data.vocab.length-data.grammar.length;
+                    const input=document.querySelector('input[name="'+prefix+local+'"][value="'+selected+'"]');
+                    if(input)input.checked=true;
+                  });
+                  document.querySelectorAll('.exam-turn textarea').forEach(el=>el.value='I confirm the task is completed and report the current status to the Master.');
+                  const final=document.querySelector('#examFinalSpeaking');
+                  if(final)final.value='The operation is complete. All personnel are safe. I will continue monitoring and report any change.';
+                  return {total:qs.length,required};
+                });
+                await page.locator('#submitComprehensiveExam').click();
+                await page.waitForFunction(()=>{const l=COURSE_MODULES[mi].lessons[li];const r=JSON.parse(localStorage.getItem('oea_exam_'+mi+'-'+l.id)||'null');return !!r&&r.passMark===85&&r.passed===false;});
+                const failedBoundary=await page.evaluate(()=>{
+                  const l=COURSE_MODULES[mi].lessons[li],r=JSON.parse(localStorage.getItem('oea_exam_'+mi+'-'+l.id)||'null');
+                  return {correct:r?.correct,total:r?.total,passMark:r?.passMark,passed:r?.passed};
+                });
+                if(failedBoundary.passMark!==85||failedBoundary.passed!==false||failedBoundary.correct!==belowSetup.required-1) failures.push(name+': below-85% exam attempt was incorrectly passed: '+JSON.stringify(failedBoundary));
               } else failures.push(name+': comprehensive exam start control missing');
 
               // Confirm the service worker takes control, local progress survives,
