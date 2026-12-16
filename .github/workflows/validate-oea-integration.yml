@@ -1,0 +1,78 @@
+name: Validate OEA integration
+on:
+  push:
+    branches:
+      - integration-audited-v4
+    paths:
+      - "index.html"
+      - "assessment-engine.js"
+      - "oea-update.js"
+      - "sw.js"
+      - "course-data*.js"
+      - ".github/workflows/validate-oea-integration.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integration-audited-v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in assessment-engine.js oea-update.js sw.js js/oea-scene-enhancer.js course-data*.js; do
+            node --check "$f"
+          done
+      - name: Validate course structure and assessment gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('fs');
+          const vm = require('vm');
+          global.window = { OEA_MODULES: [] };
+          for (let i=1;i<=16;i++) vm.runInThisContext(fs.readFileSync(`course-data${i}.js`,'utf8'), {filename:`course-data${i}.js`});
+          const modules=window.OEA_MODULES;
+          if(modules.length!==16) throw new Error(`Expected 16 modules, got ${modules.length}`);
+          const vocab=[], reading=[], grammar=[];
+          for(const [mi,m] of modules.entries()){
+            if(!Array.isArray(m.lessons)||m.lessons.length!==8) throw new Error(`Module ${mi+1} does not have 8 lessons`);
+            for(const l of m.lessons){
+              const c=l.content||{};
+              if(!Array.isArray(c.vocabulary)||c.vocabulary.length<5) throw new Error(`Insufficient vocabulary: module ${mi+1}, lesson ${l.id}`);
+              vocab.push(...c.vocabulary.map(x=>String(x.en||'').trim().toLowerCase()));
+              reading.push(...(c.comprehension||[]).map(x=>String(x.q||'').trim().toLowerCase()));
+              grammar.push(...(c.exam?.grammar_questions||[]).map(x=>String(x.q||'').trim().toLowerCase()));
+            }
+          }
+          const dup=a=>a.filter((x,i)=>x&&a.indexOf(x)!==i);
+          for(const [name,a] of [['vocabulary',vocab],['reading questions',reading],['grammar questions',grammar]]){
+            const d=dup(a); if(d.length) throw new Error(`Duplicate ${name}: ${d.slice(0,5).join(' | ')}`);
+          }
+          const engine=fs.readFileSync('assessment-engine.js','utf8');
+          const html=fs.readFileSync('index.html','utf8');
+          const update=fs.readFileSync('oea-update.js','utf8');
+          for(const id of ['vocabTest','listeningTest','dialogueTest','readingTest','grammarTest']){
+            if(!engine.includes(id)) throw new Error(`Missing section test ${id}`);
+          }
+          if(!engine.includes("oea_section_tests_v2")) throw new Error('Assessment storage key mismatch');
+          if(!html.includes("oea_section_tests_v2")) throw new Error('Completion gate storage key mismatch');
+          if(!html.includes("weakPointsMastered")) throw new Error('Weak-point mastery gate missing');
+          if(!html.includes("exam.passMark)===85") && !html.includes("exam.passMark) === 85")) throw new Error('85% exam pass gate missing');
+          if(!update.includes('const PASS_MARK = 85')) throw new Error('Exam pass mark wrapper missing');
+          console.log(JSON.stringify({modules:modules.length,lessons:modules.reduce((n,m)=>n+m.lessons.length,0),vocabularyTerms:vocab.length,readingQuestions:reading.length,grammarQuestions:grammar.length,sectionTests:5,weakPointGate:true,examPassMark:85},null,2));
+          NODE
+      - name: Verify preserved final image batches
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=$(find assets/generated_batches -type f -name '*.png' | wc -l)
+          test "$count" -eq 643
+          echo "Verified $count PNG images in final batches 13-38."
