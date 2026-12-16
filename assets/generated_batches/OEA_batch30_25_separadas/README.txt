@@ -1,0 +1,1 @@
+Batch 30: 25 PNG crops from one 5x5 contact sheet. Sea-time figures, competency levels, VHF call signs, weather windows and transfer details are illustrative only, not actual Saavedra Tide records, radio identifiers, limits or operating procedures. Verify credentials, vessel manuals and company SMS before operational use. Not uploaded to GitHub.

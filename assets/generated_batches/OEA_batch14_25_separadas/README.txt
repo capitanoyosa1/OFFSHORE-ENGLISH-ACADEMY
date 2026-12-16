@@ -1,0 +1,1 @@
+Batch 14: 25 individual PNG crops from a single 5x5 contact sheet. Crops are not independently regenerated images. Emergency procedures, equipment arrangement, fire-system details and bearing value are illustrative and require validation against the vessel's approved plans and actual equipment. Not uploaded to GitHub.

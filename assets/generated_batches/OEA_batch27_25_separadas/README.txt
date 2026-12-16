@@ -1,0 +1,1 @@
+Batch 27: 25 PNG crops from a single 5x5 contact sheet. Rest-hour, staffing, medical and leave examples are illustrative, not actual crew records or approved vessel policies. The dialogue panels are training prompts and should be reviewed for wording and operational context. Not uploaded to GitHub.

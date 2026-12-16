@@ -1,0 +1,1 @@
+Batch 22: 25 individual PNG crops from one 5x5 contact sheet. Boarding/transfer depictions are illustrative and not approved operating procedures. Wave heights, speed limits, abort criteria and transfer weather windows must be set by vessel/company procedures and actual conditions. Not uploaded to GitHub.

@@ -1,0 +1,1 @@
+Batch 13: 25 PNG panels separated from one 5x5 generated contact sheet. These are crops, not individually regenerated images. Technical/visual QA is pending; no files have been uploaded to GitHub. Muster/assembly role assignments and alarm depictions are illustrative only and must not be treated as the vessel's approved emergency plan.

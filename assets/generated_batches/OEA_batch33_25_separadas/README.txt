@@ -1,0 +1,1 @@
+Batch 33: 25 individual PNG crops from one 5x5 contact sheet. Illustrative training visuals only. Pollution response, emergency shutdown, fire plans, lifting charts, rigging, crane slew limits, cargo securing, chart datum and position fixing must be checked against the vessel's approved plans, certificates, manuals and SMS. Not uploaded to GitHub.
