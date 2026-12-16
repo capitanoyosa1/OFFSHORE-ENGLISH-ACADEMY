@@ -32,3 +32,10 @@ Track each term as pending, generated, reviewed, rejected, or user-approved. Nev
 - For the standard Master-to-Master vessel handover scene, show **two Captains/Masters**: the outgoing Master handing over to the incoming Master.
 - Both should have rank-appropriate Captain/Master uniforms and insignia. Depict an actual professional exchange of command information on the bridge, such as reviewing standing orders, logbook, vessel status, defects, operations, weather/navigation situation, and signing/acknowledging the handover record.
 - Do not substitute a Captain-and-junior-officer pairing for this specific standard Master handover unless the vocabulary context explicitly calls for a different rank-to-rank handover.
+
+## 8. Captain identity and same-rank handover — mandatory clarification
+
+- The user's Captain character is specifically identified by the **black Captain's uniform and Captain's cap**. Do not depict the user as Captain in a white officer shirt. White uniforms are for the appropriate deck-officer roles when the scene calls for them.
+- In Captain-to-Captain handover, both people must be Captains/Masters of the same rank and position: the outgoing Captain and incoming Captain. The exchange is strictly between those two Captains; do not depict a junior officer as the person receiving or handing over command.
+- Show both Captains in their correct Captain attire: black uniform and Captain's cap, with matching rank insignia. The instructor or other crew may appear only as observers/supporting participants when appropriate, not as one of the two people exchanging command.
+- The current handover draft with two white-shirted officers is not approved and must be replaced.
