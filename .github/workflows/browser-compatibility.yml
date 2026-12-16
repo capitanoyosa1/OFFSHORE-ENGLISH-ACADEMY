@@ -71,7 +71,7 @@ jobs:
               await page.locator('[data-l="0"]').click();
               await page.waitForSelector('#done');
               // Lesson vocabulary: matching image and Spanish meaning toggle on first/second tap.
-              const lessonTerm=page.locator('#c-vocab .word .tap-word').first();
+              const lessonTerm=page.locator('#c-vocab .word').filter({has:page.locator('b', {hasText:/crew rank/i})}).first().locator('.tap-word').first();
               await lessonTerm.click();
               await page.waitForFunction(()=>{const b=document.querySelector('#wordMeaning');return !!b&&!b.classList.contains('hidden')&&!!b.querySelector('.oea-term-image');});
               const lessonImage=await page.locator('#wordMeaning .oea-term-image').getAttribute('src');
