@@ -263,42 +263,28 @@ document.addEventListener('click',event=>{const stop=event.target.closest('#stop
 function showModel(){$('#model').classList.toggle('hidden')}function gradeQuiz(){let l=COURSE_MODULES[mi].lessons[li],correct=0,answered=0;l.content.quiz.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`),fb=$('#fb'+i);fb.classList.remove('hidden');if(v){answered++;if(+v.value===q.a){correct++;fb.innerHTML='✓ '+escapeHTML(q.why)+' '+audioButton(q.why,'Listen to explanation')}else fb.innerHTML='Review: '+escapeHTML(q.why)+' '+audioButton(q.why,'Listen to explanation')}else{fb.textContent='Not answered. Please answer this question.'}});let complete=answered===l.content.quiz.length;$('#score').textContent='Score: '+correct+'/'+l.content.quiz.length+(complete?' · Review the explanations and try again if needed.':' · Answer every question to qualify for quiz points.');if(!complete)return;if(correct===0){$('#score').textContent+=' No points were awarded. Review the answers and try again; a zero-score attempt does not use the quiz reward.';return;}const lessonKey=mi+'-'+l.id,awardKey='oea_quiz_awarded_v1';let awarded={};try{awarded=JSON.parse(localStorage.getItem(awardKey)||'{}')||{}}catch(e){awarded={}}if(awarded[lessonKey]){ $('#score').textContent+=' Quiz points for this lesson have already been awarded.';return;}let s=stats();s.points=(s.points||0)+correct*5;saveStats(s);awarded[lessonKey]=true;localStorage.setItem(awardKey,JSON.stringify(awarded));$('#score').textContent+=' Quiz points awarded: '+(correct*5)+'.'}document.getElementById('translationToggle').onclick=()=>{translationHelpOpen=!translationHelpOpen;updateTranslationHelp()};document.addEventListener('click',e=>{if(e.target.id==='submitWriting')checkWriting();if(e.target.id==='startSpeaking')startSpeaking();if(e.target.id==='submitSpeaking')submitSpeaking()});$('#enter').onclick=()=>{modules();show('modules')};document.addEventListener('click',e=>{let m=e.target.closest('[data-m]'),l=e.target.closest('[data-l]'),b=e.target.closest('[data-show]');if(m){mi=+m.dataset.m;lessons();show('lessons')}if(l){li=+l.dataset.l;renderLesson();show('lesson')}if(b){if(b.dataset.show==='modules')modules();if(b.dataset.show==='lessons')lessons();show(b.dataset.show)}});
 
 function lessonAssessmentPassed(k){
-  let sections={};
-  let exam=null;
+  let sections={}, exam=null;
+  try {
+    sections=JSON.parse(localStorage.getItem('oea_section_tests_v2')||'{}');
+    exam=JSON.parse(localStorage.getItem('oea_exam_'+k)||'null');
+  } catch(e) { return false; }
 
-  try{
-    sections=JSON.parse(
-      localStorage.getItem('oea_section_tests_v1')||'{}'
-    );
-    exam=JSON.parse(
-      localStorage.getItem('oea_exam_'+k)||'null'
-    );
-  }catch(e){
-    return false;
-  }
-
-  const match=k.match(/^(\d+)-(.+)$/);
+  const match=k.match(/^(\\d+)-(.+)$/);
   if(!match)return false;
-
   const sectionKey='m'+(Number(match[1])+1)+'_l'+match[2];
-  const ids=[
-    'vocabTest',
-    'grammarTest',
-    'dialogueTest',
-    'readingTest'
-  ];
-
+  const ids=['vocabTest','listeningTest','grammarTest','dialogueTest','readingTest'];
   const sectionsPassed=ids.every(id=>{
     const result=sections[sectionKey+'_'+id];
-    return result &&
-      result.total>0 &&
-      result.score/result.total>=0.8;
+    const score=Number(result?.score), total=Number(result?.total);
+    return Number.isInteger(score) && Number.isInteger(total) &&
+      total>0 && total<=5 && score>=0 && score<=total &&
+      score/total>=0.8;
   });
-
-  const examPassed=exam &&
-    exam.total>0 &&
-    exam.correct/exam.total>=0.8;
-
+  const examPassed=exam && exam.passed===true &&
+    Number(exam.passMark)===85 && Number(exam.total)>0 &&
+    Number.isFinite(Number(exam.correct)) &&
+    Number(exam.correct)>=0 && Number(exam.correct)<=Number(exam.total) &&
+    Number(exam.correct)/Number(exam.total)>=0.85;
   return sectionsPassed && examPassed;
 }
 
@@ -308,7 +294,7 @@ $('#done').onclick=()=>{
   const r=reviewState()[k]||{};
 
   if(!lessonAssessmentPassed(k)){
-    alert('Pass all four section tests and the comprehensive exam with at least 80%.');
+    alert('Pass all five section tests (80% minimum each) and the comprehensive exam (85% minimum).');
     return;
   }
 
