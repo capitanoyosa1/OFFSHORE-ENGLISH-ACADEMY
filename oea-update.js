@@ -354,6 +354,12 @@ document.addEventListener('click', event => {
 
  if(!button) return;
 
+ // Vocabulary, quiz and exam playback is audio-only: never open the instructor overlay.
+ if(button.closest('.word, #moduleVocab, .exam-question, #c-exam, #c-quiz')){
+  oeaHideBubble();
+  return;
+ }
+
  let phrase = '';
 
  try{
