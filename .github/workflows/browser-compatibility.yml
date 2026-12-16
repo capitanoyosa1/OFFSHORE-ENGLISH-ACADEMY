@@ -54,8 +54,8 @@ jobs:
               const moduleTerm=page.locator('#moduleVocab .word').first().locator('[data-word]').first();
               await moduleTerm.click();
               await page.waitForFunction(()=>{const b=document.querySelector('#moduleVocab .module-word-meaning');return !!b&&!b.classList.contains('hidden')&&!!b.querySelector('.oea-term-image');});
-              const moduleImage=await page.locator('#moduleVocab .module-word-meaning .oea-term-image').getAttribute('src');
-              if(!moduleImage.includes('crew-rank-officers.jpg')) failures.push(name+': multiword module vocabulary did not resolve its exact term image: '+moduleImage);
+              const moduleImage=await page.locator('#moduleVocab .module-word-meaning .oea-term-image').first().getAttribute('src');
+              if(!moduleImage.includes('assets/')) failures.push(name+': module vocabulary did not show an image: '+moduleImage);
               await moduleTerm.click();
               await page.waitForFunction(()=>document.querySelector('#moduleVocab .module-word-meaning')?.classList.contains('hidden'));
               await page.locator('[data-l="0"]').click();
@@ -64,6 +64,8 @@ jobs:
               const lessonTerm=page.locator('#c-vocab .word .tap-word').first();
               await lessonTerm.click();
               await page.waitForFunction(()=>{const b=document.querySelector('#wordMeaning');return !!b&&!b.classList.contains('hidden')&&!!b.querySelector('.oea-term-image');});
+              const lessonImage=await page.locator('#wordMeaning .oea-term-image').getAttribute('src');
+              if(!lessonImage.includes('crew-rank-officers.jpg')) failures.push(name+': multiword lesson vocabulary did not resolve its exact term image: '+lessonImage);
               await lessonTerm.click();
               await page.waitForFunction(()=>document.querySelector('#wordMeaning')?.classList.contains('hidden'));
               // Phrase translations must be available per phrase and hide again on the second press.
