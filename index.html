@@ -285,8 +285,10 @@ async function showWordMeaning(word,el){
  if(!box.classList.contains('hidden')&&box.dataset.word===key){box.classList.add('hidden');box.dataset.word='';box.querySelectorAll('.oea-term-image').forEach(x=>x.remove());return;}
  box.dataset.word=key;box.classList.remove('hidden');box.textContent='Translating…';
  const map=wordDictionary();let cache={};try{cache=JSON.parse(localStorage.getItem(OEA_WORD_CACHE)||'{}')}catch(e){}
- const value=map[key]||cache[key];
- if(value){box.innerHTML='<b>'+escapeHTML(word)+'</b> = '+escapeHTML(value);return;}
+ const cardTitle=el?.closest('.word')?.querySelector('b')?.textContent.replace(/^\s*\d+\.\s*/,'').trim()||'';
+ const contextual=cardTitle?map[cardTitle.toLowerCase()]:'';
+ const value=contextual?contextual:(map[key]||cache[key]);
+ if(value){box.innerHTML='<b>'+escapeHTML(word)+'</b>'+(contextual?' <span class="muted">('+escapeHTML(cardTitle)+')</span>':'')+' = '+escapeHTML(value);return;}
  if(!navigator.onLine){box.textContent='No hay traducción guardada para “'+word+'”. Conéctate para traducirla y quedará guardada.';return;}
  try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(word)+'&langpair=en|es');const j=await r.json(),tr=j?.responseData?.translatedText;if(!tr)throw new Error('No translation');cache[key]=tr;localStorage.setItem(OEA_WORD_CACHE,JSON.stringify(cache));box.innerHTML='<b>'+escapeHTML(word)+'</b> = '+escapeHTML(tr);}
  catch(e){box.textContent='No fue posible traducir esta palabra ahora. Inténtalo con conexión.';}
