@@ -71,7 +71,16 @@
 
   document.addEventListener('click', event => {
     const word = event.target.closest('[data-word]');
-    if (word) window.oeaLastMeaningTerm = word.dataset.word || '';
+    if (word) {
+      const card = word.closest('.word');
+      const title = card?.querySelector('b')?.textContent.replace(/^\\s*\\d+\\.\\s*/, '').trim() || '';
+      const visualTerm = title && normalize(title).includes(normalize(word.dataset.word)) ? title : (word.dataset.word || '');
+      window.oeaLastMeaningTerm = visualTerm;
+      const localMeaning = card?.querySelector('.module-word-meaning');
+      const globalMeaning = document.getElementById('wordMeaning');
+      if (localMeaning) localMeaning.dataset.term = visualTerm;
+      if (globalMeaning) globalMeaning.dataset.term = visualTerm;
+    }
     const button = event.target.closest('[data-speak]');
     if (!button) return;
     let spoken = '';
