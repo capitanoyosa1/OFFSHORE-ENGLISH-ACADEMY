@@ -145,7 +145,10 @@ function installLessonLock(){
 }
 function installExamExit(){
  const exam=$('#examContent');
- if(!exam||!exam.children.length||exam.dataset.oeaExit==='1')return;
+ // The core exam already renders its own exit-and-discard control.
+ // Do not inject a second button over the same action.
+ if(!exam || !exam.children.length || exam.querySelector('#exitComprehensiveExam'))return;
+ if(exam.dataset.oeaExit==='1')return;
  exam.dataset.oeaExit='1';
  const row=document.createElement('div');row.className='oea-exit-row';
  row.innerHTML='<button type="button" class="action oea-exit" id="oeaExitExam">EXIT EXAM · DISCARD ATTEMPT</button>';
