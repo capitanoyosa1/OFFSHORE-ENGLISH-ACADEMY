@@ -73,7 +73,7 @@
     const word = event.target.closest('[data-word]');
     if (word) {
       const card = word.closest('.word');
-      const title = card?.querySelector('b')?.textContent.replace(/^\\s*\\d+\\.\\s*/, '').trim() || '';
+      const title = card?.querySelector('b')?.textContent.replace(/^\s*\d+\.\s*/, '').trim() || '';
       const visualTerm = title && normalize(title).includes(normalize(word.dataset.word)) ? title : (word.dataset.word || '');
       window.oeaLastMeaningTerm = visualTerm;
       const localMeaning = card?.querySelector('.module-word-meaning');
