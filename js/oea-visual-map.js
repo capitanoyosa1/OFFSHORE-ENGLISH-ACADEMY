@@ -82,7 +82,7 @@
 
   function addImage(node, term) {
     if (!node) return;
-    const src = termImage(term);
+    const src = termImage(term) || sceneFor(term);
     let img = node.querySelector('.oea-term-image');
     if (!src) { if (img) img.remove(); return; }
     if (!img) {
@@ -109,31 +109,7 @@
     });
   });
   meaningObserver.observe(document.documentElement, { childList:true, subtree:true, characterData:true });
-  // A tapped vocabulary meaning is a temporary preview, not a sticky panel.
-  // Close it automatically after the translation and matching image have been visible.
-  let meaningHideTimer = 0;
-  let activeMeaningBox = null;
-  document.addEventListener('click', event => {
-    const word = event.target.closest('[data-word]');
-    if (!word) return;
-    window.clearTimeout(meaningHideTimer);
-    window.setTimeout(() => {
-      const moduleCard = word.closest('#moduleVocab .word');
-      const box = moduleCard?.querySelector('.module-word-meaning') || document.getElementById('wordMeaning');
-      if (!box) return;
-      if (activeMeaningBox && activeMeaningBox !== box) {
-        activeMeaningBox.classList.add('hidden');
-        activeMeaningBox.querySelectorAll('.oea-term-image').forEach(image => image.remove());
-      }
-      activeMeaningBox = box;
-      meaningHideTimer = window.setTimeout(() => {
-        box.classList.add('hidden');
-        box.querySelectorAll('.oea-term-image').forEach(image => image.remove());
-        if (activeMeaningBox === box) activeMeaningBox = null;
-      }, 5500);
-    }, 0);
-  }, true);
-
+  // Meaning and matching image stay visible until the learner taps the same word again.
 
   // Inline teaching illustrations: show the relevant visual inside the lesson content,
   // not only in the audio overlay. Exact term artwork wins; otherwise use the lesson area.
