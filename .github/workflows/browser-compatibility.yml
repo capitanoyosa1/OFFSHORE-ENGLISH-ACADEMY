@@ -94,7 +94,7 @@ jobs:
               await instructionAudio.click();
               const instructorSrc=await page.locator('#oeaSpeakingBubble img').getAttribute('src');
               if(!instructorSrc.includes('assets/assistant-')) failures.push(name+': instruction audio did not show the scene-matched instructor: '+instructorSrc);
-              await page.locator('#stopOeaAudio').click();
+              await page.locator('#oeaBubbleClose').click();
               await page.locator('[data-tab="dialogue"]').click();
               await page.waitForSelector('#c-dialogue .dialogue .phrase-translation button');
               await page.locator('[data-tab="exam"]').click();
