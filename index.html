@@ -269,7 +269,7 @@ function lessonAssessmentPassed(k){
     exam=JSON.parse(localStorage.getItem('oea_exam_'+k)||'null');
   } catch(e) { return false; }
 
-  const match=k.match(/^(\\d+)-(.+)$/);
+  const match=k.match(/^(\d+)-(.+)$/);
   if(!match)return false;
   const sectionKey='m'+(Number(match[1])+1)+'_l'+match[2];
   const ids=['vocabTest','listeningTest','grammarTest','dialogueTest','readingTest'];
