@@ -503,6 +503,7 @@ window.addEventListener('resize',oeaPositionWordNote);
 document.addEventListener('click',event => {
  const button = event.target.closest && event.target.closest('[data-speak]');
  if(!button) return;
+ if(button.closest('.word, #moduleVocab, .exam-question, #c-exam, #c-quiz')) return;
 
  setTimeout(() => {
   const bubble = document.getElementById('oeaSpeakingBubble');
