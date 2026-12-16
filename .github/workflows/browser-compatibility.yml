@@ -73,6 +73,33 @@ jobs:
                 if(await page.locator('#exitComprehensiveExam').count()) failures.push(name+': exit did not clear exam attempt');
                 if(!(await page.locator('#startComprehensiveExam').count())) failures.push(name+': exam cannot be restarted after exit');
               } else failures.push(name+': comprehensive exam start control missing');
+
+              // Confirm the service worker takes control, local progress survives,
+              // and the app can reload with the network disabled.
+              try {
+                await page.evaluate(async()=>{
+                  await navigator.serviceWorker.ready;
+                  localStorage.setItem('oea_test_persistence','saved');
+                });
+                await page.reload({waitUntil:'networkidle'});
+                const controlled=await page.evaluate(()=>!!navigator.serviceWorker.controller);
+                if(!controlled) failures.push(name+': service worker did not take control after reload');
+                await context.setOffline(true);
+                await page.reload({waitUntil:'domcontentloaded'});
+                const offline=await page.evaluate(()=>({
+                  title:document.title,
+                  saved:localStorage.getItem('oea_test_persistence'),
+                  modules:typeof window.OEA_MODULES!=='undefined' && window.OEA_MODULES.length===16
+                }));
+                if(offline.title!=='OFFSHORE ENGLISH ACADEMY') failures.push(name+': offline reload did not render the app');
+                if(offline.saved!=='saved') failures.push(name+': local progress/storage did not persist offline');
+                if(!offline.modules) failures.push(name+': course data unavailable offline');
+                await context.setOffline(false);
+                console.log(name+' offline: '+JSON.stringify(offline));
+              } catch(e) {
+                failures.push(name+': offline/service-worker check failed: '+e.message);
+                await context.setOffline(false);
+              }
               await browser.close();
               console.log(name+': '+JSON.stringify(opened));
             }
