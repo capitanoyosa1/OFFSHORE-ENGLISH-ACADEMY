@@ -173,7 +173,7 @@ function addSectionTranslationControls(){
 const OEA_PHRASE_CACHE_KEY='oea_phrase_translation_cache_v1';
 async function addInlinePhraseTranslationControls(){
  const root=document.querySelector('#lesson .content.active');if(!root)return;
- const nodes=[...root.querySelectorAll('.dialogue,.listen-row,.exam-question,.exam-turn,.notice')].filter(n=>!n.closest('.phrase-translation')&&!n.querySelector('.phrase-translation')&&(n.innerText||'').trim().length>18);
+ const nodes=[...root.querySelectorAll('.dialogue,.listen-row,.exam-question,.exam-turn,.notice,p,li')].filter(n=>!n.closest('.phrase-translation')&&!n.querySelector('.phrase-translation')&&(n.innerText||'').trim().length>18);
  for(let i=0;i<nodes.length;i++){
   const node=nodes[i];if(node.dataset.oeaPhraseTranslation==='1')continue;node.dataset.oeaPhraseTranslation='1';
   const wrap=document.createElement('div');wrap.className='phrase-translation';
