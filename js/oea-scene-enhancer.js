@@ -49,10 +49,12 @@
     const phraseMatch = SCENES.find(scene => scene.re.test(phrase));
     const lessonMatch = SCENES.find(scene => scene.re.test(lesson));
     const preferred = phraseMatch || lessonMatch;
-    const ordered = preferred ? [preferred, ...SCENES.filter(scene => scene !== preferred)] : SCENES;
-    const candidate = ordered[advance % ordered.length];
+    // When the phrase or lesson identifies a scene, keep the instructor in that exact
+    // shipboard context. Rotation is only a fallback when no semantic match exists.
+    if (preferred) return preferred.src;
+    const candidate = SCENES[advance % SCENES.length];
     advance++;
-    if (candidate.src === lastSrc && ordered.length > 1) return ordered[advance++ % ordered.length].src;
+    if (candidate.src === lastSrc && SCENES.length > 1) return SCENES[advance++ % SCENES.length].src;
     return candidate.src;
   }
   function applyScene() {
