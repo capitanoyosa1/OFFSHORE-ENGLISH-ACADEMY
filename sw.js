@@ -2,13 +2,13 @@
    Cache v30: corrected assessment storage gate + resilient optional offline assets.
    Does not access or clear localStorage (progress, points, reviews or translations). */
 
-const CACHE = "oea-course-v33-final-interaction-audit";
+const CACHE = "oea-course-v34-643-term-images";
 
 const MODULES = Array.from({ length: 16 }, (_, i) => "./course-data" + (i + 1) + ".js");
 const CORE = [
   "./", "./index.html", "./manifest.webmanifest", "./assets/cover-ship.jpg",
   "./assets/icon-192.png", "./assets/icon-512.png", "./oea-update.js",
-  "./assessment-engine.js", "./js/oea-scene-enhancer.js", "./js/oea-visual-map.js",
+  "./assessment-engine.js", "./js/oea-scene-enhancer.js", "./js/oea-term-image-map.js", "./js/oea-visual-map.js",
   "./assets/assistant-radio.png", "./assets/assistant-radio-speaking.png",
   "./assets/assistant-encouraging.png", "./assets/assistant-deck.png",
   "./assets/assistant-deck-explaining.png", "./assets/assistant-deck-listening.png",
