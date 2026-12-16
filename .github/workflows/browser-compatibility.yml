@@ -68,9 +68,12 @@ jobs:
               await page.waitForFunction(()=>document.querySelector('#wordMeaning')?.classList.contains('hidden'));
               // Phrase translations must be available per phrase and hide again on the second press.
               await page.waitForSelector('#c-vocab .phrase-translation button');
-              await page.route('https://api.mymemory.translated.net/get**',route=>route.fulfill({
-                status:200,contentType:'application/json',body:JSON.stringify({responseStatus:200,responseData:{translatedText:'Traducción de prueba'}})
-              }));
+              await page.route('**/*',route=>{
+                if(route.request().url().startsWith('https://api.mymemory.translated.net/get?')){
+                  return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({responseStatus:200,responseData:{translatedText:'Traducción de prueba'}})});
+                }
+                return route.continue();
+              });
               const phraseToggle=page.locator('#c-vocab .phrase-translation button').first();
               await phraseToggle.click();
               await page.waitForFunction(()=>[...document.querySelectorAll('#c-vocab .phrase-translation .translated-text')].some(x=>!x.classList.contains('hidden')&&x.textContent.includes('Traducción de prueba')));
