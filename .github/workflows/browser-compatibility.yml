@@ -61,6 +61,15 @@ jobs:
               if(!opened.sectionTests) failures.push(name+': lesson sections not rendered');
               if(opened.horizontalOverflow) failures.push(name+': horizontal overflow on mobile viewport');
               if((await page.locator('#done').innerText()).trim().startsWith('COMPLETED')) failures.push(name+': opening lesson marked it completed');
+              const audioControls=await page.locator('#c-vocab [data-speak], #c-dialogue [data-speak], #c-reading [data-speak], #c-grammar [data-speak], #c-speaking [data-speak], #c-writing [data-speak]').count();
+              if(audioControls<6) failures.push(name+': audio controls missing from one or more study sections');
+              page.once('dialog',d=>d.accept());
+              await page.locator('#done').click();
+              const blocked=await page.evaluate(()=>{
+                const lesson=COURSE_MODULES[mi].lessons[li],done=JSON.parse(localStorage.getItem('oea_done')||'{}');
+                return !done[mi+'-'+lesson.id];
+              });
+              if(!blocked) failures.push(name+': completion gate allowed lesson completion without passed exam/reviews');
               await page.locator('[data-tab="exam"]').click();
               const start=page.locator('#startComprehensiveExam');
               if(await start.count()){
