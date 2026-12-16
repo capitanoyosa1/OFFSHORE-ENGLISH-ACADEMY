@@ -61,6 +61,7 @@ jobs:
               if(!opened.sectionTests) failures.push(name+': lesson sections not rendered');
               if(opened.horizontalOverflow) failures.push(name+': horizontal overflow on mobile viewport');
               if((await page.locator('#done').innerText()).includes('COMPLETED')) failures.push(name+': opening lesson marked it completed');
+              await page.locator('[data-tab="exam"]').click();
               const start=page.locator('#startComprehensiveExam');
               if(await start.count()){
                 await start.click();
