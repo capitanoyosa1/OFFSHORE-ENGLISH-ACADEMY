@@ -81,6 +81,40 @@ jobs:
                 await page.locator('#exitComprehensiveExam').click();
                 if(await page.locator('#exitComprehensiveExam').count()) failures.push(name+': exit did not clear exam attempt');
                 if(!(await page.locator('#startComprehensiveExam').count())) failures.push(name+': exam cannot be restarted after exit');
+
+                // Exercise the real submission path at the exact 85% pass boundary.
+                await page.route('https://api.languagetool.org/v2/check',route=>route.fulfill({
+                  status:200,contentType:'application/json',body:JSON.stringify({matches:[]})
+                }));
+                await page.locator('#startComprehensiveExam').click();
+                await page.waitForSelector('#submitComprehensiveExam');
+                const setup=await page.evaluate(()=>{
+                  const data=window.currentExamData;
+                  const qs=[...(data?.vocab||[]),...(data?.grammar||[]),...(data?.reading||[])];
+                  const required=Math.ceil(qs.length*0.85);
+                  qs.forEach((q,i)=>{
+                    const selected=i<required?q.a:(q.a===0?1:0);
+                    const input=document.querySelector('input[name="'+(i<(data.vocab||[]).length?'ev':i<(data.vocab||[]).length+(data.grammar||[]).length?'eg':'er')+(i<(data.vocab||[]).length?i:i<(data.vocab||[]).length+(data.grammar||[]).length?i-data.vocab.length:i-data.vocab.length-data.grammar.length)+'"][value="'+selected+'"]');
+                    if(input)input.checked=true;
+                  });
+                  document.querySelectorAll('.exam-turn textarea').forEach((el,i)=>el.value='I confirm the task is completed and report the current status to the Master.');
+                  const final=document.querySelector('#examFinalSpeaking');
+                  if(final)final.value='The operation is complete. All personnel are safe. I will continue monitoring and report any change.';
+                  return {total:qs.length,required,filled:qs.every((q,i)=>{
+                    const prefix=i<(data.vocab||[]).length?'ev':i<(data.vocab||[]).length+(data.grammar||[]).length?'eg':'er';
+                    const local=i<(data.vocab||[]).length?i:i<(data.vocab||[]).length+(data.grammar||[]).length?i-data.vocab.length:i-data.vocab.length-data.grammar.length;
+                    return !!document.querySelector('input[name="'+prefix+local+'"]:checked');
+                  })};
+                });
+                if(!setup.total||!setup.filled) failures.push(name+': could not prepare comprehensive exam boundary attempt');
+                page.once('dialog',d=>d.accept());
+                await page.locator('#submitComprehensiveExam').click();
+                await page.waitForFunction(()=>{const l=COURSE_MODULES[mi].lessons[li];const r=JSON.parse(localStorage.getItem('oea_exam_'+mi+'-'+l.id)||'null');return !!r&&r.passMark===85;});
+                const graded=await page.evaluate(()=>{
+                  const l=COURSE_MODULES[mi].lessons[li],r=JSON.parse(localStorage.getItem('oea_exam_'+mi+'-'+l.id)||'null');
+                  return {correct:r?.correct,total:r?.total,passMark:r?.passMark,passed:r?.passed,percent:r?.percent};
+                });
+                if(graded.passMark!==85||graded.passed!==true||graded.correct!==setup.required) failures.push(name+': 85% exam pass-boundary calculation failed: '+JSON.stringify(graded));
               } else failures.push(name+': comprehensive exam start control missing');
 
               // Confirm the service worker takes control, local progress survives,
