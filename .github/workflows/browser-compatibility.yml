@@ -85,6 +85,12 @@ jobs:
               await page.locator('#c-vocab .word [data-speak]').first().click();
               await page.waitForTimeout(150);
               if(await page.locator('#oeaSpeakingBubble.show').count()) failures.push(name+': vocabulary audio unexpectedly opened the instructor overlay');
+              await page.locator('[data-tab="grammar"]').click();
+              const instructionAudio=page.locator('#c-grammar .listen-row [data-speak]').first();
+              await instructionAudio.click();
+              const instructorSrc=await page.locator('#oeaSpeakingBubble img').getAttribute('src');
+              if(!instructorSrc.includes('assets/assistant-')) failures.push(name+': instruction audio did not show the scene-matched instructor: '+instructorSrc);
+              await page.locator('#stopOeaAudio').click();
               await page.locator('[data-tab="dialogue"]').click();
               await page.waitForSelector('#c-dialogue .dialogue .phrase-translation button');
               await page.locator('[data-tab="exam"]').click();
