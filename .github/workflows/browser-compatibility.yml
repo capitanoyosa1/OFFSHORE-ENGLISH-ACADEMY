@@ -83,6 +83,7 @@ jobs:
                 if(!(await page.locator('#startComprehensiveExam').count())) failures.push(name+': exam cannot be restarted after exit');
 
                 // Exercise the real submission path at the exact 85% pass boundary.
+                await page.locator('[data-tab="exam"]').click();
                 await page.route('https://api.languagetool.org/v2/check',route=>route.fulfill({
                   status:200,contentType:'application/json',body:JSON.stringify({matches:[]})
                 }));
