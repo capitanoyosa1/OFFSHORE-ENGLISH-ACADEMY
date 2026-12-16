@@ -19,3 +19,16 @@ Work in batches of up to 10 individual term-specific images (or the largest qual
 
 ## 6. Honest status
 Track each term as pending, generated, reviewed, rejected, or user-approved. Never claim a ZIP, GitHub commit, app integration, or completed image count unless verified.
+
+## 7. Specific scene corrections confirmed by the user
+
+### Fire drill
+- Depict a complete, realistic onboard fire drill with active participation by the crew, not a posed portrait or a single person demonstrating an extinguisher.
+- Show the appropriate crew members in complete, task-appropriate firefighting PPE and turnout gear (helmet, protective clothing, gloves, boots, breathing apparatus where the drill role requires it).
+- Include a credible coordinated drill scene: fire party, hose team/nozzle operator, backup/support crew, team leader and command/communications as appropriate; show realistic hose deployment, team spacing, safe direction of attack, and a plausible training/fire location. Do not put every crew member in identical gear if their assigned roles differ.
+- Keep the scene technically plausible for a merchant/offshore vessel and avoid sensational or cinematic fantasy fire.
+
+### Handover
+- For the standard Master-to-Master vessel handover scene, show **two Captains/Masters**: the outgoing Master handing over to the incoming Master.
+- Both should have rank-appropriate Captain/Master uniforms and insignia. Depict an actual professional exchange of command information on the bridge, such as reviewing standing orders, logbook, vessel status, defects, operations, weather/navigation situation, and signing/acknowledging the handover record.
+- Do not substitute a Captain-and-junior-officer pairing for this specific standard Master handover unless the vocabulary context explicitly calls for a different rank-to-rank handover.
