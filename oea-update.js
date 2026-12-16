@@ -268,6 +268,21 @@ oeaBubbleCSS.textContent = `
  font-size:12px;
  margin-top:5px;
 }
+#oeaSpeakingBubble .oea-bubble-close{
+ position:absolute;
+ top:3px;
+ right:6px;
+ border:0;
+ border-radius:50%;
+ width:28px;
+ height:28px;
+ padding:0;
+ background:#24465c;
+ color:#fff;
+ font-size:20px;
+ line-height:26px;
+ cursor:pointer;
+}
 
 @keyframes oeaTalk{
  from{transform:translateY(0)}
@@ -304,6 +319,7 @@ function oeaShowBubble(phrase){
     <span></span>
     <i>● SPEAKING</i>
    </div>
+   <button type="button" class="oea-bubble-close" id="oeaBubbleClose" aria-label="Close instructor bubble">×</button>
   `;
 
   document.body.appendChild(bubble);
@@ -343,7 +359,7 @@ document.addEventListener('click', event => {
 
  if(!target || !target.closest) return;
 
- const stop = target.closest('#stopOeaAudio');
+ const stop = target.closest('#stopOeaAudio, #oeaBubbleClose');
 
  if(stop){
   oeaHideBubble();
