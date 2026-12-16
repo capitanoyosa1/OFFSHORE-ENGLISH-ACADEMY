@@ -54,6 +54,8 @@ jobs:
               const moduleTerm=page.locator('#moduleVocab .word').first().locator('[data-word]').first();
               await moduleTerm.click();
               await page.waitForFunction(()=>{const b=document.querySelector('#moduleVocab .module-word-meaning');return !!b&&!b.classList.contains('hidden')&&!!b.querySelector('.oea-term-image');});
+              const moduleImage=await page.locator('#moduleVocab .module-word-meaning .oea-term-image').getAttribute('src');
+              if(!moduleImage.includes('crew-rank-officers.jpg')) failures.push(name+': multiword module vocabulary did not resolve its exact term image: '+moduleImage);
               await moduleTerm.click();
               await page.waitForFunction(()=>document.querySelector('#moduleVocab .module-word-meaning')?.classList.contains('hidden'));
               await page.locator('[data-l="0"]').click();
@@ -78,6 +80,16 @@ jobs:
               await page.locator('#c-vocab .word [data-speak]').first().click();
               await page.waitForTimeout(150);
               if(await page.locator('#oeaSpeakingBubble.show').count()) failures.push(name+': vocabulary audio unexpectedly opened the instructor overlay');
+              await page.locator('[data-tab="dialogue"]').click();
+              await page.waitForSelector('#c-dialogue .dialogue .phrase-translation button');
+              await page.locator('[data-tab="exam"]').click();
+              await page.locator('#startComprehensiveExam').click();
+              await page.waitForSelector('#submitComprehensiveExam');
+              await page.locator('#c-exam .exam-question [data-speak]').first().click();
+              await page.waitForTimeout(150);
+              if(await page.locator('#oeaSpeakingBubble.show').count()) failures.push(name+': exam audio unexpectedly opened the instructor overlay');
+              page.once('dialog',d=>d.accept());
+              await page.locator('#exitComprehensiveExam').click();
               // An unanswered section attempt must still be saved and tracked as weak points.
               await page.locator('.section-test').first().locator('button.primary').click();
               const unansweredSaved=await page.evaluate(()=>{
