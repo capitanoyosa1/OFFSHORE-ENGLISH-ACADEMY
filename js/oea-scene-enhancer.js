@@ -19,8 +19,7 @@
   ];
   let lastPhrase = '';
   let lastSrc = '';
-  let advance = 0;
-  let pendingClick = false;
+    let pendingClick = false;
 
   function getLessonText() {
     return [
@@ -46,16 +45,17 @@
     document.head.appendChild(style);
   }
   function chooseScene(lesson, phrase) {
-    const phraseMatch = SCENES.find(scene => scene.re.test(phrase));
-    const lessonMatch = SCENES.find(scene => scene.re.test(lesson));
-    const preferred = phraseMatch || lessonMatch;
-    // When the phrase or lesson identifies a scene, keep the instructor in that exact
-    // shipboard context. Rotation is only a fallback when no semantic match exists.
-    if (preferred) return preferred.src;
-    const candidate = SCENES[advance % SCENES.length];
-    advance++;
-    if (candidate.src === lastSrc && SCENES.length > 1) return SCENES[advance++ % SCENES.length].src;
-    return candidate.src;
+    const context = window.oeaVisualContext || null;
+    if (context?.kind === 'term') return context.src || '';
+    if (context?.sceneSrc) return context.sceneSrc;
+    const exactPhraseImage = window.oeaTermImageForText?.(phrase);
+    if (exactPhraseImage) return exactPhraseImage;
+    const exactLessonImage = window.oeaTermImageForText?.(lesson);
+    if (exactLessonImage) return exactLessonImage;
+    const scene = window.oeaSceneImageFor?.(phrase) || window.oeaSceneImageFor?.(lesson);
+    if (scene) return scene;
+    const preferred = SCENES.find(item => item.re.test(phrase)) || SCENES.find(item => item.re.test(lesson));
+    return preferred?.src || 'assets/assistant-engine-thinking.png';
   }
   function applyScene() {
     addDisplayRules();
@@ -70,6 +70,7 @@
       const src = chooseScene(lesson, phrase);
       lastPhrase = phrase;
       pendingClick = false;
+      if (!src) { img.style.visibility = 'hidden'; lastSrc = ''; return; }
       if (src !== lastSrc) {
         lastSrc = src;
         img.onerror = () => { img.onerror = null; img.style.visibility = 'hidden'; };
