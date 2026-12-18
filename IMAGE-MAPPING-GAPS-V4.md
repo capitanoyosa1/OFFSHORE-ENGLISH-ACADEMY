@@ -403,3 +403,16 @@ All 25 batch-22 images were individually retrieved and inspected at full resolut
 No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
 
 Cumulative full-resolution individual review of the 643 generated-batch images: **250 / 643 reviewed**; **78 APPROVED_FOR_LEARNING (visual gate passed)**, **22 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **393 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
+
+
+### Batch 23 full-resolution disposition — completed 2026-12-18
+
+All 25 batch-23 images were individually retrieved and inspected at full resolution against the approved OEA visual baseline. **All 25 pass the visual gate**: consistent professional semi-realistic anime finish, adult merchant/offshore personnel, recognizable vessel-to-platform transfer context, coherent maritime palette, and clear vocabulary association. Text panels, checklists, and simple diagrams are acceptable where they support the learning subject.
+
+**19 APPROVED_FOR_LEARNING (visual gate passed):** receiving-vessel.png; personnel-handover.png; passenger-safety-announcement.png; boarding-sequence.png; arrival-notification.png; departure-confirmation.png; passenger-assistance-request.png; transfer-fender.png; embarkation-gate.png; passenger-restraint.png; non-slip-step.png; crew-transfer-log.png; transfer-approach-briefing.png; coxswains-standing-order.png; passenger-transfer-certificate.png; landing-site-assessment.png; transfer-communication-channel.png; passenger-briefing-card.png; passenger-count.png.
+
+**6 HOLD (visual gate passed; subject-matter verification required):** transfer-suspension-signal.png (verify the intended signal/convention); maximum-operating-sea-state.png (verify the sea-state scale/threshold); bow-approach-angle.png (verify the represented approach geometry); relative-vessel-movement.png (verify the movement association); weather-standby-threshold.png (verify threshold criteria); transfer-cancellation-criterion.png (verify criteria and checklist logic). These are HOLD, not REWORK: no visual-style failure was found.
+
+No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
+
+Cumulative full-resolution individual review of the 643 generated-batch images: **275 / 643 reviewed**; **97 APPROVED_FOR_LEARNING (visual gate passed)**, **28 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **368 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
