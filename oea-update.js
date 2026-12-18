@@ -131,6 +131,7 @@ function installModuleLocks(){
    const complete=n===m.lessons.length;
    return `<button class="card ${ok?'':'oea-locked'}" data-m="${i}" ${ok?'':'disabled'}><b>MODULE ${String(i+1).padStart(2,'0')}</b><strong>${escapeHTML(m.title)}</strong><span class="muted">${n}/8 lessons completed</span><div class="progress"><span style="width:${n/8*100}%"></span></div><span class="oea-module-state">${complete?'✓ MODULE COMPLETE':ok?'UNLOCKED':'🔒 Complete the previous module to unlock'}</span></button>`;
   }).join('');
+  if(typeof addInlinePhraseTranslationControls==='function')addInlinePhraseTranslationControls($('#modules'));
  };
  wrapped.__oeaLocked=true;window.modules=wrapped;
 }
