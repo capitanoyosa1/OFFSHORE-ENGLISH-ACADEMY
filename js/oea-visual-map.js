@@ -56,13 +56,18 @@
     const key = normalize(value);
     return NORMALIZED_TERM_IMAGES[key] || '';
   }
-  function termImageForText(value) {
+  function termKeyForText(value) {
     const key = normalize(value);
-    if (NORMALIZED_TERM_IMAGES[key]) return NORMALIZED_TERM_IMAGES[key];
+    if (NORMALIZED_TERM_IMAGES[key]) return key;
+    const padded = ' ' + key + ' ';
     const matches = Object.keys(NORMALIZED_TERM_IMAGES)
-      .filter(term => term.length >= 4 && key.includes(term))
+      .filter(term => term.length >= 4 && padded.includes(' ' + term + ' '))
       .sort((a,b) => b.length - a.length);
-    return matches.length ? NORMALIZED_TERM_IMAGES[matches[0]] : '';
+    return matches[0] || '';
+  }
+  function termImageForText(value) {
+    const key = termKeyForText(value);
+    return key ? NORMALIZED_TERM_IMAGES[key] : '';
   }
   function activeContext(button, spoken) {
     const isTerm = !!button.closest('.term-audio');
@@ -182,9 +187,10 @@
     function addInlineIllustration(node) {
       if (!node || node.querySelector(':scope > .oea-inline-illustration')) return;
       const textValue = (node.innerText || node.textContent || '').trim();
-      const termNode = node.querySelector('[data-word]');
+      const termNode = node.matches('.word') ? node.querySelector('[data-word]') : null;
       const term = termNode?.dataset?.word || '';
       const isTermCard = !!node.matches('.word');
+      const matchedTerm = term || termKeyForText(textValue);
       const exact = term ? termImage(term) : termImageForText(textValue);
       const src = exact || (isTermCard ? '' : sceneFor(textValue + ' ' + lessonContext()));
       if (!src) return;
@@ -195,11 +201,11 @@
       const img = document.createElement('img');
       img.loading = 'lazy';
       img.decoding = 'async';
-      img.alt = exact ? ('Illustration of maritime term: ' + term) : 'Illustration of the shipboard area related to this lesson information';
+      img.alt = exact ? ('Illustration of maritime term: ' + matchedTerm) : 'Illustration of the shipboard area related to this lesson information';
       img.src = src;
       img.onerror = () => { figure.remove(); };
       const caption = document.createElement('figcaption');
-      caption.textContent = exact ? ('Technical term: ' + term) : 'Shipboard visual context';
+      caption.textContent = exact ? ('Technical term: ' + matchedTerm) : 'Shipboard visual context';
       figure.append(img, caption);
       node.appendChild(figure);
     }
