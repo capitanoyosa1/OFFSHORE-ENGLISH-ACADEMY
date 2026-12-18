@@ -364,3 +364,16 @@ All 25 batch-19 images were individually retrieved and inspected at full resolut
 None of these 25 images has been copied into production, remapped, or committed as an integrated asset. This is a visual QA disposition only; all original files and map entries remain untouched. Approval is for vocabulary/learning association and does not certify operational procedures or technical correctness.
 
 Cumulative full-resolution individual review of the 643 generated-batch images: **175 / 643 reviewed**; **19 visual approvals for learning**, **6 HOLD for subject-matter verification**, **150 not approved/rework** from batches 13–18; **468 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
+
+
+### Batch 20 full-resolution disposition — completed 2026-12-18
+
+All 25 batch-20 images were individually retrieved and inspected at full resolution against the approved OEA style. **All 25 pass the visual gate**: polished semi-realistic anime finish, adult merchant-marine/offshore context where people appear, consistent blue/navy maritime palette, clean compositions, and a clear vocabulary association. Labels, equipment panels, and simple checklists are retained only where they support the term; they do not displace the main visual.
+
+**22 APPROVED_FOR_LEARNING (visual gate passed):** bulk-transfer.png; dry-bulk.png; liquid-mud.png; brine-supply.png; potable-water-transfer.png; base-oil-tank.png; cement-discharge.png; bulk-hose-coupling.png; pumping-capacity.png; cargo-rail.png; offshore-container.png; deck-load-arrangement.png; loading-rate.png; offloading-rate.png; backload-inspection.png; returned-equipment-list.png; backload-acceptance.png; damaged-cargo-report.png; return-manifest.png; cargo-rejection-notice.png; deck-cargo-sequence.png; hose-watch.png.
+
+**3 HOLD (visual gate passed; factual/operational content check required):** cargo-securing-plan.png (confirm checklist wording and representation); tank-sounding.png (confirm the depicted sounding method is appropriate to the term); cargo-quantity-record.png (confirm units/quantity examples are consistent with the cargoes shown). These are not REWORK: their OEA visual style is acceptable.
+
+No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
+
+Cumulative full-resolution individual review of the 643 generated-batch images: **200 / 643 reviewed**; **41 APPROVED_FOR_LEARNING (visual gate passed)**, **9 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **443 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
