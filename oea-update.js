@@ -295,6 +295,12 @@ document.head.appendChild(oeaBubbleCSS);
 
 let oeaBubbleTimer = null;
 let oeaAudioStarted = false;
+let oeaBubbleMinDisplayTimer = null;
+function oeaHideBubbleAfterDisplay(){
+ clearTimeout(oeaBubbleTimer);
+ clearTimeout(oeaBubbleMinDisplayTimer);
+ oeaBubbleMinDisplayTimer = setTimeout(() => oeaHideBubble(), 3000);
+}
 
 function oeaHideBubble(){
  const bubble = document.getElementById('oeaSpeakingBubble');
@@ -408,7 +414,9 @@ if(oeaStatus && typeof MutationObserver !== 'undefined'){
    clearTimeout(oeaBubbleTimer);
   }
 
-  if(/Audio finished|Audio stopped|Audio error|not supported|Could not start|There is no text/i.test(status)){
+  if(/Audio finished/i.test(status)){
+   oeaHideBubbleAfterDisplay();
+  } else if(/Audio stopped|Audio error|not supported|Could not start|There is no text/i.test(status)){
    oeaHideBubble();
   }
  }).observe(oeaStatus,{
