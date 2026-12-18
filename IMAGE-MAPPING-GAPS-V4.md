@@ -316,3 +316,10 @@ On 2026-12-18, four batch-13 REWORK assets were retrieved from the audited branc
 ### Batch 13 full-resolution disposition — completed 2026-12-18
 
 All 25 batch-13 images were individually retrieved from the branch and visually inspected at full resolution. Result: **25/25 fail the current OEA visual acceptance baseline**. The 22 originally labelled REWORK remain REWORK. The three originally labelled NEEDS SUBJECT-MATTER CHECK (heavy-weather-precautions.png, lifeboat-station.png, weather-warning.png) also fail the visual-style gate; their maritime accuracy should be revisited only if recreated. None is approved for production integration. The existing files and map entries remain untouched; this is a QA disposition, not an asset replacement or production integration.
+
+
+### Batch 14 full-resolution disposition — completed 2026-12-18
+
+All 25 batch-14 images were individually retrieved from the branch and visually inspected at full resolution. Result: **25/25 fail the current OEA visual acceptance baseline**. The 19 originally labelled REWORK remain REWORK. The six originally labelled NEEDS SUBJECT-MATTER CHECK (emergency-fire-pump.png, fire-boundary.png, fire-hose-coupling.png, fire-main-photo.png, hydrant-valve.png, weather-related-cancellation.png) also fail the visual-style gate; subject-matter validation should be repeated only on redesigned replacements. None is approved for production integration. The files and map entries remain untouched.
+
+Cumulative full-resolution individual review of the 643 generated-batch images: **50 / 643 reviewed** (all 50 fail visual acceptance; 593 remain to be individually reviewed). This count is separate from the 880 course vocabulary terms and from the 13 candidate-package review.
