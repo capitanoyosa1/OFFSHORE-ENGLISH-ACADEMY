@@ -1,8 +1,8 @@
 /* OFFSHORE ENGLISH ACADEMY — Service Worker
-   Cache v43: deterministic visual routing + expanded on-demand translation/image cache.
+   Cache v44: term images are revealed on demand; no auto-open modules or generic vocabulary visuals.
    Does not access or clear localStorage (progress, points, reviews or translations). */
 
-const CACHE = "oea-course-v43-module-vocabulary-cards";
+const CACHE = "oea-course-v44-on-demand-term-visuals";
 
 const MODULES = Array.from({ length: 16 }, (_, i) => "./course-data" + (i + 1) + ".js");
 const CORE = [
