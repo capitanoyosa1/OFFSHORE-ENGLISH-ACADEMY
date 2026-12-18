@@ -390,3 +390,16 @@ All 25 batch-21 images were individually retrieved and inspected at full resolut
 No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
 
 Cumulative full-resolution individual review of the 643 generated-batch images: **225 / 643 reviewed**; **58 APPROVED_FOR_LEARNING (visual gate passed)**, **17 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **418 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
+
+
+### Batch 22 full-resolution disposition — completed 2026-12-18
+
+All 25 batch-22 images were individually retrieved and inspected at full resolution against the approved OEA visual baseline. **All 25 pass the visual gate**: consistent professional semi-realistic anime finish, adult merchant/offshore personnel, recognizable vessel/transfer context, coherent maritime palette, and clear learning association. Labels, forms, and simple signage are acceptable where they support the subject.
+
+**20 APPROVED_FOR_LEARNING (visual gate passed):** cargo-delivery-discrepancy.png; deck-cargo-lashing-inspection.png; offshore-service-report.png; passenger-manifest.png; boarding-arrangement.png; handhold-position.png; lifejacket-inspection.png; passenger-count.png; coxswain.png; significant-wave-height.png; abort-point.png; speed-restriction.png; boarding-platform.png; embarkation-brief.png; disembarkation-point.png; passenger-accountability.png; safe-transfer-zone.png; crew-transfer-manifest.png; transfer-coordinator.png; service-completion-notice.png.
+
+**5 HOLD (visual gate passed; subject-matter verification required):** embarkation-ladder.png (verify the depicted ladder arrangement and transfer context); transfer-basket.png (verify basket type and safe-transfer context); step-over-point.png (verify the depicted transfer interface); transfer-weather-window.png (verify the criteria shown); transfer-limit.png (verify the stated criteria and terminology). These are HOLD, not REWORK: no visual-style failure was found.
+
+No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
+
+Cumulative full-resolution individual review of the 643 generated-batch images: **250 / 643 reviewed**; **78 APPROVED_FOR_LEARNING (visual gate passed)**, **22 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **393 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
