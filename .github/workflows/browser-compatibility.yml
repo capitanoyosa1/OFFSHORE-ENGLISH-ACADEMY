@@ -60,6 +60,19 @@ jobs:
               await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
               await page.locator('#enter').click();
               await page.locator('[data-m="0"]').click();
+              // All 16 module vocab panels must show 15 mapped images, with no repeated photo inside a module.
+              for(let moduleIndex=0;moduleIndex<16;moduleIndex++){
+                if(moduleIndex>0){
+                  await page.locator('#lessons [data-show="modules"]').click();
+                  await page.locator('[data-m="'+moduleIndex+'"]').click();
+                }
+                await page.waitForFunction(()=>document.querySelectorAll('#moduleVocab .word .oea-inline-illustration img').length===15);
+                const visualAudit=await page.locator('#moduleVocab .word .oea-inline-illustration img').evaluateAll(nodes=>nodes.map(img=>img.getAttribute('src')));
+                if(visualAudit.length!==15) failures.push(name+': module '+(moduleIndex+1)+' has '+visualAudit.length+'/15 vocabulary images');
+                if(new Set(visualAudit).size!==15) failures.push(name+': module '+(moduleIndex+1)+' repeats a vocabulary image');
+              }
+              await page.locator('#lessons [data-show="modules"]').click();
+              await page.locator('[data-m="0"]').click();
               // Module vocabulary: tap opens its matching visual/meaning bubble; second tap closes it.
               const moduleTerm=page.locator('#moduleVocab .word').first().locator('[data-word]').first();
               await moduleTerm.click();

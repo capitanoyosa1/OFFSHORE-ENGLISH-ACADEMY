@@ -107,7 +107,7 @@
 
   function addImage(node, term) {
     if (!node) return;
-    const src = termImage(term) || sceneFor(term);
+    const src = termImage(term);
     let img = node.querySelector('.oea-term-image');
     if (!src) { if (img) img.remove(); return; }
     if (!img) {
@@ -211,7 +211,9 @@
     }
 
     function refreshInlineIllustrations() {
-      if (document.getElementById('lesson')?.classList.contains('hidden')) return;
+      const moduleVocabularyVisible = !document.getElementById('lessons')?.classList.contains('hidden');
+      const lessonVisible = !document.getElementById('lesson')?.classList.contains('hidden');
+      if (!moduleVocabularyVisible && !lessonVisible) return;
       candidates().forEach(addInlineIllustration);
     }
 
@@ -223,7 +225,7 @@
         refreshInlineIllustrations();
       });
     });
-    inlineObserver.observe(document.getElementById('lesson') || document.body, { childList:true, subtree:true });
+    inlineObserver.observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['class'] });
     document.addEventListener('click', event => {
       if (event.target.closest('[data-l],[data-m],[data-tab]')) setTimeout(refreshInlineIllustrations, 80);
     });
