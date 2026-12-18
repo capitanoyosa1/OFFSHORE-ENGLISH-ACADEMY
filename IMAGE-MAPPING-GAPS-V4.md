@@ -377,3 +377,16 @@ All 25 batch-20 images were individually retrieved and inspected at full resolut
 No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
 
 Cumulative full-resolution individual review of the 643 generated-batch images: **200 / 643 reviewed**; **41 APPROVED_FOR_LEARNING (visual gate passed)**, **9 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **443 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
+
+
+### Batch 21 full-resolution disposition — completed 2026-12-18
+
+All 25 batch-21 images were individually retrieved and inspected at full resolution against the approved OEA visual baseline. **All 25 pass the visual gate**: coherent professional semi-realistic anime style, merchant/offshore work context, navy/blue maritime palette, and clear subject-led learning composition. The use of equipment labels, forms, and simple diagrams is acceptable when it supports the vocabulary association.
+
+**17 APPROVED_FOR_LEARNING (visual gate passed):** transfer-manifold-valve.png; cargo-watchkeeper.png; client-representative.png; service-completion-notice.png; operational-performance-report.png; service-request-reference.png; client-acceptance-signature.png; tank-vent-head.png; cargo-sample-bottle.png; bulk-tank-valve.png; deck-cargo-securing-inspection.png; loading-sequence-revision.png; cargo-transfer-log.png; backload-segregation.png; offshore-supply-manifest.png; cargo-documentation-pack.png; transfer-rate-limitation.png.
+
+**8 HOLD (visual gate passed; subject-matter verification required):** suspended-transfer.png (verify sign/phrase matches intended use); hose-pressure-certificate.png (verify certificate fields and rating context); cargo-segregation-plan.png (verify segregation legend); cargo-hose-pressure-rating.png (verify pressure-rating representation); bulk-transfer-checklist.png (verify checklist sequence/wording); cargo-compatibility-chart.png (verify compatibility matrix); tank-capacity-allowance.png (verify capacity/ullage terminology); hose-drain-procedure.png (verify depicted operation and safe context). These are HOLD, not REWORK: no visual-style failure was found.
+
+No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
+
+Cumulative full-resolution individual review of the 643 generated-batch images: **225 / 643 reviewed**; **58 APPROVED_FOR_LEARNING (visual gate passed)**, **17 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **418 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
