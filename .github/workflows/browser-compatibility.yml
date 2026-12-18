@@ -66,8 +66,8 @@ jobs:
                   await page.locator('#lessons [data-show="modules"]').click();
                   await page.locator('[data-m="'+moduleIndex+'"]').click();
                 }
-                await page.waitForFunction(()=>document.querySelectorAll('#moduleVocab .word .oea-inline-illustration img').length===15);
-                const visualAudit=await page.locator('#moduleVocab .word .oea-inline-illustration img').evaluateAll(nodes=>nodes.map(img=>img.getAttribute('src')));
+                await page.waitForFunction(()=>document.querySelectorAll('#moduleVocab .word .module-vocab-image').length===15);
+                const visualAudit=await page.locator('#moduleVocab .word .module-vocab-image').evaluateAll(nodes=>nodes.map(img=>img.getAttribute('src')));
                 if(visualAudit.length!==15) failures.push(name+': module '+(moduleIndex+1)+' has '+visualAudit.length+'/15 vocabulary images');
                 if(new Set(visualAudit).size!==15) failures.push(name+': module '+(moduleIndex+1)+' repeats a vocabulary image');
               }
