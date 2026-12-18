@@ -1,8 +1,8 @@
 /* OFFSHORE ENGLISH ACADEMY — Service Worker
-   Cache v30: corrected assessment storage gate + resilient optional offline assets.
+   Cache v41: deterministic visual routing + expanded on-demand translation/image cache.
    Does not access or clear localStorage (progress, points, reviews or translations). */
 
-const CACHE = "oea-course-v40-instructor-close";
+const CACHE = "oea-course-v41-translation-visual-lock";
 
 const MODULES = Array.from({ length: 16 }, (_, i) => "./course-data" + (i + 1) + ".js");
 const CORE = [

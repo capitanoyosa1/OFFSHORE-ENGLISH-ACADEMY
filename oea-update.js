@@ -131,6 +131,7 @@ function installModuleLocks(){
    const complete=n===m.lessons.length;
    return `<button class="card ${ok?'':'oea-locked'}" data-m="${i}" ${ok?'':'disabled'}><b>MODULE ${String(i+1).padStart(2,'0')}</b><strong>${escapeHTML(m.title)}</strong><span class="muted">${n}/8 lessons completed</span><div class="progress"><span style="width:${n/8*100}%"></span></div><span class="oea-module-state">${complete?'✓ MODULE COMPLETE':ok?'UNLOCKED':'🔒 Complete the previous module to unlock'}</span></button>`;
   }).join('');
+  if(typeof addInlinePhraseTranslationControls==='function')addInlinePhraseTranslationControls($('#modules'));
  };
  wrapped.__oeaLocked=true;window.modules=wrapped;
 }
@@ -370,11 +371,8 @@ document.addEventListener('click', event => {
 
  if(!button) return;
 
- // Vocabulary, quiz and exam playback is audio-only: never open the instructor overlay.
- if(button.closest('.word, #moduleVocab, .exam-question, #c-exam, #c-quiz')){
-  oeaHideBubble();
-  return;
- }
+ // Every Listen control may show its stable semantic visual. The visual mapper
+ // replaces this initial instructor frame with the exact term or lesson scene.
 
  let phrase = '';
 
@@ -519,8 +517,6 @@ window.addEventListener('resize',oeaPositionWordNote);
 document.addEventListener('click',event => {
  const button = event.target.closest && event.target.closest('[data-speak]');
  if(!button) return;
- if(button.closest('.word, #moduleVocab, .exam-question, #c-exam, #c-quiz')) return;
-
  setTimeout(() => {
   const bubble = document.getElementById('oeaSpeakingBubble');
   const status = document.getElementById('oeaAudioStatus')?.textContent || '';
