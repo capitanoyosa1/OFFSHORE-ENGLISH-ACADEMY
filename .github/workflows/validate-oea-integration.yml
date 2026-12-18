@@ -83,10 +83,11 @@ jobs:
           const vm=require('vm');
           const sandbox={window:{OEA_MODULES:[]}};
           vm.runInNewContext(termMapSource,sandbox,{filename:'js/oea-term-image-map.js'});
-          const termMap=sandbox.window.OEA_TERM_IMAGE_MAP||{};
-          if(Object.keys(termMap).length<643) throw new Error('Expected at least 643 exact term mappings, got '+Object.keys(termMap).length);
-          for(let i=1;i<=16;i++) vm.runInNewContext(fs.readFileSync(`course-data${i}.js`,'utf8'),sandbox,{filename:`course-data${i}.js`});
+          const termMapRaw=sandbox.window.OEA_TERM_IMAGE_MAP||{};
           const normalizeTerm=value=>String(value||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+          const termMap=Object.fromEntries(Object.entries(termMapRaw).map(([term,image])=>[normalizeTerm(term),image]));
+          if(Object.keys(termMapRaw).length<643) throw new Error('Expected at least 643 exact term mappings, got '+Object.keys(termMapRaw).length);
+          for(let i=1;i<=16;i++) vm.runInNewContext(fs.readFileSync(`course-data${i}.js`,'utf8'),sandbox,{filename:`course-data${i}.js`});
           for(const [mi,module] of sandbox.window.OEA_MODULES.entries()){
             const seen=new Set();
             for(const term of module.vocabulary||[]){
