@@ -429,3 +429,16 @@ All 25 batch-24 images were individually retrieved and inspected at full resolut
 No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
 
 Cumulative full-resolution individual review of the 643 generated-batch images: **300 / 643 reviewed**; **117 APPROVED_FOR_LEARNING (visual gate passed)**, **33 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **343 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
+
+
+### Batch 25 full-resolution disposition — completed 2026-12-18
+
+All 25 batch-25 images were individually retrieved and inspected at full resolution against the approved OEA visual baseline. **All 25 pass the visual gate**: professional semi-realistic anime style, coherent merchant/offshore vessel and machinery context, consistent navy/blue palette, clear composition, and legible learning association. The use of panels, forms, checklists, and equipment close-ups supports rather than replaces the subject.
+
+**18 APPROVED_FOR_LEARNING (visual gate passed):** defect-register.png; replacement-record.png; operational-readiness.png; work-order-number.png; overdue-task.png; maintenance-history.png; service-due-date.png; additional-safeguard.png; safety-committee-minutes.png; corrective-action-owner.png; close-out-evidence.png; lesson-learned-bulletin.png; safety-observation-card.png; fire-extinguisher-seal.png; fire-damper-test.png; lifeboat-inventory-sheet.png; breathing-apparatus-facepiece.png; emergency-light-battery.png.
+
+**7 HOLD (visual gate passed; terminology/technical content verification required):** planned-maintenance-system.png (verify due/scheduled status labels); risk-matrix.png (verify axis and risk-band convention); likelihood-rating.png (verify likelihood category wording); severity-rating.png (verify severity category wording); risk-tolerance.png (verify ALARP/tolerance diagram convention); statutory-survey.png (verify survey scope/context); class-recommendation.png (verify recommendation wording and classification context). These are HOLD, not REWORK: no visual-style failure was found.
+
+No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
+
+Cumulative full-resolution individual review of the 643 generated-batch images: **325 / 643 reviewed**; **135 APPROVED_FOR_LEARNING (visual gate passed)**, **40 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **318 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
