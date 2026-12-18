@@ -337,3 +337,10 @@ Cumulative full-resolution individual review of the 643 generated-batch images: 
 All 25 batch-16 images were individually retrieved and inspected at full resolution. Result: **25/25 fail the current OEA visual acceptance baseline**. The 19 originally labelled REWORK remain REWORK. The six originally labelled NEEDS SUBJECT-MATTER CHECK (cargo-basket.png, cargo-net.png, crane-radius.png, lifting-frame.png, lifting-plan.png, shackle-pin.png) also fail the visual-style gate; their maritime/operational accuracy should be checked only on redesigned replacements. None is approved for production integration. The files and map entries remain untouched.
 
 Cumulative full-resolution individual review of the 643 generated-batch images: **100 / 643 reviewed** (all 100 fail visual acceptance; 543 remain to be individually reviewed). This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
+
+
+### Batch 17 full-resolution disposition — completed 2026-12-18
+
+All 25 batch-17 images were individually retrieved and inspected at full resolution. Result: **25/25 fail the current OEA visual acceptance baseline**. The 14 originally labelled REWORK remain REWORK. The 11 originally labelled NEEDS SUBJECT-MATTER CHECK (azimuth-thruster-unit.png, crane-operator-cab.png, dp-capability-plot.png, lifting-accessory-register.png, load-cell.png, position-reference-weighting.png, reference-offset-trend.png, thrust-allocation-error.png, thruster-overload.png, uncommanded-thrust.png, weather-criterion.png) also fail the visual-style gate; the technical checks must be repeated on redesigned replacements. None is approved for production integration. The files and map entries remain untouched.
+
+Cumulative full-resolution individual review of the 643 generated-batch images: **125 / 643 reviewed** (all 125 fail visual acceptance; 518 remain to be individually reviewed). This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
