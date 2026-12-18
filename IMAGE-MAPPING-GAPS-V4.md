@@ -292,3 +292,22 @@ These 231 terms currently fall back to contextual shipboard imagery rather than 
 - The 643 generated-batch images are technically present and mapped, but their QA ledger still contains 488 REWORK and 155 subject-matter checks. Do not label them visually approved.
 - The 13 new candidate images remain proposals pending user approval and subsequent repository integration.
 - No files on `main` were changed by this reconciliation.
+
+
+## Mandatory visual acceptance baseline — confirmed 2026-12-18
+
+All future image review, recovery, replacement, and integration must compare candidates against the already approved and integrated OEA visual assets, including the corrected Career Progression reference where officer ranks are shown. Completing the image count is not a reason to lower the visual standard.
+
+Acceptance requirements:
+
+- Consistent OEA identity and polished professional finish; where illustrated people are used, use adult, professional semi-realistic anime proportions and coherent merchant-marine uniforms/rank insignia.
+- Merchant-marine/offshore vessel context, not military-navy styling.
+- One clear learning subject and a composition that communicates the vocabulary term at a glance. Avoid unrelated multi-panel collages, comic strips, excessive borders, large decorative numbering, and title/text blocks that dominate or obscure the scene.
+- No unintended Spanish text, spelling errors, malformed lettering, unrelated approval marks, watermarks, or embedded status labels. A short relevant label may remain only when it supports rather than replaces the visual association.
+- Consistent visual quality, lighting, palette, anatomy, and maritime context with approved OEA examples. A candidate can be semantically relevant yet still fail visual acceptance.
+- Keep technical/operational subject-matter checks separate from visual-style approval. A visually acceptable image can remain HOLD for a factual maritime check.
+- HOLD is not REWORK: use HOLD only when a specific resolvable question remains. Use REWORK when the image itself fails the OEA visual standard or cannot serve as a clean standalone vocabulary image.
+
+### Full-resolution spot recheck — batch 13
+
+On 2026-12-18, four batch-13 REWORK assets were retrieved from the audited branch and inspected individually at full resolution: abandon-ship-signal.png, alarm-panel.png, all-stations-call.png, and announcement-script.png. All four retain the previously recorded REWORK disposition: cropped/label-dominant infographic panels rather than the required clean, scene-led OEA illustration style. They remain present/mapped but are not approved and must not be integrated as production-approved images. This is a four-image spot recheck, not completion of the remaining 643-image full-resolution audit.
