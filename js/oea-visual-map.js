@@ -56,6 +56,14 @@
     const key = normalize(value);
     return NORMALIZED_TERM_IMAGES[key] || '';
   }
+  function termImageForText(value) {
+    const key = normalize(value);
+    if (NORMALIZED_TERM_IMAGES[key]) return NORMALIZED_TERM_IMAGES[key];
+    const matches = Object.keys(NORMALIZED_TERM_IMAGES)
+      .filter(term => term.length >= 4 && key.includes(term))
+      .sort((a,b) => b.length - a.length);
+    return matches.length ? NORMALIZED_TERM_IMAGES[matches[0]] : '';
+  }
   function activeContext(button, spoken) {
     const isTerm = !!button.closest('.term-audio');
     if (isTerm) {
@@ -65,7 +73,9 @@
     const grammar = !!button.closest('#c-grammar');
     const instruction = grammar || /^(instruction|in this grammar|grammar focus|remember:)/i.test(spoken.trim());
     const lessonArea = (document.getElementById('lessonTitle')?.textContent || '') + ' ' + (document.getElementById('lessonObjective')?.textContent || '');
-    const sceneSrc = sceneFor(spoken) || sceneFor(lessonArea) || 'assets/bridge-navigation.jpg';
+    const exactPhraseImage = termImageForText(spoken);
+    if (exactPhraseImage) return { kind:'term', term:spoken, src:exactPhraseImage };
+    const sceneSrc = sceneFor(spoken) || sceneFor(lessonArea) || 'assets/08_instruccion_general_monitor.jpg';
     return instruction ? { kind:'instructor', sceneSrc } : { kind:'scene', sceneSrc };
   }
 
@@ -174,8 +184,9 @@
       const textValue = (node.innerText || node.textContent || '').trim();
       const termNode = node.querySelector('[data-word]');
       const term = termNode?.dataset?.word || '';
-      const exact = term ? termImage(term) : '';
-      const src = exact || sceneFor(textValue + ' ' + lessonContext());
+      const isTermCard = !!node.matches('.word');
+      const exact = term ? termImage(term) : termImageForText(textValue);
+      const src = exact || (isTermCard ? '' : sceneFor(textValue + ' ' + lessonContext()));
       if (!src) return;
 
       const figure = document.createElement('figure');
@@ -216,4 +227,6 @@
   })();
 
   window.oeaTermImageFor = termImage;
+  window.oeaTermImageForText = termImageForText;
+  window.oeaSceneImageFor = sceneFor;
 })();
