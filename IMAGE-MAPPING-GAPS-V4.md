@@ -330,3 +330,10 @@ Cumulative full-resolution individual review of the 643 generated-batch images: 
 All 25 batch-15 images were individually retrieved and inspected at full resolution. Result: **25/25 fail the current OEA visual acceptance baseline**. The 22 originally labelled REWORK remain REWORK. The three originally labelled NEEDS SUBJECT-MATTER CHECK (collision-alarm-response.png, collision-bulkhead.png, portable-submersible-pump.png) also fail the visual-style gate; any operational/factual validation belongs to a redesigned replacement. None is approved for production integration. The files and map entries remain untouched.
 
 Cumulative full-resolution individual review of the 643 generated-batch images: **75 / 643 reviewed** (all 75 fail visual acceptance; 568 remain to be individually reviewed). This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
+
+
+### Batch 16 full-resolution disposition — completed 2026-12-18
+
+All 25 batch-16 images were individually retrieved and inspected at full resolution. Result: **25/25 fail the current OEA visual acceptance baseline**. The 19 originally labelled REWORK remain REWORK. The six originally labelled NEEDS SUBJECT-MATTER CHECK (cargo-basket.png, cargo-net.png, crane-radius.png, lifting-frame.png, lifting-plan.png, shackle-pin.png) also fail the visual-style gate; their maritime/operational accuracy should be checked only on redesigned replacements. None is approved for production integration. The files and map entries remain untouched.
+
+Cumulative full-resolution individual review of the 643 generated-batch images: **100 / 643 reviewed** (all 100 fail visual acceptance; 543 remain to be individually reviewed). This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
