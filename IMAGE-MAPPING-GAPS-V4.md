@@ -31,6 +31,9 @@ The Git branch now contains all 643 binaries and their 643 map references (branc
 
 - All **45 / 45** target image binaries checked from the worklist exist in this branch.
 - Each target is represented by a current map key or a shorter course-term key pointing to its corresponding image asset.
+- The 643-image QA ledger classifies these 45 target images as **37 REWORK** and **8 NEEDS SUBJECT-MATTER CHECK**; none is marked approved.
+- The 32-row candidate-disposition register breaks down as **17 visual candidates requiring individual review**, **15 OCR-only candidates not staged**, and **13 with no confirmed image**. The 17 visual candidates include the 13 selected package images and 4 excluded composite/multi-panel candidates.
+- The 13 selected candidate images address **8 REWORK** targets and **5 subject-matter-check** targets. They remain proposals: they have not been approved by the user or integrated into GitHub.
 - The 45-row OCR status file is not a reliable binary-integration status: its note explicitly says OCR was incomplete and no binary integration had been performed. GitHub verification now confirms the target binaries are present.
 - This 45-term worklist is a replacement/QA worklist, not 45 additional missing vocabulary terms.
 
