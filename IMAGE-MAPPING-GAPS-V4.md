@@ -1,348 +1,290 @@
 # V4 vocabulary image mapping gaps
 
-Audit date: 2026-12-16
+Audit date: 2026-12-17
 Branch: `integration-audited-v4`
 
-- Unique vocabulary terms in 16 module glossaries and 128 lessons: **880**
-- Exact term-to-image entries currently in `js/oea-term-image-map.js`: **643**
-- Unique academy vocabulary terms with exact image mappings: **546**
-- Terms still missing a dedicated exact image: **334**
+## Current verified mapping inventory
 
-These terms currently fall back to a contextual shipboard image. That fallback is not counted as a term-specific illustration. The connected fal account has no free image-generation model available at the time of this audit; do not submit paid generation jobs without the user's approval.
+- Unique vocabulary terms in `course-data1.js` through `course-data16.js`: **880** (counted from the module-level and lesson-level `vocabulary` arrays; 55 terms per module).
+- Exact term-map entries in `js/oea-term-image-map.js`: **643**; all keys and paths are unique.
+- Direct term-image entries in `js/oea-visual-map.js`: **14**; all 14 binary paths exist.
+- Unique course vocabulary terms covered by the union of both maps: **649 / 880**.
+- Course vocabulary terms still missing a dedicated exact image: **231**.
+- Generated batch image binaries present in the Git tree: **643 / 643** across batches 13–38; every path referenced by the 643-entry term map exists.
+- Total image files under `assets/` in the branch: **704** (includes term images, module photos, instructor/scene assets and other supporting visuals).
+- The 14 direct `assets/terms/` files are additional to the 643 generated-batch PNGs; some direct mappings overlap vocabulary already covered by the generated-batch map.
 
-## Missing terms
+**Important distinction:** a mapped path and a present binary prove technical availability in this branch; they do not prove that the illustration has passed visual QA or has been approved for production.
 
-- **watch** — Module 1 (module glossary)
-- **handover** — Module 1 (module glossary)
-- **logbook** — Module 1 (module glossary)
-- **briefing** — Module 1 (module glossary)
-- **update** — Module 1 (module glossary)
-- **permission** — Module 1 (module glossary)
-- **instruction** — Module 1 (module glossary)
-- **report** — Module 1 (module glossary)
-- **status** — Module 1 (module glossary)
-- **delay** — Module 1 (module glossary)
-- **condition** — Module 1 (module glossary)
-- **confirm** — Module 1 (module glossary)
-- **available** — Module 1 (module glossary)
-- **proceed** — Module 1 (module glossary)
-- **underway** — Module 1 (module glossary)
-- **crew rank** — Module 1, Lesson 1 (lesson)
-- **department assignment** — Module 1, Lesson 1 (lesson)
-- **crew complement** — Module 1, Lesson 1 (lesson)
-- **vessel call sign** — Module 1, Lesson 1 (lesson)
-- **reporting line** — Module 1, Lesson 1 (lesson)
-- **outgoing officer** — Module 1, Lesson 2 (lesson)
-- **relieving officer** — Module 1, Lesson 2 (lesson)
-- **standing orders** — Module 1, Lesson 2 (lesson)
-- **night order book** — Module 1, Lesson 2 (lesson)
-- **bridge logbook** — Module 1, Lesson 2 (lesson)
-- **operational status** — Module 1, Lesson 3 (lesson)
-- **outstanding item** — Module 1, Lesson 3 (lesson)
-- **readiness report** — Module 1, Lesson 3 (lesson)
-- **work completion** — Module 1, Lesson 3 (lesson)
-- **defect notification** — Module 1, Lesson 3 (lesson)
-- **clearance request** — Module 1, Lesson 4 (lesson)
-- **authorization status** — Module 1, Lesson 4 (lesson)
-- **permission to proceed** — Module 1, Lesson 4 (lesson)
-- **standby position** — Module 1, Lesson 4 (lesson)
-- **operational limit** — Module 1, Lesson 4 (lesson)
-- **helm order** — Module 1, Lesson 5 (lesson)
-- **conning officer** — Module 1, Lesson 5 (lesson)
-- **rudder angle indicator** — Module 1, Lesson 5 (lesson)
-- **engine telegraph** — Module 1, Lesson 5 (lesson)
-- **steering gear alarm** — Module 1, Lesson 5 (lesson)
-- **intermittent fault** — Module 1, Lesson 6 (lesson)
-- **alarm acknowledgement** — Module 1, Lesson 6 (lesson)
-- **defective repeater** — Module 1, Lesson 6 (lesson)
-- **signal loss** — Module 1, Lesson 6 (lesson)
-- **backup circuit** — Module 1, Lesson 6 (lesson)
-- **read-back** — Module 1, Lesson 7 (lesson)
-- **closed-loop response** — Module 1, Lesson 7 (lesson)
-- **course alteration** — Module 1, Lesson 7 (lesson)
-- **speed reduction request** — Module 1, Lesson 7 (lesson)
-- **order execution** — Module 1, Lesson 7 (lesson)
-- **crew familiarization** — Module 1, Lesson 8 (lesson)
-- **rank insignia** — Module 1, Lesson 8 (lesson)
-- **personnel directory** — Module 1, Lesson 8 (lesson)
-- **chain of command** — Module 1, Lesson 8 (lesson)
-- **sign-on record** — Module 1, Lesson 8 (lesson)
-- **crew** — Module 2 (module glossary)
-- **task** — Module 2 (module glossary)
-- **assign** — Module 2 (module glossary)
-- **supervise** — Module 2 (module glossary)
-- **toolbox talk** — Module 2 (module glossary)
-- **hazard** — Module 2 (module glossary)
-- **PPE** — Module 2 (module glossary)
-- **tool** — Module 2 (module glossary)
-- **worksite** — Module 2 (module glossary)
-- **barrier** — Module 2 (module glossary)
-- **check** — Module 2 (module glossary)
-- **understand** — Module 2 (module glossary)
-- **team** — Module 2 (module glossary)
-- **safe** — Module 2 (module glossary)
-- **stop work** — Module 2 (module glossary)
-- **work party** — Module 2, Lesson 1 (lesson)
-- **task briefing** — Module 2, Lesson 1 (lesson)
-- **risk assessment** — Module 2, Lesson 1 (lesson)
-- **permit conditions** — Module 2, Lesson 1 (lesson)
-- **safe work method** — Module 2, Lesson 1 (lesson)
-- **safety harness** — Module 2, Lesson 2 (lesson)
-- **hard hat** — Module 2, Lesson 2 (lesson)
-- **protective gloves** — Module 2, Lesson 2 (lesson)
-- **safety footwear** — Module 2, Lesson 2 (lesson)
-- **eye protection** — Module 2, Lesson 2 (lesson)
-- **exclusion zone** — Module 2, Lesson 3 (lesson)
-- **stop-work authority** — Module 2, Lesson 3 (lesson)
-- **line of fire** — Module 2, Lesson 3 (lesson)
-- **dropped-object risk** — Module 2, Lesson 3 (lesson)
-- **manual handling** — Module 2, Lesson 3 (lesson)
-- **task sequence** — Module 2, Lesson 4 (lesson)
-- **toolbox record** — Module 2, Lesson 4 (lesson)
-- **supervisor check** — Module 2, Lesson 4 (lesson)
-- **worksite handover** — Module 2, Lesson 4 (lesson)
-- **corrective instruction** — Module 2, Lesson 4 (lesson)
-- **job safety analysis** — Module 2, Lesson 5 (lesson)
-- **simultaneous operations** — Module 2, Lesson 5 (lesson)
-- **lifting supervisor** — Module 2, Lesson 5 (lesson)
-- **designated work leader** — Module 2, Lesson 5 (lesson)
-- **pre-job briefing** — Module 2, Lesson 5 (lesson)
-- **unguarded machinery** — Module 2, Lesson 6 (lesson)
-- **damaged insulation** — Module 2, Lesson 6 (lesson)
-- **oil-contaminated deck** — Module 2, Lesson 6 (lesson)
-- **restricted access** — Module 2, Lesson 6 (lesson)
-- **deficient lighting** — Module 2, Lesson 6 (lesson)
-- **task allocation** — Module 2, Lesson 7 (lesson)
-- **work sequence** — Module 2, Lesson 7 (lesson)
-- **radio check** — Module 2, Lesson 7 (lesson)
-- **handover point** — Module 2, Lesson 7 (lesson)
-- **cross-check** — Module 2, Lesson 7 (lesson)
-- **banksman** — Module 2, Lesson 8 (lesson)
-- **hand signal** — Module 2, Lesson 8 (lesson)
-- **tool tether** — Module 2, Lesson 8 (lesson)
-- **pinch point** — Module 2, Lesson 8 (lesson)
-- **worksite barricade** — Module 2, Lesson 8 (lesson)
-- **platform** — Module 3 (module glossary)
-- **approach** — Module 3 (module glossary)
-- **standby** — Module 3 (module glossary)
-- **clearance** — Module 3 (module glossary)
-- **cargo transfer** — Module 3 (module glossary)
-- **alongside** — Module 3 (module glossary)
-- **platform control** — Module 3, Lesson 1 (lesson)
-- **installation manager** — Module 3, Lesson 1 (lesson)
-- **500-metre zone** — Module 3, Lesson 1 (lesson)
-- **approach corridor** — Module 3, Lesson 1 (lesson)
-- **standby area** — Module 3, Lesson 1 (lesson)
-- **VHF working channel** — Module 3, Lesson 2 (lesson)
-- **platform radio identifier** — Module 3, Lesson 2 (lesson)
-- **cargo clearance** — Module 3, Lesson 2 (lesson)
-- **hose string** — Module 3, Lesson 2 (lesson)
-- **manifold connection** — Module 3, Lesson 2 (lesson)
-- **transfer hose** — Module 3, Lesson 3 (lesson)
-- **weather operating window** — Module 3, Lesson 3 (lesson)
-- **sea-state limit** — Module 3, Lesson 3 (lesson)
-- **backload manifest** — Module 3, Lesson 3 (lesson)
-- **offloading sequence** — Module 3, Lesson 3 (lesson)
-- **supply base** — Module 3, Lesson 4 (lesson)
-- **deck cargo list** — Module 3, Lesson 4 (lesson)
-- **personnel transfer** — Module 3, Lesson 4 (lesson)
-- **cargo tally** — Module 3, Lesson 4 (lesson)
-- **platform reference point** — Module 3, Lesson 4 (lesson)
-- **revised arrival time** — Module 3, Lesson 5 (lesson)
-- **operational delay** — Module 3, Lesson 5 (lesson)
-- **cargo readiness** — Module 3, Lesson 5 (lesson)
-- **transfer postponement** — Module 3, Lesson 5 (lesson)
-- **estimated waiting period** — Module 3, Lesson 5 (lesson)
-- **wind gust** — Module 3, Lesson 6 (lesson)
-- **wave period** — Module 3, Lesson 6 (lesson)
-- **current direction** — Module 3, Lesson 6 (lesson)
-- **visibility restriction** — Module 3, Lesson 6 (lesson)
-- **weather observation** — Module 3, Lesson 6 (lesson)
-- **holding position** — Module 3, Lesson 7 (lesson)
-- **approach suspension** — Module 3, Lesson 7 (lesson)
-- **stand-off distance** — Module 3, Lesson 7 (lesson)
-- **manoeuvring clearance** — Module 3, Lesson 7 (lesson)
-- **transfer readiness** — Module 3, Lesson 7 (lesson)
-- **platform access permit** — Module 3, Lesson 8 (lesson)
-- **radio check protocol** — Module 3, Lesson 8 (lesson)
-- **hose pressure test** — Module 3, Lesson 8 (lesson)
-- **transfer checklist** — Module 3, Lesson 8 (lesson)
-- **cargo receipt** — Module 3, Lesson 8 (lesson)
-- **hydraulic power pack** — Module 4, Lesson 1 (lesson)
-- **pressure gauge** — Module 4, Lesson 1 (lesson)
-- **relief valve** — Module 4, Lesson 1 (lesson)
-- **solenoid valve** — Module 4, Lesson 1 (lesson)
-- **linear actuator** — Module 4, Lesson 1 (lesson)
-- **seal kit** — Module 4, Lesson 2 (lesson)
-- **flange gasket** — Module 4, Lesson 2 (lesson)
-- **hose coupling** — Module 4, Lesson 2 (lesson)
-- **filter element** — Module 4, Lesson 2 (lesson)
-- **bearing housing** — Module 4, Lesson 2 (lesson)
-- **drive shaft** — Module 4, Lesson 3 (lesson)
-- **pump casing** — Module 4, Lesson 3 (lesson)
-- **test bench** — Module 4, Lesson 3 (lesson)
-- **calibration certificate** — Module 4, Lesson 3 (lesson)
-- **pressure test** — Module 4, Lesson 3 (lesson)
-- **isolation tag** — Module 4, Lesson 4 (lesson)
-- **lockout device** — Module 4, Lesson 4 (lesson)
-- **technician service report** — Module 4, Lesson 4 (lesson)
-- **function test** — Module 4, Lesson 4 (lesson)
-- **spare-parts request** — Module 4, Lesson 4 (lesson)
-- **manufacturer's part number** — Module 4, Lesson 5 (lesson)
-- **minimum stock quantity** — Module 4, Lesson 5 (lesson)
-- **critical spare** — Module 4, Lesson 5 (lesson)
-- **delivery lead time** — Module 4, Lesson 5 (lesson)
-- **technical datasheet** — Module 4, Lesson 5 (lesson)
-- **repair scope** — Module 4, Lesson 6 (lesson)
-- **work completion certificate** — Module 4, Lesson 6 (lesson)
-- **component traceability** — Module 4, Lesson 6 (lesson)
-- **post-repair inspection** — Module 4, Lesson 6 (lesson)
-- **return-to-service approval** — Module 4, Lesson 6 (lesson)
-- **pressure decay test** — Module 4, Lesson 7 (lesson)
-- **actuator stroke test** — Module 4, Lesson 7 (lesson)
-- **relief pressure setting** — Module 4, Lesson 7 (lesson)
-- **vibration reading** — Module 4, Lesson 7 (lesson)
-- **test instrument calibration** — Module 4, Lesson 7 (lesson)
-- **piston rod** — Module 4, Lesson 8 (lesson)
-- **hydraulic accumulator** — Module 4, Lesson 8 (lesson)
-- **shaft seal** — Module 4, Lesson 8 (lesson)
-- **manifold block** — Module 4, Lesson 8 (lesson)
-- **burst-protection sleeve** — Module 4, Lesson 8 (lesson)
-- **follow-up** — Module 5 (module glossary)
-- **purchase order** — Module 5, Lesson 1 (lesson)
-- **material requisition** — Module 5, Lesson 1 (lesson)
-- **delivery note** — Module 5, Lesson 1 (lesson)
-- **packing list** — Module 5, Lesson 1 (lesson)
-- **supplier invoice** — Module 5, Lesson 1 (lesson)
-- **port agent** — Module 5, Lesson 2 (lesson)
-- **procurement officer** — Module 5, Lesson 2 (lesson)
-- **lead time** — Module 5, Lesson 2 (lesson)
-- **stock level** — Module 5, Lesson 2 (lesson)
-- **shipment reference** — Module 5, Lesson 2 (lesson)
-- **customs clearance** — Module 5, Lesson 3 (lesson)
-- **dispatch advice** — Module 5, Lesson 3 (lesson)
-- **consignment note** — Module 5, Lesson 3 (lesson)
-- **goods received note (GRN)** — Module 5, Lesson 3 (lesson)
-- **delivery schedule** — Module 5, Lesson 3 (lesson)
-- **service quotation** — Module 5, Lesson 4 (lesson)
-- **technical specification** — Module 5, Lesson 4 (lesson)
-- **budget approval** — Module 5, Lesson 4 (lesson)
-- **overdue shipment** — Module 5, Lesson 4 (lesson)
-- **revised ETA** — Module 5, Lesson 4 (lesson)
-- **warehouse release note** — Module 5, Lesson 5 (lesson)
-- **vessel delivery window** — Module 5, Lesson 5 (lesson)
-- **shore-base inventory** — Module 5, Lesson 5 (lesson)
-- **goods receipt inspection** — Module 5, Lesson 5 (lesson)
-- **transport arrangement** — Module 5, Lesson 5 (lesson)
-- **meeting agenda** — Module 5, Lesson 6 (lesson)
-- **action owner** — Module 5, Lesson 6 (lesson)
-- **minutes of meeting** — Module 5, Lesson 6 (lesson)
-- **decision log** — Module 5, Lesson 6 (lesson)
-- **follow-up deadline** — Module 5, Lesson 6 (lesson)
-- **formal salutation** — Module 5, Lesson 7 (lesson)
-- **email subject line** — Module 5, Lesson 7 (lesson)
-- **carbon copy recipient** — Module 5, Lesson 7 (lesson)
-- **acknowledgement of receipt** — Module 5, Lesson 7 (lesson)
-- **supporting documentation** — Module 5, Lesson 7 (lesson)
-- **freight forwarder** — Module 5, Lesson 8 (lesson)
-- **delivery discrepancy** — Module 5, Lesson 8 (lesson)
-- **consignment tracking** — Module 5, Lesson 8 (lesson)
-- **vendor lead time** — Module 5, Lesson 8 (lesson)
-- **roll-call sheet** — Module 6, Lesson 2 (lesson)
-- **all-stations call** — Module 6, Lesson 2 (lesson)
-- **abandon-ship signal** — Module 6, Lesson 3 (lesson)
-- **public-address circuit** — Module 6, Lesson 4 (lesson)
-- **heavy-weather precautions** — Module 6, Lesson 5 (lesson)
-- **weather-related cancellation** — Module 6, Lesson 5 (lesson)
-- **smoke-affected space** — Module 6, Lesson 6 (lesson)
-- **man-overboard alert** — Module 6, Lesson 6 (lesson)
-- **public-address repetition** — Module 6, Lesson 7 (lesson)
-- **branch-pipe nozzle** — Module 7, Lesson 1 (lesson)
-- **man-overboard marker** — Module 7, Lesson 2 (lesson)
-- **lifebuoy self-igniting light** — Module 7, Lesson 2 (lesson)
-- **damage-control team** — Module 7, Lesson 3 (lesson)
-- **first-aid kit** — Module 7, Lesson 4 (lesson)
-- **tag-line handling** — Module 8, Lesson 2 (lesson)
-- **chain lashing** — Module 8, Lesson 6 (lesson)
-- **tensioning lever** — Module 8, Lesson 6 (lesson)
-- **work-at-height permit** — Module 8, Lesson 7 (lesson)
-- **wire-rope sling** — Module 8, Lesson 8 (lesson)
-- **position-reference system** — Module 9, Lesson 1 (lesson)
-- **taut-wire reference** — Module 9, Lesson 1 (lesson)
-- **power-management system** — Module 9, Lesson 2 (lesson)
-- **bus-tie breaker** — Module 9, Lesson 3 (lesson)
-- **drift-off warning** — Module 9, Lesson 4 (lesson)
-- **drive-off alert** — Module 9, Lesson 4 (lesson)
-- **station-keeping margin** — Module 9, Lesson 6 (lesson)
-- **cooling-water flow** — Module 9, Lesson 8 (lesson)
-- **no-go area** — Module 10 (module glossary)
-- **wheel-over calculation** — Module 10 (module glossary)
-- **echo-sounder alarm setting** — Module 10 (module glossary)
-- **cross-track error** — Module 10, Lesson 1 (lesson)
-- **wheel-over position** — Module 10, Lesson 1 (lesson)
-- **under-keel clearance** — Module 10, Lesson 3 (lesson)
-- **master-pilot exchange** — Module 10, Lesson 7 (lesson)
-- **challenge-response protocol** — Module 10, Lesson 7 (lesson)
-- **position cross-check** — Module 10, Lesson 7 (lesson)
-- **echo-sounder trace** — Module 10, Lesson 8 (lesson)
-- **potable-water transfer** — Module 11, Lesson 2 (lesson)
-- **base-oil tank** — Module 11, Lesson 2 (lesson)
-- **deck-load arrangement** — Module 11, Lesson 3 (lesson)
-- **coxswain's standing order** — Module 12 (module glossary)
-- **landing-site assessment** — Module 12 (module glossary)
-- **step-over point** — Module 12, Lesson 1 (lesson)
-- **seat-belt check** — Module 12, Lesson 2 (lesson)
-- **crew-transfer manifest** — Module 12, Lesson 5 (lesson)
-- **non-slip step** — Module 12, Lesson 8 (lesson)
-- **crew-transfer log** — Module 12, Lesson 8 (lesson)
-- **manufacturer's maintenance instruction** — Module 13 (module glossary)
-- **inspection close-out** — Module 13 (module glossary)
-- **escape-route marking** — Module 13, Lesson 3 (lesson)
-- **muster-station sign** — Module 13, Lesson 3 (lesson)
-- **breathing-air cylinder** — Module 13, Lesson 3 (lesson)
-- **fire-door seal** — Module 13, Lesson 3 (lesson)
-- **close-out evidence** — Module 13, Lesson 7 (lesson)
-- **fire-extinguisher seal** — Module 13, Lesson 8 (lesson)
-- **breathing-apparatus facepiece** — Module 13, Lesson 8 (lesson)
-- **emergency-light battery** — Module 13, Lesson 8 (lesson)
-- **How was your watch?** — Module 14 (module glossary)
-- **I'm just heading to the mess.** — Module 14 (module glossary)
-- **I'll be back shortly.** — Module 14 (module glossary)
-- **No rush.** — Module 14 (module glossary)
-- **Are you on duty today?** — Module 14 (module glossary)
-- **I appreciate your help.** — Module 14 (module glossary)
-- **Could you do me a favour?** — Module 14 (module glossary)
-- **I'll take care of it.** — Module 14 (module glossary)
-- **That works for me.** — Module 14 (module glossary)
-- **I'm not sure I follow.** — Module 14 (module glossary)
-- **Would you mind...?** — Module 14 (module glossary)
-- **Let me get back to you.** — Module 14 (module glossary)
-- **As far as I know...** — Module 14 (module glossary)
-- **I see what you mean.** — Module 14 (module glossary)
-- **Have a safe watch.** — Module 14 (module glossary)
-- **mess-room notice** — Module 14, Lesson 2 (lesson)
-- **rest-hour record** — Module 14, Lesson 2 (lesson)
-- **off-duty period** — Module 14, Lesson 2 (lesson)
-- **shore-pass request** — Module 14, Lesson 4 (lesson)
-- **well-rested** — Module 14, Lesson 6 (lesson)
-- **short-staffed** — Module 14, Lesson 6 (lesson)
-- **off-duty activities** — Module 14, Lesson 6 (lesson)
-- **Could you speak more slowly?** — Module 14, Lesson 7 (lesson)
-- **I didn't catch the last part.** — Module 14, Lesson 7 (lesson)
-- **What do you mean by...?** — Module 14, Lesson 7 (lesson)
-- **Let me check I understood.** — Module 14, Lesson 7 (lesson)
-- **That's a good point.** — Module 14, Lesson 7 (lesson)
-- **mess-room duty rota** — Module 14, Lesson 8 (lesson)
-- **rest-hour exception report** — Module 14, Lesson 8 (lesson)
-- **sea-service letter** — Module 15, Lesson 1 (lesson)
-- **root-cause analysis** — Module 15, Lesson 2 (lesson)
-- **near-miss report** — Module 15, Lesson 2 (lesson)
-- **corrective-action plan** — Module 15, Lesson 3 (lesson)
-- **decision-making** — Module 15, Lesson 5 (lesson)
-- **near-miss investigation** — Module 15, Lesson 6 (lesson)
-- **sea-time calculation** — Module 15, Lesson 8 (lesson)
-- **PAN-PAN signal** — Module 16, Lesson 1 (lesson)
-- **risk trade-off** — Module 16, Lesson 6 (lesson)
-- **multi-agency coordination** — Module 16, Lesson 7 (lesson)
-- **closed-loop communication** — Module 16, Lesson 8 (lesson)
-- **read-back error** — Module 16, Lesson 8 (lesson)
+## Visual QA status of batches 13–38
+
+The individual QA ledger dated 2026-12-15 contains 643 image records:
+
+- **488 REWORK**
+- **155 NEEDS SUBJECT-MATTER CHECK**
+- **0 marked approved** in that QA ledger
+- The ledger says `No production integration` for all 643 and records contact-sheet review only; full-resolution validation was pending.
+
+The Git branch now contains all 643 binaries and their 643 map references (branch head dated 2026-12-16). This later technical presence does not supersede the earlier visual QA decisions. Treat those assets as **present and mapped, but not visually approved for production** until full-resolution review and disposition are completed.
+
+## Reconciliation of the 45-term worklist
+
+- All **45 / 45** target image binaries checked from the worklist exist in this branch.
+- Each target is represented by a current map key or a shorter course-term key pointing to its corresponding image asset.
+- The 45-row OCR status file is not a reliable binary-integration status: its note explicitly says OCR was incomplete and no binary integration had been performed. GitHub verification now confirms the target binaries are present.
+- This 45-term worklist is a replacement/QA worklist, not 45 additional missing vocabulary terms.
+
+## New local candidate package — 2026-12-17
+
+- The inventory CSV named `OEA-157-IMAGE-INVENTORY.csv` actually contains **158** PNG records.
+- All 158 SHA-256 hashes are unique; no exact binary duplicates were found in that inventory.
+- A separate staging package contains 17 visual candidates; 13 were selected into a proposed integration package and 4 composite/multi-panel candidates were excluded from that package pending further review/cropping.
+- The 13 selected candidates are **not committed to GitHub and not approved in the course inventory**. Do not count them as integrated or production-approved.
+
+## Offline availability
+
+`sw.js` currently uses cache `oea-course-v40-instructor-close`. Its install-time CORE list includes 60 asset paths, but does not precache the 643 generated-batch PNGs. The fetch handler caches same-origin images after they are requested successfully. Therefore, a generated-batch image is not guaranteed to be available offline until it has been loaded at least once on that device. Preloading all 643 at install would be data/storage intensive; a controlled per-module download is the safer next implementation.
+
+## Remaining terms without a dedicated exact image
+
+These 231 terms currently fall back to contextual shipboard imagery rather than a dedicated exact-term illustration:
+
+- 500 metre zone
+- acknowledgement of receipt
+- action owner
+- actuator stroke test
+- alarm acknowledgement
+- approach
+- approach corridor
+- approach suspension
+- assign
+- authorization status
+- available
+- backload manifest
+- backup circuit
+- banksman
+- barrier
+- bearing housing
+- bridge logbook
+- briefing
+- budget approval
+- burst protection sleeve
+- calibration certificate
+- carbon copy recipient
+- cargo clearance
+- cargo readiness
+- cargo receipt
+- cargo tally
+- cargo transfer
+- chain lashing
+- chain of command
+- check
+- clearance
+- clearance request
+- closed loop response
+- component traceability
+- condition
+- confirm
+- conning officer
+- consignment note
+- consignment tracking
+- corrective instruction
+- course alteration
+- crew
+- crew complement
+- crew familiarization
+- critical spare
+- cross check
+- current direction
+- customs clearance
+- damaged insulation
+- decision log
+- deck cargo list
+- defect notification
+- defective repeater
+- deficient lighting
+- delay
+- delivery discrepancy
+- delivery lead time
+- delivery note
+- delivery schedule
+- department assignment
+- designated work leader
+- dispatch advice
+- drive shaft
+- dropped object risk
+- email subject line
+- estimated waiting period
+- exclusion zone
+- eye protection
+- filter element
+- flange gasket
+- follow up deadline
+- formal salutation
+- freight forwarder
+- function test
+- goods receipt inspection
+- goods received note grn
+- hand signal
+- handover
+- handover point
+- hard hat
+- hazard
+- holding position
+- hose coupling
+- hose pressure test
+- hose string
+- hydraulic accumulator
+- hydraulic power pack
+- installation manager
+- instruction
+- intermittent fault
+- isolation tag
+- job safety analysis
+- lead time
+- lifting supervisor
+- line of fire
+- linear actuator
+- lockout device
+- logbook
+- manifold block
+- manifold connection
+- manoeuvring clearance
+- manual handling
+- manufacturer s part number
+- material requisition
+- meeting agenda
+- minimum stock quantity
+- minutes of meeting
+- night order book
+- offloading sequence
+- oil contaminated deck
+- operational delay
+- operational limit
+- operational status
+- order execution
+- outgoing officer
+- outstanding item
+- overdue shipment
+- packing list
+- permission
+- permission to proceed
+- permit conditions
+- personnel directory
+- personnel transfer
+- pinch point
+- piston rod
+- platform
+- platform access permit
+- platform control
+- platform radio identifier
+- platform reference point
+- port agent
+- post repair inspection
+- ppe
+- pre job briefing
+- pressure decay test
+- pressure gauge
+- pressure test
+- proceed
+- procurement officer
+- protective gloves
+- pump casing
+- purchase order
+- radio check
+- radio check protocol
+- rank insignia
+- read back
+- readiness report
+- relief pressure setting
+- relief valve
+- relieving officer
+- repair scope
+- report
+- reporting line
+- restricted access
+- return to service approval
+- revised arrival time
+- revised eta
+- risk assessment
+- safe
+- safe work method
+- safety footwear
+- safety harness
+- sea state limit
+- seal kit
+- service quotation
+- shaft seal
+- shipment reference
+- shore base inventory
+- sign on record
+- signal loss
+- simultaneous operations
+- solenoid valve
+- spare parts request
+- speed reduction request
+- stand off distance
+- standby
+- standby area
+- standby position
+- standing orders
+- status
+- steering gear alarm
+- stock level
+- stop work
+- stop work authority
+- supervise
+- supervisor check
+- supplier invoice
+- supply base
+- supporting documentation
+- task
+- task allocation
+- task briefing
+- task sequence
+- team
+- technical datasheet
+- technical specification
+- technician service report
+- tensioning lever
+- test bench
+- test instrument calibration
+- tool
+- tool tether
+- toolbox record
+- toolbox talk
+- transfer checklist
+- transfer hose
+- transfer postponement
+- transfer readiness
+- transport arrangement
+- understand
+- unguarded machinery
+- update
+- vendor lead time
+- vessel call sign
+- vessel delivery window
+- vhf working channel
+- vibration reading
+- visibility restriction
+- warehouse release note
+- watch
+- wave period
+- weather observation
+- weather operating window
+- wind gust
+- work completion
+- work completion certificate
+- work party
+- work sequence
+- worksite
+- worksite barricade
+- worksite handover
+
+## Audit interpretation
+
+- The project does **not** have 880 image files; it has 880 unique vocabulary terms.
+- Current exact-image mapping coverage is **649 terms**; **231 terms remain without a dedicated exact image**.
+- The 643 generated-batch images are technically present and mapped, but their QA ledger still contains 488 REWORK and 155 subject-matter checks. Do not label them visually approved.
+- The 13 new candidate images remain proposals pending user approval and subsequent repository integration.
+- No files on `main` were changed by this reconciliation.
