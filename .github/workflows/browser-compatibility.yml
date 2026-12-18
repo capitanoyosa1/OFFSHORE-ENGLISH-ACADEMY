@@ -58,29 +58,27 @@ jobs:
               });
               page.on('pageerror',e=>failures.push(name+' pageerror: '+e.message));
               await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+              if(!(await page.locator('#home').isVisible())||!(await page.locator('#modules').isHidden())||!(await page.locator('#lessons').isHidden())||!(await page.locator('#lesson').isHidden())) failures.push(name+': app did not start on the home screen; a module or lesson opened without user selection');
               await page.locator('#enter').click();
+              if(!(await page.locator('#modules').isVisible())||!(await page.locator('#lessons').isHidden())) failures.push(name+': entering the course opened a module without selection');
               await page.locator('[data-m="0"]').click();
-              // All 16 module vocab panels must show 15 mapped images, with no repeated photo inside a module.
+              // Module vocabulary stays closed: no term illustrations until the learner taps a term.
               for(let moduleIndex=0;moduleIndex<16;moduleIndex++){
                 if(moduleIndex>0){
                   await page.locator('#lessons [data-show="modules"]').click();
                   await page.locator('[data-m="'+moduleIndex+'"]').click();
                 }
-                await page.waitForFunction(()=>document.querySelectorAll('#moduleVocab .word .module-vocab-image').length===15);
-                const visualAudit=await page.locator('#moduleVocab .word .module-vocab-image').evaluateAll(nodes=>nodes.map(img=>img.getAttribute('src')));
-                if(visualAudit.length!==15) failures.push(name+': module '+(moduleIndex+1)+' has '+visualAudit.length+'/15 vocabulary images');
-                if(new Set(visualAudit).size!==15) failures.push(name+': module '+(moduleIndex+1)+' repeats a vocabulary image');
+                const initialImages=await page.locator('#moduleVocab .word img').count();
+                if(initialImages!==0) failures.push(name+': module '+(moduleIndex+1)+' displayed '+initialImages+' images before any term was tapped');
+                const firstTerm=page.locator('#moduleVocab .word').first().locator('[data-word]').first();
+                await firstTerm.click();
+                await page.waitForFunction(()=>{const b=document.querySelector('#moduleVocab .module-word-meaning');return !!b&&!b.classList.contains('hidden')&&!!b.querySelector('.oea-term-image');});
+                const visibleImages=await page.locator('#moduleVocab .module-word-meaning .oea-term-image').count();
+                if(visibleImages!==1) failures.push(name+': module '+(moduleIndex+1)+' did not reveal exactly one image for the selected term');
+                await firstTerm.click();
+                await page.waitForFunction(()=>document.querySelector('#moduleVocab .module-word-meaning')?.classList.contains('hidden'));
+                if(await page.locator('#moduleVocab .word img').count()!==0) failures.push(name+': module '+(moduleIndex+1)+' left a term image visible after closing the term');
               }
-              await page.locator('#lessons [data-show="modules"]').click();
-              await page.locator('[data-m="0"]').click();
-              // Module vocabulary: tap opens its matching visual/meaning bubble; second tap closes it.
-              const moduleTerm=page.locator('#moduleVocab .word').first().locator('[data-word]').first();
-              await moduleTerm.click();
-              await page.waitForFunction(()=>{const b=document.querySelector('#moduleVocab .module-word-meaning');return !!b&&!b.classList.contains('hidden')&&!!b.querySelector('.oea-term-image');});
-              const moduleImage=await page.locator('#moduleVocab .module-word-meaning .oea-term-image').first().getAttribute('src');
-              if(!moduleImage.includes('assets/')) failures.push(name+': module vocabulary did not show an image: '+moduleImage);
-              await moduleTerm.click();
-              await page.waitForFunction(()=>document.querySelector('#moduleVocab .module-word-meaning')?.classList.contains('hidden'));
               await page.locator('[data-l="0"]').click();
               await page.waitForSelector('#done');
               // Lesson vocabulary: matching image and Spanish meaning toggle on first/second tap.
