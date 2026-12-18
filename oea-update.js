@@ -370,11 +370,8 @@ document.addEventListener('click', event => {
 
  if(!button) return;
 
- // Vocabulary, quiz and exam playback is audio-only: never open the instructor overlay.
- if(button.closest('.word, #moduleVocab, .exam-question, #c-exam, #c-quiz')){
-  oeaHideBubble();
-  return;
- }
+ // Every Listen control may show its stable semantic visual. The visual mapper
+ // replaces this initial instructor frame with the exact term or lesson scene.
 
  let phrase = '';
 
@@ -519,8 +516,6 @@ window.addEventListener('resize',oeaPositionWordNote);
 document.addEventListener('click',event => {
  const button = event.target.closest && event.target.closest('[data-speak]');
  if(!button) return;
- if(button.closest('.word, #moduleVocab, .exam-question, #c-exam, #c-quiz')) return;
-
  setTimeout(() => {
   const bubble = document.getElementById('oeaSpeakingBubble');
   const status = document.getElementById('oeaAudioStatus')?.textContent || '';
