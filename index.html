@@ -99,6 +99,7 @@ if(typeof window.renderOEASectionTests==='function'){
   window.renderOEASectionTests(mi,li);
 }
 makeAllVisibleWordsTappable($('#lesson'));
+addInlinePhraseTranslationControls($('#lesson'));
 }
 function tabs(active){let names=[['vocab','VOCABULARY'],['grammar','GRAMMAR'],['dialogue','DIALOGUE'],['reading','READING'],['speaking','SPEAKING'],['writing','WRITING'],['exam','COMPREHENSIVE EXAM']];$('#tabs').innerHTML=names.map(([id,n])=>`<button class="tab ${id===active?'active':''}" data-tab="${id}">${n}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{stopOeaAudio();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.content').forEach(x=>x.classList.toggle('active',x.id==='c-'+b.dataset.tab));if(translationHelpOpen)updateTranslationHelp();setTimeout(addInlinePhraseTranslationControls,0)})}
 let translationHelpOpen=false;
