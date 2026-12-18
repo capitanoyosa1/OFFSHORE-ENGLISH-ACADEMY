@@ -416,3 +416,16 @@ All 25 batch-23 images were individually retrieved and inspected at full resolut
 No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
 
 Cumulative full-resolution individual review of the 643 generated-batch images: **275 / 643 reviewed**; **97 APPROVED_FOR_LEARNING (visual gate passed)**, **28 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **368 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
+
+
+### Batch 24 full-resolution disposition — completed 2026-12-18
+
+All 25 batch-24 images were individually retrieved and inspected at full resolution against the approved OEA visual baseline. **All 25 pass the visual gate**: consistent professional semi-realistic anime finish, maritime/offshore equipment and crew context, clean compositions, and clear vocabulary association. Text labels, signs, forms, and equipment close-ups are acceptable where they support the learning subject.
+
+**20 APPROVED_FOR_LEARNING (visual gate passed):** crew-boat-fendering.png; passenger-transfer-manifest.png; transfer-station-keeping.png; boarding-assistance-team.png; landing-facility-status.png; transfer-risk-assessment.png; personnel-transfer-record.png; hydrostatic-test.png; liferaft-painter.png; hydrostatic-release-unit.png; extinguisher-pressure-indicator.png; epirb-battery.png; sart-battery.png; lifeboat-engine.png; release-hook.png; rescue-boat.png; emergency-lighting.png; escape-route-marking.png; muster-station-sign.png; fire-door-seal.png.
+
+**5 HOLD (visual gate passed; factual/subject-matter verification required):** passenger-accommodation-limit.png (the displayed capacity is context-specific and must not be generalized); extinguisher-service-tag.png (verify service/next-service dates and tag fields); breathing-air-cylinder.png (verify the shown pressure/rating and equipment context); equipment-service-interval.png (verify service intervals against applicable equipment/manufacturer requirements); inspection-finding.png (verify statuses and example findings). These are HOLD, not REWORK: no visual-style failure was found.
+
+No image has been copied into production, remapped, or committed as an integrated asset. Original binaries and map entries remain untouched. Approval is for vocabulary/learning association only, not operational instruction or technical certification.
+
+Cumulative full-resolution individual review of the 643 generated-batch images: **300 / 643 reviewed**; **117 APPROVED_FOR_LEARNING (visual gate passed)**, **33 HOLD (subject-matter verification)**, **150 REWORK / not approved**, **343 remain to be individually reviewed**. This count is separate from the 880 course vocabulary terms and the 13 candidate-package review.
