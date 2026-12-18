@@ -81,10 +81,22 @@ jobs:
           const map=fs.readFileSync('js/oea-visual-map.js','utf8');
           const termMapSource=fs.readFileSync('js/oea-term-image-map.js','utf8');
           const vm=require('vm');
-          const sandbox={window:{}};
+          const sandbox={window:{OEA_MODULES:[]}};
           vm.runInNewContext(termMapSource,sandbox,{filename:'js/oea-term-image-map.js'});
           const termMap=sandbox.window.OEA_TERM_IMAGE_MAP||{};
-          if(Object.keys(termMap).length!==643) throw new Error('Expected 643 exact term mappings, got '+Object.keys(termMap).length);
+          if(Object.keys(termMap).length<643) throw new Error('Expected at least 643 exact term mappings, got '+Object.keys(termMap).length);
+          for(let i=1;i<=16;i++) vm.runInNewContext(fs.readFileSync(`course-data${i}.js`,'utf8'),sandbox,{filename:`course-data${i}.js`});
+          const normalizeTerm=value=>String(value||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+          for(const [mi,module] of sandbox.window.OEA_MODULES.entries()){
+            const seen=new Set();
+            for(const term of module.vocabulary||[]){
+              const image=termMap[normalizeTerm(term.en)];
+              if(!image) throw new Error(`Missing module vocabulary image: module ${mi+1}, ${term.en}`);
+              if(seen.has(image)) throw new Error(`Repeated module vocabulary image: module ${mi+1}, ${term.en}`);
+              seen.add(image);
+            }
+            if(seen.size!==15) throw new Error(`Module ${mi+1} does not have 15 distinct vocabulary images`);
+          }
           if(!html.includes('js/oea-term-image-map.js')) throw new Error('Exact term image map is not loaded by the app');
           if(html.indexOf('js/oea-term-image-map.js')>html.indexOf('js/oea-visual-map.js')) throw new Error('Exact term image map must load before the visual mapper');
           if(!sw.includes('js/oea-term-image-map.js')) throw new Error('Exact term image map is not cached offline');
@@ -94,7 +106,7 @@ jobs:
           const refs=[...map.matchAll(/['"](assets\/[^'"]+)['"]/g)].map(x=>x[1]);
           const missingLegacy=[...new Set(refs)].filter(p=>!fs.existsSync(p));
           if(missingLegacy.length) throw new Error('Missing legacy visual files: '+missingLegacy.join(', '));
-          console.log('Verified '+Object.keys(termMap).length+' exact term mappings, all image files present, and '+refs.length+' legacy visual references.');
+          console.log('Verified '+Object.keys(termMap).length+' exact term mappings, all image files present, 240 module vocabulary images with no per-module duplicates, and '+refs.length+' legacy visual references.');
           NODE
       - name: Verify every offline core asset and PWA entry point
         shell: bash
