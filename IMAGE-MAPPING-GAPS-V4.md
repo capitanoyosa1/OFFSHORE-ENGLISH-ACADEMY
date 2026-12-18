@@ -311,3 +311,8 @@ Acceptance requirements:
 ### Full-resolution spot recheck — batch 13
 
 On 2026-12-18, four batch-13 REWORK assets were retrieved from the audited branch and inspected individually at full resolution: abandon-ship-signal.png, alarm-panel.png, all-stations-call.png, and announcement-script.png. All four retain the previously recorded REWORK disposition: cropped/label-dominant infographic panels rather than the required clean, scene-led OEA illustration style. They remain present/mapped but are not approved and must not be integrated as production-approved images. This is a four-image spot recheck, not completion of the remaining 643-image full-resolution audit.
+
+
+### Batch 13 full-resolution disposition — completed 2026-12-18
+
+All 25 batch-13 images were individually retrieved from the branch and visually inspected at full resolution. Result: **25/25 fail the current OEA visual acceptance baseline**. The 22 originally labelled REWORK remain REWORK. The three originally labelled NEEDS SUBJECT-MATTER CHECK (heavy-weather-precautions.png, lifeboat-station.png, weather-warning.png) also fail the visual-style gate; their maritime accuracy should be revisited only if recreated. None is approved for production integration. The existing files and map entries remain untouched; this is a QA disposition, not an asset replacement or production integration.
