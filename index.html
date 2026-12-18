@@ -89,7 +89,7 @@ function renderLesson(){let m=COURSE_MODULES[mi],l=m.lessons[li],c=l.content;$('
   let d=done();$('#done').textContent=d[mi+'-'+l.id]?'COMPLETED ✓':'MARK LESSON AS COMPLETED ✓';tabs('vocab');
 makeAllVisibleWordsTappable($('#lesson'));
 addSectionTranslationControls();
-addInlinePhraseTranslationControls();
+addInlinePhraseTranslationControls($('#lesson'));
 translationHelpOpen=false;
 updateTranslationHelp();
 refreshReviewGate();
@@ -152,7 +152,7 @@ function readTranslationCache(){try{return JSON.parse(localStorage.getItem(OEA_T
 function writeTranslationCache(cache){try{const keys=Object.keys(cache);if(keys.length>180){keys.slice(0,keys.length-180).forEach(k=>delete cache[k])}localStorage.setItem(OEA_TRANSLATION_CACHE_KEY,JSON.stringify(cache))}catch(e){/* Storage may be full; translation still works online. */}}
 function translationSource(panel){
   const clone=panel.cloneNode(true);
-  clone.querySelectorAll('button,textarea,input,select,.section-translation,.feedback.hidden,.hidden').forEach(n=>n.remove());
+  clone.querySelectorAll('button,textarea,input,select,.section-translation,.phrase-translation,.audio-unit,.oea-inline-illustration,.feedback.hidden,.hidden').forEach(n=>n.remove());
   return (clone.innerText||clone.textContent||'').replace(/\n{3,}/g,'\n\n').trim();
 }
 function splitTranslationText(text,max=430){
@@ -194,9 +194,9 @@ function addSectionTranslationControls(){
 
 // Per-phrase Spanish toggle. Each translation is placed immediately below its source line.
 const OEA_PHRASE_CACHE_KEY='oea_phrase_translation_cache_v1';
-async function addInlinePhraseTranslationControls(){
- const root=document.querySelector('#lesson .content.active');if(!root)return;
- const nodes=[...root.querySelectorAll('h2,h3,h4,summary,.word > b,small,.dialogue,.listen-row,.exam-question,.exam-turn,.notice,p,li')].filter(n=>!n.closest('.phrase-translation,.section-translation,.translation-help')&&!n.querySelector('.phrase-translation')&&!n.parentElement?.closest('.dialogue,.listen-row,.exam-question,.exam-turn,.notice')&&(n.innerText||n.textContent||'').trim().length>=3);
+async function addInlinePhraseTranslationControls(rootOverride){
+ const root=rootOverride||document.querySelector('#lesson .content.active');if(!root)return;
+ const nodes=[...root.querySelectorAll('#moduleTitle,#lessonModule,#lessonTitle,#lessonObjective,h2,h3,h4,summary,.word > b,small,.dialogue,.listen-row,.exam-question,.exam-turn,.notice,p,li')].filter(n=>!n.closest('.phrase-translation,.section-translation,.translation-help')&&!n.querySelector('.phrase-translation')&&!n.parentElement?.closest('.dialogue,.listen-row,.exam-question,.exam-turn,.notice')&&(n.innerText||n.textContent||'').trim().length>=3);
  for(let i=0;i<nodes.length;i++){
   const node=nodes[i];if(node.dataset.oeaPhraseTranslation==='1')continue;node.dataset.oeaPhraseTranslation='1';
   const wrap=document.createElement('div');wrap.className='phrase-translation';
@@ -212,7 +212,7 @@ async function addInlinePhraseTranslationControls(){
    if(cache[cacheKey]){out.textContent=cache[cacheKey];out.classList.remove('hidden');btn.textContent='Ocultar traducción';return;}
    if(!navigator.onLine){out.textContent='Esta frase aún no está guardada. Conéctate para traducirla.';out.classList.remove('hidden');return;}
    btn.disabled=true;btn.textContent='Traduciendo…';
-   try{const response=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(source)+'&langpair=en|es');const data=await response.json();const result=data?.responseData?.translatedText;if(!result||data.responseStatus>=400)throw new Error('translation failed');cache[cacheKey]=result;localStorage.setItem(OEA_PHRASE_CACHE_KEY,JSON.stringify(cache));out.textContent=result;out.classList.remove('hidden');btn.textContent='Ocultar traducción';}
+   try{const response=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(source)+'&langpair=en|es');const data=await response.json();const result=data?.responseData?.translatedText;if(!result||data.responseStatus>=400)throw new Error('translation failed');cache[cacheKey]=result;try{localStorage.setItem(OEA_PHRASE_CACHE_KEY,JSON.stringify(cache));}catch(storageError){}out.textContent=result;out.classList.remove('hidden');btn.textContent='Ocultar traducción';}
    catch(e){out.textContent='No se pudo traducir. Inténtalo de nuevo con conexión.';out.classList.remove('hidden');btn.textContent='Intentar traducción';}
    finally{btn.disabled=false;}
   });
