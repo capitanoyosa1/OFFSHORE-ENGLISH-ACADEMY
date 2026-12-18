@@ -166,7 +166,6 @@
         '#lesson .content > .notice',
         '#lesson .content > .mastery-note',
         '#lesson .content > p',
-        '#moduleVocab .word'
       ];
       return [...document.querySelectorAll(selectors.join(','))].filter(node => {
         if (node.closest('.oea-inline-illustration')) return false;
