@@ -678,5 +678,6 @@ window.OEA_TERM_IMAGE_MAP=Object.freeze({
   "standby": "assets/generated_batches/OEA_batch35_25_separadas/standby-instruction.png",
   "clearance": "assets/generated_batches/OEA_batch19_25_separadas/under-keel-clearance.png",
   "cargo transfer": "assets/generated_batches/OEA_batch20_25_separadas/bulk-transfer.png",
-  "alongside": "assets/terms/alongside-fast-hauler-fast-tiger.jpg"
+  "alongside": "assets/terms/alongside-fast-hauler-fast-tiger.jpg",
+  "follow up": "assets/generated_batches/OEA_batch31_25_separadas/supplier-follow-up.png"
 });
